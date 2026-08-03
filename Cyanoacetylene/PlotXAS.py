@@ -1,25 +1,17 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-# ----------------------------------------------------------------------
-# 1. USER SETTINGS
-# ----------------------------------------------------------------------
-BASIS = "pVDZ" # cc-pVDZ, aug-cc-pVTZ, 6-311++G**
-ATOM = "N" # or N
-INPUT_FILE = f"FilteredQChemOutput/FilteredXAS-{ATOM}-{BASIS}.txt"   # path to your data file
+BASIS = "pVDZ" # pVDZ (cc-pVDZ), augPVTZ (aug-cc-pVTZ), 6311(6-311++G**)
+ATOM = "N" # C or N
+INPUT_FILE = f"FilteredQChemOutput/FilteredXAS-{ATOM}-{BASIS}.txt" 
 
 BROADENING = "gaussian"   # "gaussian" or "lorentzian"
-FWHM = 0.5                # full width at half maximum, in the same
-                           # energy units as your excitation energies (eV typically)
+FWHM = 0.5                # full width at half maximum, in eV
+# width of a spectrum curve measured between those points on the y-axis which are half the maximum amplitude
 
-ENERGY_PADDING = 5.0      # extra range (energy units) added below/above
-                           # the min/max excitation energy for the plot grid
+ENERGY_PADDING = 5.0      # Padding for visual clarity
 NPOINTS = 4000             # number of points on the broadened-spectrum grid
 
-
-# ----------------------------------------------------------------------
-# 2. READ THE DATA
-# ----------------------------------------------------------------------
 def read_data(filename):
     """
     Reads a file like:
@@ -38,10 +30,12 @@ def read_data(filename):
     return energies, osc_strengths
 
 
-# ----------------------------------------------------------------------
-# 3. BROADENING FUNCTIONS
-# ----------------------------------------------------------------------
 def gaussian(x, x0, fwhm):
+    """
+    Generate Gaussian distribution 
+
+    g(x) = 1/{1=sigma * sqrt{2\pi}} * exp(-1/2 * ((x-x0)/sigma)**2)
+    """
     sigma = fwhm / (2.0 * np.sqrt(2.0 * np.log(2.0)))
     return (1.0 / (sigma * np.sqrt(2.0 * np.pi))) * \
            np.exp(-0.5 * ((x - x0) / sigma) ** 2)
@@ -60,10 +54,6 @@ def broaden_spectrum(energies, osc_strengths, grid, fwhm, kind="gaussian"):
         spectrum += f * lineshape(grid, e, fwhm)
     return spectrum
 
-
-# ----------------------------------------------------------------------
-# 4. MAIN
-# ----------------------------------------------------------------------
 def main():
     energies, osc_strengths = read_data(INPUT_FILE)
 
@@ -87,16 +77,14 @@ def main():
 
     ax.set_xlabel("Excitation energy (eV)")
     ax.set_ylabel("Oscillator strength (stick)")
-    #ax2.set_ylabel("Broadened intensity (arb. units)")
 
     lines1, labels1 = ax.get_legend_handles_labels()
-    #lines2, labels2 = ax2.get_legend_handles_labels()
-    #ax.legend(lines1 + lines2, labels1 + labels2, loc="upper right")
+    
     ax.legend(lines1, labels1, loc="upper right")
 
-    ax.set_title("XAS Spectrum")
+    ax.set_title(f"XAS Spectrum for {ATOM} in ({BASIS}) basis set")
     fig.tight_layout()
-    fig.savefig("xas_spectrum.png", dpi=300)
+    fig.savefig(f"xas_{ATOM}_{BASIS}.png", dpi=300)
     plt.show()
 
     print("Saved plot to xas_spectrum.png")
