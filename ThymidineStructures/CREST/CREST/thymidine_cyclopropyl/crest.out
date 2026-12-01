@@ -1,0 +1,1204 @@
+
+       ╔════════════════════════════════════════════╗
+       ║            ___ ___ ___ ___ _____           ║
+       ║           / __| _ \ __/ __|_   _|          ║
+       ║          | (__|   / _|\__ \ | |            ║
+       ║           \___|_|_\___|___/ |_|            ║
+       ║                                            ║
+       ║  Conformer-Rotamer Ensemble Sampling Tool  ║
+       ║          based on the xTB methods          ║
+       ║                                            ║
+       ╚════════════════════════════════════════════╝
+       Version 3.0.2, Tue, 05 August 16:25:20, 08/05/2025
+       commit (6914a25) compiled by 'usr@b54ea9d7c43e'
+
+   Cite work conducted with this code as
+
+   • P.Pracht, F.Bohle, S.Grimme, PCCP, 2020, 22, 7169-7192.
+   • S.Grimme, JCTC, 2019, 15, 2847-2862.
+   • P.Pracht, S.Grimme, C.Bannwarth, F.Bohle, S.Ehlert,
+     G.Feldmann, J.Gorges, M.Müller, T.Neudecker, C.Plett,
+     S.Spicher, P.Steinbach, P.Wesołowski, F.Zeller,
+     J. Chem. Phys., 2024, 160, 114110.
+
+   for works involving QCG cite
+
+   • S.Spicher, C.Plett, P.Pracht, A.Hansen, S.Grimme,
+     JCTC, 2022, 18 (5), 3174-3189.
+   • C.Plett, S. Grimme,
+     Angew. Chem. Int. Ed. 2023, 62, e202214477.
+
+   for works involving MECP screening cite
+
+   • P.Pracht, C.Bannwarth, JCTC, 2022, 18 (10), 6370-6385.
+
+   Original code
+     P.Pracht, S.Grimme, Universität Bonn, MCTC
+   with help from (alphabetical order):
+     C.Bannwarth, F.Bohle, S.Ehlert, G.Feldmann, J.Gorges,
+     S.Grimme, C.Plett, P.Pracht, S.Spicher, P.Steinbach,
+     P.Wesolowski, F.Zeller
+
+   Online documentation is available at
+   https://crest-lab.github.io/crest-docs/
+
+   This program is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+   GNU Lesser General Public License (LGPL) for more details.
+
+ Command line input:
+ $ crest thymidine_cyclopropyl.xyz --gfn2 --T 8 --ewin 8
+
+  --gfn2               : Use of GFN2-xTB requested.
+  --T 8 (CPUs/Threads selected)
+  --ewin 8
+
+> Setting up backup calculator ... done.
+ ----------------
+ Calculation info
+ ----------------
+> User-defined calculation level:
+ : xTB calculation via tblite lib
+ : GFN2-xTB level
+ :   Molecular charge    : 0
+ :   Fermi temperature   : 300.00000
+ :   Accuracy            : 1.00000
+ :   max SCC cycles      : 500
+
+
+ -----------------------------
+ Initial Geometry Optimization
+ -----------------------------
+ Geometry successfully optimized.
+
+          ┍━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┑
+          │              CREST iMTD-GC SAMPLING             │
+          ┕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┙
+
+ Input structure:
+  43
+
+ C         -2.9736962851       -1.4871228381       -1.7276685038
+ C         -2.3150473152       -0.5756494577       -0.6957348632
+ C         -2.2570575165       -1.2677311481        0.6422356219
+ O         -3.2029688978       -1.8212636600        1.1499000046
+ N         -1.0450489029       -1.2236606645        1.2730731239
+ C          0.1708869640       -0.6746865058        0.8651228855
+ O          1.1320082537       -0.7683289591        1.5985230558
+ N          0.1848164710       -0.0780095967       -0.3450654129
+ C          1.4139268192        0.5207828628       -0.8399357404
+ O          2.3886564026       -0.4637731168       -1.0471160862
+ C          3.5839817829       -0.1919532289       -0.3232630816
+ C          4.0494760508       -1.4839445449        0.3549936271
+ O          4.4175996396       -2.4561848166       -0.5864279630
+ C          3.2733261117        0.9424160894        0.6690900519
+ O          4.2985152924        1.9048518813        0.7516741027
+ C          2.0101026785        1.6034273555        0.0847204261
+ O          2.3066664166        2.7393657027       -0.6740436435
+ C         -0.9904480803        0.0871624954       -1.1730796011
+ C         -1.7137026750        1.4048959660       -1.0323117223
+ C         -2.8608061908        0.8547561873       -0.6195338319
+ C         -4.1638588713        1.3986025643       -0.2614568763
+ C         -5.3833164010        0.5266979525       -0.1231355720
+ C         -4.7699046035        1.1196515583        1.0977099630
+ H         -3.2723245135       -0.9140726816       -2.6015779902
+ H         -3.8493372685       -1.9657694704       -1.2976443034
+ H         -2.2754519008       -2.2641145100       -2.0329080092
+ H         -0.9975632002       -1.6784492459        2.1794670649
+ H          1.1639283961        0.9920750979       -1.7993155383
+ H          4.3481637939        0.1465879234       -1.0413686660
+ H          3.2369217034       -1.8401116649        1.0020781962
+ H          4.9380522858       -1.2925939708        0.9617306095
+ H          3.6746755254       -2.5626834127       -1.1925278338
+ H          3.0442260138        0.5237017803        1.6542121562
+ H          5.0809807946        1.4927236109        1.1300223460
+ H          1.2968874127        1.8618137395        0.8790831937
+ H          3.1687668908        3.0626142879       -0.3724954793
+ H         -0.7245008854       -0.1855838118       -2.1999074736
+ H         -1.3815207624        2.4092054506       -1.2107997796
+ H         -4.3123458840        2.4018355060       -0.6474019901
+ H         -5.2635537740       -0.5346284457       -0.2648222050
+ H         -6.3231647753        0.9192250222       -0.4800162857
+ H         -5.2695853071        1.9373223427        1.5941309018
+ H         -4.2379999345        0.4586458719        1.7634486488
+
+ ------------------------------------------------
+ Generating MTD length from a flexibility measure
+ ------------------------------------------------
+ Calculating GFN0-xTB WBOs   ... done.
+ Calculating NCI flexibility ... done.
+     covalent flexibility measure :   0.176
+ non-covalent flexibility measure :   0.697
+ flexibility measure :   0.234
+ t(MTD) / ps    :     7.0
+ Σ(t(MTD)) / ps :    98.0 (14 MTDs)
+
+ -----------------------------------
+ Starting trial MTD to test settings
+ -----------------------------------
+ Trial MTD 1 runtime (1.0 ps) ...        0 min, 16.219 sec
+ Estimated runtime for one MTD (7.0 ps) on a single thread: 1 min 54 sec
+ Estimated runtime for a batch of 14 MTDs on 8 threads: 3 min 47 sec
+
+******************************************************************************************
+**                         N E W   I T E R A T I O N  C Y C L E                         **
+******************************************************************************************
+
+ ------------------------------
+ Meta-Dynamics Iteration 1
+ ------------------------------
+ list of applied metadynamics Vbias parameters:
+$metadyn    0.12900   1.300
+$metadyn    0.06450   1.300
+$metadyn    0.03225   1.300
+$metadyn    0.12900   0.780
+$metadyn    0.06450   0.780
+$metadyn    0.03225   0.780
+$metadyn    0.12900   0.468
+$metadyn    0.06450   0.468
+$metadyn    0.03225   0.468
+$metadyn    0.12900   0.281
+$metadyn    0.06450   0.281
+$metadyn    0.03225   0.281
+$metadyn    0.04300   0.100
+$metadyn    0.21500   0.800
+
+  ::::::::::::: starting MTD   11 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0645 Eh       |
+  |   Vbias exponent (α)   :  0.2808 bohr⁻²   |
+  ::::::::::::: starting MTD   13 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0430 Eh       |
+  |   Vbias exponent (α)   :  0.1000 bohr⁻²   |
+  ::::::::::::: starting MTD   14 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.2150 Eh       |
+  |   Vbias exponent (α)   :  0.8000 bohr⁻²   |
+  ::::::::::::: starting MTD    3 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0323 Eh       |
+  |   Vbias exponent (α)   :  1.3000 bohr⁻²   |
+  ::::::::::::: starting MTD    5 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0645 Eh       |
+  |   Vbias exponent (α)   :  0.7800 bohr⁻²   |
+  ::::::::::::: starting MTD    9 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0323 Eh       |
+  |   Vbias exponent (α)   :  0.4680 bohr⁻²   |
+  ::::::::::::: starting MTD    1 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.1290 Eh       |
+  |   Vbias exponent (α)   :  1.3000 bohr⁻²   |
+  ::::::::::::: starting MTD    7 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.1290 Eh       |
+  |   Vbias exponent (α)   :  0.4680 bohr⁻²   |
+*MTD  14 completed successfully ...        1 min, 55.367 sec
+*MTD   5 completed successfully ...        1 min, 55.654 sec
+  ::::::::::::: starting MTD    6 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0323 Eh       |
+  |   Vbias exponent (α)   :  0.7800 bohr⁻²   |
+*MTD  11 completed successfully ...        1 min, 55.893 sec
+  ::::::::::::: starting MTD   12 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0323 Eh       |
+  |   Vbias exponent (α)   :  0.2808 bohr⁻²   |
+*MTD   7 completed successfully ...        1 min, 56.333 sec
+  ::::::::::::: starting MTD    8 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0645 Eh       |
+  |   Vbias exponent (α)   :  0.4680 bohr⁻²   |
+*MTD   3 completed successfully ...        1 min, 56.499 sec
+  ::::::::::::: starting MTD    4 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.1290 Eh       |
+  |   Vbias exponent (α)   :  0.7800 bohr⁻²   |
+*MTD   1 completed successfully ...        1 min, 56.557 sec
+  ::::::::::::: starting MTD    2 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0645 Eh       |
+  |   Vbias exponent (α)   :  1.3000 bohr⁻²   |
+*MTD   9 completed successfully ...        1 min, 56.640 sec
+  ::::::::::::: starting MTD   10 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.1290 Eh       |
+  |   Vbias exponent (α)   :  0.2808 bohr⁻²   |
+*MTD  13 completed successfully ...        1 min, 56.898 sec
+*MTD   6 completed successfully ...        1 min, 55.562 sec
+*MTD  12 completed successfully ...        1 min, 55.566 sec
+*MTD   4 completed successfully ...        1 min, 55.177 sec
+*MTD  10 completed successfully ...        1 min, 55.793 sec
+*MTD   8 completed successfully ...        1 min, 56.135 sec
+*MTD   2 completed successfully ...        1 min, 56.098 sec
+
+ ======================================
+ |  Multilevel Ensemble Optimization  |
+ ======================================
+ Optimizing all 966 structures from file "crest_dynamics.trj" ...
+ ----------------------
+ crude pre-optimization
+ ----------------------
+ Optimization engine: ANCOPT
+ Hessian update type: BFGS
+ E/G convergence criteria:  0.500E-03 Eh, 0.100E-01 Eh/a0
+ maximum optimization steps: 200
+ |>0.1% |>10.0% |>20.1% |>30.0% |>40.1% |>50.0% |>60.0% |>70.1% |>80.0% |>90.1% |>100.0%
+ done.
+> 966 of 966 structures successfully optimized (100.0% success)
+> Total runtime for 966 optimizations:
+ * wall-time:     0 d,  0 h,  2 min, 42.230 sec
+ *  cpu-time:     0 d,  0 h, 21 min, 30.336 sec
+ * ratio c/w:     7.954 speedup
+> Corresponding to approximately 0.168 sec per processed structure
+
+CREGEN> running RMSDs ... done.
+CREGEN> E lowest :   -72.57662
+ 917 structures remain within    16.00 kcal/mol window
+ ----------------------------------
+ optimization with tight thresholds
+ ----------------------------------
+ Optimization engine: ANCOPT
+ Hessian update type: BFGS
+ E/G convergence criteria:  0.100E-05 Eh, 0.800E-03 Eh/a0
+ maximum optimization steps: 200
+ |>0.1% |>10.0% |>20.1% |>30.1% |>40.0% |>50.1% |>60.1% |>70.0% |>80.0% |>90.1% |>100.0%
+ done.
+> 916 of 917 structures successfully optimized (99.9% success)
+> Total runtime for 917 optimizations:
+ * wall-time:     0 d,  0 h,  8 min, 17.179 sec
+ *  cpu-time:     0 d,  1 h,  5 min, 39.882 sec
+ * ratio c/w:     7.924 speedup
+> Corresponding to approximately 0.542 sec per processed structure
+
+CREGEN> running RMSDs ... done.
+CREGEN> E lowest :   -72.57779
+ 269 structures remain within     8.00 kcal/mol window
+
+ ------------------------------
+ Meta-Dynamics Iteration 2
+ ------------------------------
+ list of applied metadynamics Vbias parameters:
+$metadyn    0.12900   1.300
+$metadyn    0.06450   1.300
+$metadyn    0.03225   1.300
+$metadyn    0.12900   0.780
+$metadyn    0.06450   0.780
+$metadyn    0.03225   0.780
+$metadyn    0.12900   0.468
+$metadyn    0.06450   0.468
+$metadyn    0.03225   0.468
+$metadyn    0.12900   0.281
+$metadyn    0.06450   0.281
+$metadyn    0.03225   0.281
+$metadyn    0.04300   0.100
+$metadyn    0.21500   0.800
+
+  ::::::::::::: starting MTD    7 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.1290 Eh       |
+  |   Vbias exponent (α)   :  0.4680 bohr⁻²   |
+  ::::::::::::: starting MTD   13 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0430 Eh       |
+  |   Vbias exponent (α)   :  0.1000 bohr⁻²   |
+  ::::::::::::: starting MTD    1 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.1290 Eh       |
+  |   Vbias exponent (α)   :  1.3000 bohr⁻²   |
+  ::::::::::::: starting MTD   11 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0645 Eh       |
+  |   Vbias exponent (α)   :  0.2808 bohr⁻²   |
+  ::::::::::::: starting MTD   14 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.2150 Eh       |
+  |   Vbias exponent (α)   :  0.8000 bohr⁻²   |
+  ::::::::::::: starting MTD    3 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0323 Eh       |
+  |   Vbias exponent (α)   :  1.3000 bohr⁻²   |
+  ::::::::::::: starting MTD    9 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0323 Eh       |
+  |   Vbias exponent (α)   :  0.4680 bohr⁻²   |
+  ::::::::::::: starting MTD    5 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0645 Eh       |
+  |   Vbias exponent (α)   :  0.7800 bohr⁻²   |
+*MTD   1 completed successfully ...        1 min, 55.539 sec
+  ::::::::::::: starting MTD    2 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0645 Eh       |
+  |   Vbias exponent (α)   :  1.3000 bohr⁻²   |
+*MTD   5 completed successfully ...        1 min, 55.635 sec
+  ::::::::::::: starting MTD    6 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0323 Eh       |
+  |   Vbias exponent (α)   :  0.7800 bohr⁻²   |
+*MTD   3 completed successfully ...        1 min, 55.907 sec
+  ::::::::::::: starting MTD    4 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.1290 Eh       |
+  |   Vbias exponent (α)   :  0.7800 bohr⁻²   |
+*MTD  11 completed successfully ...        1 min, 56.119 sec
+  ::::::::::::: starting MTD   12 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0323 Eh       |
+  |   Vbias exponent (α)   :  0.2808 bohr⁻²   |
+*MTD   7 completed successfully ...        1 min, 56.267 sec
+  ::::::::::::: starting MTD    8 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.0645 Eh       |
+  |   Vbias exponent (α)   :  0.4680 bohr⁻²   |
+*MTD   9 completed successfully ...        1 min, 56.330 sec
+  ::::::::::::: starting MTD   10 :::::::::::::
+  |   MD simulation time   :     7.0 ps       |
+  |   target T             :   300.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  |   dump interval(Vbias) :    1.00 ps       |
+  |   Vbias prefactor (k)  :  0.1290 Eh       |
+  |   Vbias exponent (α)   :  0.2808 bohr⁻²   |
+*MTD  13 completed successfully ...        1 min, 56.570 sec
+*MTD  14 completed successfully ...        1 min, 56.631 sec
+*MTD   2 completed successfully ...        1 min, 55.356 sec
+*MTD   6 completed successfully ...        1 min, 55.414 sec
+*MTD   8 completed successfully ...        1 min, 55.116 sec
+*MTD   4 completed successfully ...        1 min, 55.481 sec
+*MTD  12 completed successfully ...        1 min, 55.311 sec
+*MTD  10 completed successfully ...        1 min, 55.516 sec
+
+ ======================================
+ |  Multilevel Ensemble Optimization  |
+ ======================================
+ Optimizing all 966 structures from file "crest_dynamics.trj" ...
+ ----------------------
+ crude pre-optimization
+ ----------------------
+ Optimization engine: ANCOPT
+ Hessian update type: BFGS
+ E/G convergence criteria:  0.500E-03 Eh, 0.100E-01 Eh/a0
+ maximum optimization steps: 200
+ |>0.1% |>10.0% |>20.1% |>30.0% |>40.1% |>50.0% |>60.0% |>70.1% |>80.0% |>90.1% |>100.0%
+ done.
+> 966 of 966 structures successfully optimized (100.0% success)
+> Total runtime for 966 optimizations:
+ * wall-time:     0 d,  0 h,  2 min, 48.769 sec
+ *  cpu-time:     0 d,  0 h, 22 min, 27.330 sec
+ * ratio c/w:     7.983 speedup
+> Corresponding to approximately 0.175 sec per processed structure
+
+CREGEN> running RMSDs ... done.
+CREGEN> E lowest :   -72.57648
+ 908 structures remain within    16.00 kcal/mol window
+ ----------------------------------
+ optimization with tight thresholds
+ ----------------------------------
+ Optimization engine: ANCOPT
+ Hessian update type: BFGS
+ E/G convergence criteria:  0.100E-05 Eh, 0.800E-03 Eh/a0
+ maximum optimization steps: 200
+ |>0.1% |>10.0% |>20.0% |>30.1% |>40.1% |>50.0% |>60.0% |>70.0% |>80.1% |>90.1% |>100.0%
+ done.
+> 905 of 908 structures successfully optimized (99.7% success)
+> Total runtime for 908 optimizations:
+ * wall-time:     0 d,  0 h,  8 min, 31.744 sec
+ *  cpu-time:     0 d,  1 h,  7 min, 48.262 sec
+ * ratio c/w:     7.950 speedup
+> Corresponding to approximately 0.564 sec per processed structure
+
+CREGEN> running RMSDs ... done.
+CREGEN> E lowest :   -72.57779
+ 295 structures remain within     8.00 kcal/mol window
+
+========================================
+           MTD Simulations done         
+========================================
+ Collecting ensmbles.
+CREGEN> running RMSDs ... done.
+CREGEN> E lowest :   -72.57779
+ 423 structures remain within     8.00 kcal/mol window
+
+
+ ===============================================
+ Additional regular MDs on lowest 4 conformer(s)
+ ===============================================
+  :::::::::::::: starting MD   1 ::::::::::::::
+  |   MD simulation time   :     3.5 ps       |
+  |   target T             :   400.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  :::::::::::::: starting MD   5 ::::::::::::::
+  |   MD simulation time   :     3.5 ps       |
+  |   target T             :   500.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  :::::::::::::: starting MD   8 ::::::::::::::
+  |   MD simulation time   :     3.5 ps       |
+  |   target T             :   500.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  :::::::::::::: starting MD   2 ::::::::::::::
+  |   MD simulation time   :     3.5 ps       |
+  |   target T             :   400.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  :::::::::::::: starting MD   6 ::::::::::::::
+  |   MD simulation time   :     3.5 ps       |
+  |   target T             :   500.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  :::::::::::::: starting MD   3 ::::::::::::::
+  |   MD simulation time   :     3.5 ps       |
+  |   target T             :   400.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  :::::::::::::: starting MD   4 ::::::::::::::
+  |   MD simulation time   :     3.5 ps       |
+  |   target T             :   400.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+  :::::::::::::: starting MD   7 ::::::::::::::
+  |   MD simulation time   :     3.5 ps       |
+  |   target T             :   500.0 K        |
+  |   timestep dt          :     5.0 fs       |
+  |   dump interval(trj)   :   100.0 fs       |
+  |   SHAKE algorithm      : true (all bonds) |
+*MD   4 completed successfully ...        1 min,  0.192 sec
+*MD   7 completed successfully ...        1 min,  0.322 sec
+*MD   6 completed successfully ...        1 min,  0.334 sec
+*MD   5 completed successfully ...        1 min,  0.353 sec
+*MD   2 completed successfully ...        1 min,  0.399 sec
+*MD   3 completed successfully ...        1 min,  0.433 sec
+*MD   1 completed successfully ...        1 min,  0.586 sec
+*MD   8 completed successfully ...        1 min,  0.645 sec
+ Appending file crest_rotamers_1.xyz with new structures
+ Optimizing all 695 structures from file "crest_rotamers_1.xyz" ...
+ ----------------------------------
+ optimization with tight thresholds
+ ----------------------------------
+ Optimization engine: ANCOPT
+ Hessian update type: BFGS
+ E/G convergence criteria:  0.100E-05 Eh, 0.800E-03 Eh/a0
+ maximum optimization steps: 200
+ |>0.1% |>10.1% |>20.0% |>30.1% |>40.0% |>50.1% |>60.0% |>70.1% |>80.0% |>90.1% |>100.0%
+ done.
+> 695 of 695 structures successfully optimized (100.0% success)
+> Total runtime for 695 optimizations:
+ * wall-time:     0 d,  0 h,  2 min, 44.391 sec
+ *  cpu-time:     0 d,  0 h, 21 min, 32.169 sec
+ * ratio c/w:     7.860 speedup
+> Corresponding to approximately 0.237 sec per processed structure
+
+CREGEN> running RMSDs ... done.
+CREGEN> E lowest :   -72.57780
+ 419 structures remain within     8.00 kcal/mol window
+
+     ========================================
+     |        Structure Crossing (GC)       |
+     ========================================
+
+ =============================
+  # threads =           8
+ =============================
+input  file name : crest_rotamers_2.xyz
+number of atoms                :      43
+number of points on xyz files  :     419
+conformer energy window  /kcal :    8.00
+CN per atom difference cut-off :  0.3000
+RMSD threshold (Ang, Bohr)     :  0.2500  0.4724
+max. # of generated structures :      350
+ # in E window         419
+  10.7 % done
+  35.2 % done
+  60.1 % done
+  85.3 % done
+ finished.
+ average rmsd w.r.t input     :     2.47262
+ number of clash discarded    :       13359
+ removed identical structures :         627
+
+ 350 structures written to confcross.xyz
+
+
+ ======================================
+ |  Multilevel Ensemble Optimization  |
+ ======================================
+ Optimizing all 350 structures from file "confcross.xyz" ...
+ ----------------------
+ crude pre-optimization
+ ----------------------
+ Optimization engine: ANCOPT
+ Hessian update type: BFGS
+ E/G convergence criteria:  0.500E-03 Eh, 0.100E-01 Eh/a0
+ maximum optimization steps: 200
+ |>0.3% |>10.0% |>20.0% |>30.0% |>40.0% |>50.0% |>60.0% |>70.3% |>80.0% |>90.3% |>100.0%
+ done.
+> 350 of 350 structures successfully optimized (100.0% success)
+> Total runtime for 350 optimizations:
+ * wall-time:     0 d,  0 h,  0 min, 55.915 sec
+ *  cpu-time:     0 d,  0 h,  7 min, 17.300 sec
+ * ratio c/w:     7.821 speedup
+> Corresponding to approximately 0.160 sec per processed structure
+
+CREGEN> running RMSDs ... done.
+CREGEN> E lowest :   -72.57778
+ 189 structures remain within    16.00 kcal/mol window
+ ----------------------------------
+ optimization with tight thresholds
+ ----------------------------------
+ Optimization engine: ANCOPT
+ Hessian update type: BFGS
+ E/G convergence criteria:  0.100E-05 Eh, 0.800E-03 Eh/a0
+ maximum optimization steps: 200
+ |>0.5% |>10.1% |>20.1% |>30.2% |>40.2% |>50.3% |>60.3% |>70.4% |>80.4% |>90.5% |>100.0%
+ done.
+> 189 of 189 structures successfully optimized (100.0% success)
+> Total runtime for 189 optimizations:
+ * wall-time:     0 d,  0 h,  1 min, 35.515 sec
+ *  cpu-time:     0 d,  0 h, 12 min,  7.408 sec
+ * ratio c/w:     7.616 speedup
+> Corresponding to approximately 0.505 sec per processed structure
+
+CREGEN> running RMSDs ... done.
+CREGEN> E lowest :   -72.57779
+ 86 structures remain within     8.00 kcal/mol window
+appending new structures to crest_rotamers_2.xyz
+CREGEN> running RMSDs ... done.
+CREGEN> E lowest :   -72.57780
+
+
+   ================================================
+   |           Final Geometry Optimization        |
+   ================================================
+ Optimizing all 451 structures from file "crest_rotamers_3.xyz" ...
+ ---------------------------------------
+ optimization with very tight thresholds
+ ---------------------------------------
+ Optimization engine: ANCOPT
+ Hessian update type: BFGS
+ E/G convergence criteria:  0.100E-06 Eh, 0.200E-03 Eh/a0
+ maximum optimization steps: 200
+ |>0.2% |>10.2% |>20.2% |>30.2% |>40.1% |>50.1% |>60.1% |>70.1% |>80.0% |>90.0% |>100.0%
+ done.
+> 451 of 451 structures successfully optimized (100.0% success)
+> Total runtime for 451 optimizations:
+ * wall-time:     0 d,  0 h,  1 min, 21.110 sec
+ *  cpu-time:     0 d,  0 h, 10 min, 11.494 sec
+ * ratio c/w:     7.539 speedup
+> Corresponding to approximately 0.180 sec per processed structure
+
+CREGEN> running RMSDs ... done.
+CREGEN> E lowest :   -72.57780
+ 416 structures remain within     8.00 kcal/mol window
+
+
+ --------------------------
+ Final Ensemble Information
+ --------------------------
+ input  file name : crest_rotamers_3.xyz
+ output file name : crest_rotamers_4.xyz
+ number of atoms                :   43
+ number of points on xyz files  :   451
+ RMSD threshold                 :   0.1250
+ Bconst threshold               :   0.0100
+ population threshold           :   0.0500
+ # fragment in coord            :     1
+ # bonds in reference structure :    46
+ number of reliable points      :   451
+ sorting energy window (EWIN)   :    8.0000 / kcal*mol⁻¹
+ reference state Etot           :  -72.577795969999997
+ number of doubles removed by rot/RMSD         :          35
+ total number unique points considered further :         416
+       Erel/kcal        Etot weight/tot  conformer     set   degen     origin
+       1   0.000   -72.57780    0.03755    0.11264       1       3
+       2   0.000   -72.57780    0.03755
+       3   0.000   -72.57780    0.03754
+       4   0.136   -72.57758    0.02988    0.08960       2       3
+       5   0.136   -72.57758    0.02987
+       6   0.136   -72.57758    0.02985
+       7   0.160   -72.57754    0.02866    0.08596       3       3
+       8   0.160   -72.57754    0.02865
+       9   0.160   -72.57754    0.02865
+      10   0.297   -72.57732    0.02277    0.04553       4       2
+      11   0.297   -72.57732    0.02276
+      12   0.315   -72.57729    0.02207    0.06619       5       3
+      13   0.315   -72.57729    0.02206
+      14   0.316   -72.57729    0.02205
+      15   0.440   -72.57709    0.01788    0.05362       6       3
+      16   0.440   -72.57709    0.01787
+      17   0.440   -72.57709    0.01787
+      18   0.547   -72.57692    0.01492    0.04476       7       3
+      19   0.547   -72.57692    0.01492
+      20   0.547   -72.57692    0.01492
+      21   0.588   -72.57686    0.01393    0.04178       8       3
+      22   0.588   -72.57686    0.01393
+      23   0.588   -72.57686    0.01393
+      24   0.631   -72.57679    0.01295    0.03883       9       3
+      25   0.632   -72.57679    0.01294
+      26   0.632   -72.57679    0.01294
+      27   0.725   -72.57664    0.01106    0.03318      10       3
+      28   0.725   -72.57664    0.01106
+      29   0.725   -72.57664    0.01106
+      30   0.734   -72.57663    0.01090    0.03268      11       3
+      31   0.734   -72.57663    0.01089
+      32   0.734   -72.57663    0.01089
+      33   0.762   -72.57658    0.01039    0.03116      12       3
+      34   0.762   -72.57658    0.01039
+      35   0.763   -72.57658    0.01038
+      36   0.778   -72.57656    0.01011    0.02023      13       2
+      37   0.778   -72.57656    0.01011
+      38   0.797   -72.57653    0.00980    0.02939      14       3
+      39   0.797   -72.57653    0.00980
+      40   0.797   -72.57653    0.00980
+      41   0.830   -72.57647    0.00927    0.01854      15       2
+      42   0.830   -72.57647    0.00927
+      43   0.833   -72.57647    0.00921    0.02762      16       3
+      44   0.833   -72.57647    0.00921
+      45   0.834   -72.57647    0.00920
+      46   0.867   -72.57641    0.00871    0.01741      17       2
+      47   0.867   -72.57641    0.00871
+      48   0.899   -72.57636    0.00825    0.02473      18       3
+      49   0.899   -72.57636    0.00824
+      50   0.900   -72.57636    0.00824
+      51   0.987   -72.57622    0.00710    0.01420      19       2
+      52   0.988   -72.57622    0.00710
+      53   1.047   -72.57613    0.00642    0.01281      20       2
+      54   1.050   -72.57612    0.00639
+      55   1.052   -72.57612    0.00637    0.01912      21       3
+      56   1.052   -72.57612    0.00637
+      57   1.052   -72.57612    0.00637
+      58   1.052   -72.57612    0.00637    0.00637      22       1
+      59   1.066   -72.57610    0.00622    0.01236      23       2
+      60   1.074   -72.57609    0.00614
+      61   1.080   -72.57608    0.00608    0.01823      24       3
+      62   1.080   -72.57607    0.00608
+      63   1.080   -72.57607    0.00607
+      64   1.169   -72.57593    0.00523    0.01568      25       3
+      65   1.169   -72.57593    0.00523
+      66   1.170   -72.57593    0.00522
+      67   1.179   -72.57592    0.00514    0.01542      26       3
+      68   1.179   -72.57592    0.00514
+      69   1.179   -72.57592    0.00514
+      70   1.432   -72.57551    0.00335    0.01005      27       3
+      71   1.433   -72.57551    0.00335
+      72   1.433   -72.57551    0.00335
+      73   1.557   -72.57531    0.00272    0.00815      28       3
+      74   1.558   -72.57531    0.00272
+      75   1.558   -72.57531    0.00271
+      76   1.705   -72.57508    0.00212    0.00635      29       3
+      77   1.705   -72.57508    0.00212
+      78   1.706   -72.57508    0.00212
+      79   1.808   -72.57491    0.00178    0.00356      30       2
+      80   1.808   -72.57491    0.00178
+      81   1.810   -72.57491    0.00177    0.00355      31       2
+      82   1.811   -72.57491    0.00177
+      83   1.923   -72.57473    0.00147    0.00439      32       3
+      84   1.924   -72.57473    0.00147
+      85   1.924   -72.57473    0.00146
+      86   2.375   -72.57401    0.00068    0.00068      33       1
+      87   2.406   -72.57396    0.00065    0.00130      34       2
+      88   2.406   -72.57396    0.00065
+      89   2.536   -72.57375    0.00052    0.00104      35       2
+      90   2.536   -72.57375    0.00052
+      91   2.571   -72.57370    0.00049    0.00147      36       3
+      92   2.572   -72.57370    0.00049
+      93   2.572   -72.57370    0.00049
+      94   2.637   -72.57359    0.00044    0.00175      37       4
+      95   2.638   -72.57359    0.00044
+      96   2.643   -72.57358    0.00044
+      97   2.645   -72.57358    0.00043
+      98   2.673   -72.57354    0.00041    0.00085      38       2
+      99   2.645   -72.57358    0.00043
+     100   2.675   -72.57353    0.00041    0.00123      39       3
+     101   2.678   -72.57353    0.00041
+     102   2.679   -72.57353    0.00041
+     103   2.702   -72.57349    0.00039    0.00039      40       1
+     104   2.704   -72.57349    0.00039    0.00118      41       3
+     105   2.704   -72.57349    0.00039
+     106   2.704   -72.57349    0.00039
+     107   2.705   -72.57348    0.00039    0.00078      42       2
+     108   2.706   -72.57348    0.00039
+     109   2.713   -72.57347    0.00039    0.00039      43       1
+     110   2.723   -72.57346    0.00038    0.00038      44       1
+     111   2.731   -72.57344    0.00038    0.00113      45       3
+     112   2.731   -72.57344    0.00038
+     113   2.731   -72.57344    0.00038
+     114   2.774   -72.57338    0.00035    0.00105      46       3
+     115   2.774   -72.57337    0.00035
+     116   2.775   -72.57337    0.00035
+     117   2.843   -72.57327    0.00031    0.00031      47       1
+     118   2.872   -72.57322    0.00030    0.00030      48       1
+     119   2.886   -72.57320    0.00029    0.00057      49       2
+     120   2.897   -72.57318    0.00028
+     121   2.898   -72.57318    0.00028    0.00085      50       3
+     122   2.899   -72.57318    0.00028
+     123   2.899   -72.57318    0.00028
+     124   2.914   -72.57315    0.00028    0.00083      51       3
+     125   2.914   -72.57315    0.00028
+     126   2.914   -72.57315    0.00028
+     127   2.933   -72.57312    0.00027    0.00053      52       2
+     128   2.934   -72.57312    0.00027
+     129   2.943   -72.57311    0.00026    0.00026      53       1
+     130   2.955   -72.57309    0.00026    0.00077      54       3
+     131   2.955   -72.57309    0.00026
+     132   2.956   -72.57309    0.00026
+     133   2.988   -72.57303    0.00024    0.00024      55       1
+     134   3.003   -72.57301    0.00024    0.00071      56       3
+     135   3.003   -72.57301    0.00024
+     136   3.003   -72.57301    0.00024
+     137   3.027   -72.57297    0.00023    0.00023      57       1
+     138   3.044   -72.57295    0.00022    0.00044      58       2
+     139   3.044   -72.57295    0.00022
+     140   3.050   -72.57294    0.00022    0.00044      59       2
+     141   3.050   -72.57294    0.00022
+     142   3.079   -72.57289    0.00021    0.00063      60       3
+     143   3.079   -72.57289    0.00021
+     144   3.080   -72.57289    0.00021
+     145   3.088   -72.57287    0.00021    0.00062      61       3
+     146   3.089   -72.57287    0.00021
+     147   3.089   -72.57287    0.00021
+     148   3.115   -72.57283    0.00020    0.00039      62       2
+     149   3.115   -72.57283    0.00020
+     150   3.117   -72.57283    0.00020    0.00059      63       3
+     151   3.118   -72.57283    0.00020
+     152   3.119   -72.57283    0.00020
+     153   3.140   -72.57279    0.00019    0.00057      64       3
+     154   3.140   -72.57279    0.00019
+     155   3.140   -72.57279    0.00019
+     156   3.155   -72.57277    0.00018    0.00055      65       3
+     157   3.155   -72.57277    0.00018
+     158   3.155   -72.57277    0.00018
+     159   3.170   -72.57274    0.00018    0.00036      66       2
+     160   3.171   -72.57274    0.00018
+     161   3.221   -72.57266    0.00016    0.00016      67       1
+     162   3.239   -72.57263    0.00016    0.00048      68       3
+     163   3.239   -72.57263    0.00016
+     164   3.239   -72.57263    0.00016
+     165   3.256   -72.57261    0.00015    0.00046      69       3
+     166   3.259   -72.57260    0.00015
+     167   3.259   -72.57260    0.00015
+     168   3.258   -72.57260    0.00015    0.00046      70       3
+     169   3.260   -72.57260    0.00015
+     170   3.260   -72.57260    0.00015
+     171   3.261   -72.57260    0.00015    0.00046      71       3
+     172   3.262   -72.57260    0.00015
+     173   3.259   -72.57260    0.00015
+     174   3.265   -72.57259    0.00015    0.00015      72       1
+     175   3.277   -72.57257    0.00015    0.00044      73       3
+     176   3.284   -72.57256    0.00015
+     177   3.293   -72.57255    0.00015
+     178   3.300   -72.57254    0.00014    0.00029      74       2
+     179   3.302   -72.57253    0.00014
+     180   3.311   -72.57252    0.00014    0.00042      75       3
+     181   3.311   -72.57252    0.00014
+     182   3.311   -72.57252    0.00014
+     183   3.311   -72.57252    0.00014    0.00014      76       1
+     184   3.312   -72.57252    0.00014    0.00014      77       1
+     185   3.313   -72.57252    0.00014    0.00014      78       1
+     186   3.329   -72.57249    0.00014    0.00027      79       2
+     187   3.336   -72.57248    0.00014
+     188   3.337   -72.57248    0.00014    0.00041      80       3
+     189   3.337   -72.57248    0.00014
+     190   3.337   -72.57248    0.00014
+     191   3.341   -72.57247    0.00013    0.00040      81       3
+     192   3.341   -72.57247    0.00013
+     193   3.341   -72.57247    0.00013
+     194   3.366   -72.57243    0.00013    0.00026      82       2
+     195   3.366   -72.57243    0.00013
+     196   3.386   -72.57240    0.00012    0.00025      83       2
+     197   3.386   -72.57240    0.00012
+     198   3.399   -72.57238    0.00012    0.00024      84       2
+     199   3.402   -72.57238    0.00012
+     200   3.406   -72.57237    0.00012    0.00012      85       1
+     201   3.424   -72.57234    0.00012    0.00023      86       2
+     202   3.424   -72.57234    0.00012
+     203   3.444   -72.57231    0.00011    0.00023      87       2
+     204   3.444   -72.57231    0.00011
+     205   3.466   -72.57227    0.00011    0.00011      88       1
+     206   3.485   -72.57224    0.00011    0.00021      89       2
+     207   3.485   -72.57224    0.00011
+     208   3.504   -72.57221    0.00010    0.00020      90       2
+     209   3.505   -72.57221    0.00010
+     210   3.518   -72.57219    0.00010    0.00010      91       1
+     211   3.557   -72.57213    0.00009    0.00028      92       3
+     212   3.557   -72.57213    0.00009
+     213   3.557   -72.57213    0.00009
+     214   3.562   -72.57212    0.00009    0.00028      93       3
+     215   3.563   -72.57212    0.00009
+     216   3.564   -72.57212    0.00009
+     217   3.570   -72.57211    0.00009    0.00009      94       1
+     218   3.570   -72.57211    0.00009    0.00027      95       3
+     219   3.570   -72.57211    0.00009
+     220   3.571   -72.57211    0.00009
+     221   3.607   -72.57205    0.00009    0.00009      96       1
+     222   3.625   -72.57202    0.00008    0.00025      97       3
+     223   3.628   -72.57201    0.00008
+     224   3.628   -72.57201    0.00008
+     225   3.668   -72.57195    0.00008    0.00015      98       2
+     226   3.684   -72.57192    0.00008
+     227   3.701   -72.57190    0.00007    0.00015      99       2
+     228   3.701   -72.57190    0.00007
+     229   3.727   -72.57186    0.00007    0.00014     100       2
+     230   3.732   -72.57185    0.00007
+     231   3.745   -72.57183    0.00007    0.00020     101       3
+     232   3.745   -72.57183    0.00007
+     233   3.745   -72.57183    0.00007
+     234   3.748   -72.57182    0.00007    0.00014     102       2
+     235   3.748   -72.57182    0.00007
+     236   3.779   -72.57177    0.00006    0.00006     103       1
+     237   3.786   -72.57176    0.00006    0.00013     104       2
+     238   3.786   -72.57176    0.00006
+     239   3.803   -72.57174    0.00006    0.00006     105       1
+     240   3.815   -72.57172    0.00006    0.00012     106       2
+     241   3.815   -72.57172    0.00006
+     242   3.822   -72.57171    0.00006    0.00006     107       1
+     243   3.830   -72.57169    0.00006    0.00012     108       2
+     244   3.831   -72.57169    0.00006
+     245   3.838   -72.57168    0.00006    0.00012     109       2
+     246   3.838   -72.57168    0.00006
+     247   3.862   -72.57164    0.00006    0.00006     110       1
+     248   3.877   -72.57162    0.00005    0.00016     111       3
+     249   3.878   -72.57162    0.00005
+     250   3.878   -72.57162    0.00005
+     251   3.885   -72.57161    0.00005    0.00011     112       2
+     252   3.886   -72.57160    0.00005
+     253   3.912   -72.57156    0.00005    0.00005     113       1
+     254   3.946   -72.57151    0.00005    0.00005     114       1
+     255   3.946   -72.57151    0.00005    0.00005     115       1
+     256   3.955   -72.57149    0.00005    0.00014     116       3
+     257   3.955   -72.57149    0.00005
+     258   3.956   -72.57149    0.00005
+     259   4.011   -72.57140    0.00004    0.00013     117       3
+     260   4.011   -72.57140    0.00004
+     261   4.011   -72.57140    0.00004
+     262   4.085   -72.57129    0.00004    0.00004     118       1
+     263   4.127   -72.57122    0.00004    0.00004     119       1
+     264   4.166   -72.57116    0.00003    0.00007     120       2
+     265   4.166   -72.57116    0.00003
+     266   4.169   -72.57115    0.00003    0.00010     121       3
+     267   4.169   -72.57115    0.00003
+     268   4.169   -72.57115    0.00003
+     269   4.172   -72.57115    0.00003    0.00007     122       2
+     270   4.172   -72.57115    0.00003
+     271   4.176   -72.57114    0.00003    0.00007     123       2
+     272   4.180   -72.57113    0.00003
+     273   4.195   -72.57111    0.00003    0.00006     124       2
+     274   4.209   -72.57109    0.00003
+     275   4.201   -72.57110    0.00003    0.00003     125       1
+     276   4.214   -72.57108    0.00003    0.00003     126       1
+     277   4.229   -72.57106    0.00003    0.00006     127       2
+     278   4.233   -72.57105    0.00003
+     279   4.255   -72.57102    0.00003    0.00003     128       1
+     280   4.260   -72.57101    0.00003    0.00009     129       3
+     281   4.260   -72.57101    0.00003
+     282   4.261   -72.57101    0.00003
+     283   4.261   -72.57101    0.00003    0.00009     130       3
+     284   4.261   -72.57101    0.00003
+     285   4.262   -72.57100    0.00003
+     286   4.291   -72.57096    0.00003    0.00003     131       1
+     287   4.301   -72.57094    0.00003    0.00003     132       1
+     288   4.323   -72.57091    0.00003    0.00008     133       3
+     289   4.323   -72.57091    0.00003
+     290   4.323   -72.57091    0.00003
+     291   4.329   -72.57090    0.00003    0.00008     134       3
+     292   4.329   -72.57090    0.00003
+     293   4.330   -72.57090    0.00003
+     294   4.344   -72.57087    0.00002    0.00005     135       2
+     295   4.344   -72.57087    0.00002
+     296   4.378   -72.57082    0.00002    0.00002     136       1
+     297   4.390   -72.57080    0.00002    0.00002     137       1
+     298   4.398   -72.57079    0.00002    0.00007     138       3
+     299   4.398   -72.57079    0.00002
+     300   4.399   -72.57079    0.00002
+     301   4.429   -72.57074    0.00002    0.00004     139       2
+     302   4.429   -72.57074    0.00002
+     303   4.435   -72.57073    0.00002    0.00004     140       2
+     304   4.435   -72.57073    0.00002
+     305   4.505   -72.57062    0.00002    0.00002     141       1
+     306   4.556   -72.57054    0.00002    0.00002     142       1
+     307   4.600   -72.57047    0.00002    0.00002     143       1
+     308   4.606   -72.57046    0.00002    0.00002     144       1
+     309   4.634   -72.57041    0.00002    0.00003     145       2
+     310   4.635   -72.57041    0.00002
+     311   4.677   -72.57034    0.00001    0.00004     146       3
+     312   4.677   -72.57034    0.00001
+     313   4.677   -72.57034    0.00001
+     314   4.695   -72.57031    0.00001    0.00001     147       1
+     315   4.695   -72.57031    0.00001    0.00003     148       2
+     316   4.696   -72.57031    0.00001
+     317   4.715   -72.57028    0.00001    0.00003     149       2
+     318   4.715   -72.57028    0.00001
+     319   4.721   -72.57027    0.00001    0.00004     150       3
+     320   4.721   -72.57027    0.00001
+     321   4.721   -72.57027    0.00001
+     322   4.735   -72.57025    0.00001    0.00001     151       1
+     323   4.741   -72.57024    0.00001    0.00001     152       1
+     324   4.755   -72.57022    0.00001    0.00001     153       1
+     325   4.809   -72.57013    0.00001    0.00001     154       1
+     326   4.846   -72.57007    0.00001    0.00001     155       1
+     327   4.860   -72.57005    0.00001    0.00002     156       2
+     328   4.862   -72.57005    0.00001
+     329   4.882   -72.57002    0.00001    0.00003     157       3
+     330   4.882   -72.57002    0.00001
+     331   4.882   -72.57002    0.00001
+     332   4.934   -72.56993    0.00001    0.00002     158       2
+     333   4.939   -72.56993    0.00001
+     334   4.942   -72.56992    0.00001    0.00002     159       2
+     335   4.942   -72.56992    0.00001
+     336   4.963   -72.56989    0.00001    0.00001     160       1
+     337   4.978   -72.56986    0.00001    0.00001     161       1
+     338   5.006   -72.56982    0.00001    0.00001     162       1
+     339   5.013   -72.56981    0.00001    0.00001     163       1
+     340   5.019   -72.56980    0.00001    0.00002     164       3
+     341   5.019   -72.56980    0.00001
+     342   5.019   -72.56980    0.00001
+     343   5.040   -72.56976    0.00001    0.00002     165       3
+     344   5.040   -72.56976    0.00001
+     345   5.040   -72.56976    0.00001
+     346   5.050   -72.56975    0.00001    0.00002     166       3
+     347   5.050   -72.56975    0.00001
+     348   5.050   -72.56975    0.00001
+     349   5.092   -72.56968    0.00001    0.00001     167       1
+     350   5.116   -72.56964    0.00001    0.00001     168       2
+     351   5.117   -72.56964    0.00001
+     352   5.163   -72.56957    0.00001    0.00001     169       1
+     353   5.168   -72.56956    0.00001    0.00001     170       1
+     354   5.187   -72.56953    0.00001    0.00002     171       3
+     355   5.187   -72.56953    0.00001
+     356   5.187   -72.56953    0.00001
+     357   5.198   -72.56951    0.00001    0.00001     172       1
+     358   5.336   -72.56929    0.00000    0.00001     173       2
+     359   5.337   -72.56929    0.00000
+     360   5.389   -72.56921    0.00000    0.00000     174       1
+     361   5.428   -72.56915    0.00000    0.00000     175       1
+     362   5.429   -72.56914    0.00000    0.00001     176       2
+     363   5.429   -72.56914    0.00000
+     364   5.447   -72.56912    0.00000    0.00001     177       2
+     365   5.447   -72.56912    0.00000
+     366   5.557   -72.56894    0.00000    0.00000     178       1
+     367   5.597   -72.56888    0.00000    0.00001     179       2
+     368   5.598   -72.56888    0.00000
+     369   5.627   -72.56883    0.00000    0.00001     180       2
+     370   5.628   -72.56883    0.00000
+     371   5.629   -72.56883    0.00000    0.00000     181       1
+     372   5.670   -72.56876    0.00000    0.00000     182       1
+     373   5.689   -72.56873    0.00000    0.00000     183       1
+     374   5.723   -72.56868    0.00000    0.00000     184       1
+     375   5.740   -72.56865    0.00000    0.00001     185       3
+     376   5.740   -72.56865    0.00000
+     377   5.740   -72.56865    0.00000
+     378   5.780   -72.56858    0.00000    0.00000     186       2
+     379   5.780   -72.56858    0.00000
+     380   5.809   -72.56854    0.00000    0.00000     187       1
+     381   5.848   -72.56848    0.00000    0.00000     188       2
+     382   5.848   -72.56848    0.00000
+     383   5.869   -72.56844    0.00000    0.00001     189       3
+     384   5.869   -72.56844    0.00000
+     385   5.870   -72.56844    0.00000
+     386   5.880   -72.56843    0.00000    0.00000     190       1
+     387   5.917   -72.56837    0.00000    0.00000     191       1
+     388   5.953   -72.56831    0.00000    0.00000     192       2
+     389   5.953   -72.56831    0.00000
+     390   5.959   -72.56830    0.00000    0.00000     193       2
+     391   5.959   -72.56830    0.00000
+     392   5.967   -72.56829    0.00000    0.00000     194       1
+     393   5.970   -72.56828    0.00000    0.00000     195       1
+     394   5.976   -72.56827    0.00000    0.00000     196       2
+     395   5.976   -72.56827    0.00000
+     396   5.996   -72.56824    0.00000    0.00000     197       2
+     397   5.997   -72.56824    0.00000
+     398   6.007   -72.56822    0.00000    0.00000     198       1
+     399   6.074   -72.56812    0.00000    0.00000     199       1
+     400   6.371   -72.56764    0.00000    0.00000     200       1
+     401   6.603   -72.56727    0.00000    0.00000     201       2
+     402   6.603   -72.56727    0.00000
+     403   6.656   -72.56719    0.00000    0.00000     202       2
+     404   6.674   -72.56716    0.00000
+     405   6.680   -72.56715    0.00000    0.00000     203       1
+     406   6.662   -72.56718    0.00000    0.00000     204       1
+     407   6.725   -72.56708    0.00000    0.00000     205       1
+     408   6.835   -72.56690    0.00000    0.00000     206       1
+     409   6.885   -72.56682    0.00000    0.00000     207       1
+     410   7.001   -72.56664    0.00000    0.00000     208       1
+     411   7.057   -72.56655    0.00000    0.00000     209       1
+     412   7.087   -72.56650    0.00000    0.00000     210       1
+     413   7.130   -72.56643    0.00000    0.00000     211       1
+     414   7.275   -72.56620    0.00000    0.00000     212       1
+     415   7.572   -72.56573    0.00000    0.00000     213       1
+     416   7.978   -72.56508    0.00000    0.00000     214       1
+T /K                                  :   298.15
+E lowest                              :   -72.57780
+ensemble average energy (kcal)        :    0.638
+ensemble entropy (J/mol K, cal/mol K) :   36.227    8.659
+ensemble free energy (kcal/mol)       :   -2.582
+population of lowest in %             :   11.264
+ number of unique conformers for further calc          214
+ list of relative energies saved as "crest.energies"
+
+ -----------------
+ Wall Time Summary
+ -----------------
+ CREST runtime (total)               0 d,  0 h, 38 min, 13.572 sec
+ ------------------------------------------------------------------
+ Trial metadynamics (MTD)   ...        0 min, 16.230 sec (  0.708%)
+ Metadynamics (MTD)         ...        7 min, 45.648 sec ( 20.302%)
+ Geometry optimization      ...       26 min, 35.391 sec ( 69.559%)
+ Molecular dynamics (MD)    ...        1 min,  0.807 sec (  2.651%)
+ Genetic crossing (GC)      ...        2 min, 32.820 sec (  6.663%)
+ I/O and setup              ...        0 min,  2.675 sec (  0.117%)
+ ------------------------------------------------------------------
+ * wall-time:     0 d,  0 h, 38 min, 13.572 sec
+ *  cpu-time:     0 d,  4 h, 51 min, 28.211 sec
+ * ratio c/w:     7.625 speedup
+ ------------------------------------------------------------------
+ * Total number of energy+grad calls: 239335
+
+ CREST terminated normally.

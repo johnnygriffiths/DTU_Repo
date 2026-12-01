@@ -1,0 +1,148 @@
+
+       ╔════════════════════════════════════════════╗
+       ║            ___ ___ ___ ___ _____           ║
+       ║           / __| _ \ __/ __|_   _|          ║
+       ║          | (__|   / _|\__ \ | |            ║
+       ║           \___|_|_\___|___/ |_|            ║
+       ║                                            ║
+       ║  Conformer-Rotamer Ensemble Sampling Tool  ║
+       ║          based on the xTB methods          ║
+       ║                                            ║
+       ╚════════════════════════════════════════════╝
+       Version 3.0.2, Tue, 05 August 16:25:20, 08/05/2025
+       commit (6914a25) compiled by 'usr@b54ea9d7c43e'
+
+   Cite work conducted with this code as
+
+   • P.Pracht, F.Bohle, S.Grimme, PCCP, 2020, 22, 7169-7192.
+   • S.Grimme, JCTC, 2019, 15, 2847-2862.
+   • P.Pracht, S.Grimme, C.Bannwarth, F.Bohle, S.Ehlert,
+     G.Feldmann, J.Gorges, M.Müller, T.Neudecker, C.Plett,
+     S.Spicher, P.Steinbach, P.Wesołowski, F.Zeller,
+     J. Chem. Phys., 2024, 160, 114110.
+
+   for works involving QCG cite
+
+   • S.Spicher, C.Plett, P.Pracht, A.Hansen, S.Grimme,
+     JCTC, 2022, 18 (5), 3174-3189.
+   • C.Plett, S. Grimme,
+     Angew. Chem. Int. Ed. 2023, 62, e202214477.
+
+   for works involving MECP screening cite
+
+   • P.Pracht, C.Bannwarth, JCTC, 2022, 18 (10), 6370-6385.
+
+   Original code
+     P.Pracht, S.Grimme, Universität Bonn, MCTC
+   with help from (alphabetical order):
+     C.Bannwarth, F.Bohle, S.Ehlert, G.Feldmann, J.Gorges,
+     S.Grimme, C.Plett, P.Pracht, S.Spicher, P.Steinbach,
+     P.Wesolowski, F.Zeller
+
+   Online documentation is available at
+   https://crest-lab.github.io/crest-docs/
+
+   This program is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+   GNU Lesser General Public License (LGPL) for more details.
+
+ Command line input:
+ $ crest deoxy_ref.xyz --cregen deoxy_opt_geometries.xyz --T 8 --ewin 4
+
+  --cregen : CREGEN standalone usage. Sorting file <deoxy_opt_geometries.xyz>
+  --T 8 (CPUs/Threads selected)
+  --ewin 4
+
+> Setting up backup calculator ... done.
+ ----------------
+ Calculation info
+ ----------------
+> User-defined calculation level:
+ : xTB calculation via tblite lib
+ : GFN2-xTB level
+ :   Molecular charge    : 0
+ :   Fermi temperature   : 300.00000
+ :   Accuracy            : 1.00000
+ :   max SCC cycles      : 500
+
+ Using only the cregen sorting routine.
+ input  file name : deoxy_opt_geometries.xyz
+ output file name : deoxy_opt_geometries.xyz.sorted
+ number of atoms                :   39
+ number of points on xyz files  :   199
+ RMSD threshold                 :   0.1250
+ Bconst threshold               :   0.0100
+ population threshold           :   0.0500
+ # fragment in coord            :     1
+ # bonds in reference structure :    41
+ number of reliable points      :   199
+ sorting energy window (EWIN)   :    4.0000 / kcal*mol⁻¹
+ number of removed by energy    :   156
+ number of remaining points     :   43
+ reference state Etot           :  -1067.1380645300001     
+CREGEN> running RMSDs ... done.
+ number of doubles removed by rot/RMSD         :           4
+ total number unique points considered further :          39
+       Erel/kcal        Etot weight/tot  conformer     set   degen     origin
+       1   0.000 -1067.13806    0.38471    0.38471       1       1     
+       2   0.173 -1067.13779    0.28753    0.28753       2       1     
+       3   0.658 -1067.13702    0.12684    0.12684       3       1     
+       4   0.800 -1067.13679    0.09989    0.09989       4       1     
+       5   1.561 -1067.13558    0.02765    0.02765       5       1     
+       6   2.058 -1067.13479    0.01197    0.01197       6       1     
+       7   2.259 -1067.13446    0.00852    0.00852       7       1     
+       8   2.324 -1067.13436    0.00765    0.00765       8       1     
+       9   2.693 -1067.13377    0.00410    0.00410       9       1     
+      10   2.696 -1067.13377    0.00408    0.00408      10       1     
+      11   2.821 -1067.13357    0.00330    0.00635      11       2     
+      12   2.870 -1067.13349    0.00304                                
+      13   2.922 -1067.13341    0.00279    0.00279      12       1     
+      14   2.937 -1067.13338    0.00272    0.00272      13       1     
+      15   3.081 -1067.13316    0.00213    0.00213      14       1     
+      16   3.107 -1067.13311    0.00204    0.00204      15       1     
+      17   3.118 -1067.13310    0.00200    0.00200      16       1     
+      18   3.182 -1067.13299    0.00180    0.00180      17       1     
+      19   3.317 -1067.13278    0.00143    0.00143      18       1     
+      20   3.383 -1067.13267    0.00128    0.00128      19       1     
+      21   3.404 -1067.13264    0.00124    0.00124      20       1     
+      22   3.470 -1067.13254    0.00111    0.00111      21       1     
+      23   3.485 -1067.13251    0.00108    0.00108      22       1     
+      24   3.572 -1067.13237    0.00093    0.00181      23       2     
+      25   3.610 -1067.13231    0.00087                                
+      26   3.596 -1067.13233    0.00089    0.00089      24       1     
+      27   3.629 -1067.13228    0.00085    0.00085      25       1     
+      28   3.640 -1067.13226    0.00083    0.00083      26       1     
+      29   3.709 -1067.13215    0.00074    0.00074      27       1     
+      30   3.729 -1067.13212    0.00071    0.00071      28       1     
+      31   3.736 -1067.13211    0.00071    0.00071      29       1     
+      32   3.794 -1067.13202    0.00064    0.00064      30       1     
+      33   3.799 -1067.13201    0.00063    0.00063      31       1     
+      34   3.811 -1067.13199    0.00062    0.00062      32       1     
+      35   3.836 -1067.13195    0.00060    0.00060      33       1     
+      36   3.846 -1067.13194    0.00059    0.00059      34       1     
+      37   3.875 -1067.13189    0.00056    0.00056      35       1     
+      38   3.976 -1067.13173    0.00047    0.00047      36       1     
+      39   3.995 -1067.13170    0.00046    0.00046      37       1     
+T /K                                  :   298.15
+E lowest                              : -1067.13806
+ensemble average energy (kcal)        :    0.461
+ensemble entropy (J/mol K, cal/mol K) :   14.410    3.444
+ensemble free energy (kcal/mol)       :   -1.027
+population of lowest in %             :   38.471
+ number of unique conformers for further calc           37
+ list of relative energies saved as "crest.energies"
+
+ -----------------
+ Wall Time Summary
+ -----------------
+ CREST runtime (total)               0 d,  0 h,  0 min,  0.158 sec
+ ------------------------------------------------------------------
+ CREGEN                     ...        0 min,  0.129 sec ( 81.822%)
+ I/O and setup              ...        0 min,  0.029 sec ( 18.178%)
+ ------------------------------------------------------------------
+ * wall-time:     0 d,  0 h,  0 min,  0.158 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.174 sec
+ * ratio c/w:     1.104 speedup
+ ------------------------------------------------------------------
+ CREST terminated normally.

@@ -1,0 +1,155 @@
+#!/bin/bash
+
+# Print instructions in case no arguments are given
+if [ ! -n "$1" ]; then
+echo "This script must be executed as following:
+submit_eT_array inputdir_or_files [options]
+   inputdir_or_files   A directory containing .inp files, or a quoted glob
+                       such as 'eT_inputs/C/*.inp'
+Options are
+   -q    Specifies the queue to which the jobs will be submitted (default 'xeon24el8')
+   -t    Specifies the maximum time each job will be running (in h, default '48')
+   -n    Number of jobs to split the inputs over (default '5'). Each job
+         runs its share of the inputs one after another.
+"
+exit
+fi
+
+# Save input variables
+
+INPUT=$1
+
+shift
+# Define default values for optional keywords
+QUEUE="xeon24el8"   # xeon24el8, xeon32_4096
+CORES=16
+WTIME=48
+mem=8
+NCHUNK=5
+
+# Use values of optional keywords if specified
+while [ $# -gt 0 ]
+do
+ case $1 in
+  -q | -queue )
+   QUEUE=$2
+   shift; shift;;
+  -t | -time )
+   WTIME=$2
+   shift; shift;;
+  -n | -njobs )
+   NCHUNK=$2
+   shift; shift;;
+
+  *   )
+   echo "Can't figure out, what to do with keyword " $1
+   exit ;;
+ esac
+done
+
+ORGDIR=$(pwd)
+
+# Build the list of input files (one per line, absolute paths)
+if [ -d "${INPUT}" ]; then
+   INPUT_DIR=$(realpath "${INPUT}")
+   FILES=$(ls "${INPUT}"/*.inp 2>/dev/null)
+else
+   INPUT_DIR=$(realpath "$(dirname "${INPUT}")")
+   FILES=$(ls ${INPUT} 2>/dev/null)
+fi
+
+# Name the job after the last two folders (e.g. eT_inputs_augpVTZ_C), so that
+# submissions for different basis sets do not overwrite each other's list files
+JOB="$(basename "$(dirname "${INPUT_DIR}")")_$(basename "${INPUT_DIR}")"
+
+if [ -z "${FILES}" ]; then
+   echo "error, no .inp files found for ${INPUT}"
+   exit
+fi
+
+LIST="${ORGDIR}/array_${JOB}.list"
+: > "${LIST}"
+for f in ${FILES}; do
+   # Skip inputs that already have a finished output
+   if grep -q "eT terminated successfully" "${f%.inp}.out" 2>/dev/null; then
+      continue
+   fi
+   echo "$(realpath "$f")" >> "${LIST}"
+done
+
+NJOBS=$(wc -l < "${LIST}")
+if [ "${NJOBS}" -eq 0 ]; then
+   echo "Nothing to submit: all inputs already have a finished output"
+   exit
+fi
+
+# Never use more jobs than there are inputs
+if [ "${NCHUNK}" -gt "${NJOBS}" ]; then
+   NCHUNK=${NJOBS}
+fi
+
+mkdir -p "${ORGDIR}/slurm_logs"
+
+SUBMIT="bsub_${JOB}.tmp"
+
+cat > $SUBMIT <<!EOSLURM
+#!/bin/bash
+#SBATCH --job-name=${JOB}
+#SBATCH --time=${WTIME}:00:00
+#SBATCH -N 1
+#SBATCH -n $CORES
+#SBATCH --partition=$QUEUE
+#SBATCH --mem-per-cpu=${mem}GB
+#SBATCH --array=1-${NCHUNK}
+#SBATCH --output=${ORGDIR}/slurm_logs/${JOB}_%A_%a.log
+
+module purge
+ml foss
+ml CMake/3.26.3-GCCcore-12.3.0
+ml Python/3.11.3-GCCcore-12.3.0
+ml imkl/2023.1.0
+ml HDF5/1.14.0-iimpi-2023a
+ml Eigen/3.4.0-GCCcore-12.3.0
+ml Boost/1.82.0-GCC-12.3.0
+ml Ninja/1.11.1-GCCcore-12.3.0
+ml Libint/2.7.2-GCC-12.3.0-lmax-6-cp2k
+
+date
+
+# This job runs every ${NCHUNK}th input of the list, starting at its task number
+for LINE in \$(seq \${SLURM_ARRAY_TASK_ID} ${NCHUNK} ${NJOBS}); do
+
+   INPUT_FILE=\$(sed -n "\${LINE}p" "${LIST}")
+   JOBDIR=\$(dirname "\${INPUT_FILE}")
+   NAME=\$(basename "\${INPUT_FILE}" .inp)
+
+   cd "\${JOBDIR}"
+
+   # Skip inputs that finished in an earlier submission
+   if grep -q "eT terminated successfully" "\${NAME}.out" 2>/dev/null; then
+      echo "Skipping \${NAME}: already finished"
+      continue
+   fi
+
+   echo "Running \${NAME} (list line \${LINE})"
+   date
+
+   # Each run gets its own scratch directory, so jobs that land on the
+   # same node do not overwrite each other's files
+   SCRATCH=/tmp/eT_\${SLURM_ARRAY_JOB_ID}_\${SLURM_ARRAY_TASK_ID}_\${LINE}
+   mkdir -p "\${SCRATCH}"
+
+   /home/kemi/raknud/software/eT-combined/build/eT_launch.py "\${NAME}.inp" --scratch="\${SCRATCH}" --omp=$CORES -basis=/home/kemi/jochar/Cyano/BasisSets/
+
+   rm -rf "\${SCRATCH}"
+
+done
+
+date
+
+!EOSLURM
+
+# Submit the job
+
+echo "Submitting ${NJOBS} inputs from ${LIST}, split over ${NCHUNK} jobs"
+sbatch $SUBMIT

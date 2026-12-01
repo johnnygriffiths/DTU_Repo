@@ -1,0 +1,131 @@
+
+       ╔════════════════════════════════════════════╗
+       ║            ___ ___ ___ ___ _____           ║
+       ║           / __| _ \ __/ __|_   _|          ║
+       ║          | (__|   / _|\__ \ | |            ║
+       ║           \___|_|_\___|___/ |_|            ║
+       ║                                            ║
+       ║  Conformer-Rotamer Ensemble Sampling Tool  ║
+       ║          based on the xTB methods          ║
+       ║                                            ║
+       ╚════════════════════════════════════════════╝
+       Version 3.0.2, Tue, 05 August 16:25:20, 08/05/2025
+       commit (6914a25) compiled by 'usr@b54ea9d7c43e'
+
+   Cite work conducted with this code as
+
+   • P.Pracht, F.Bohle, S.Grimme, PCCP, 2020, 22, 7169-7192.
+   • S.Grimme, JCTC, 2019, 15, 2847-2862.
+   • P.Pracht, S.Grimme, C.Bannwarth, F.Bohle, S.Ehlert,
+     G.Feldmann, J.Gorges, M.Müller, T.Neudecker, C.Plett,
+     S.Spicher, P.Steinbach, P.Wesołowski, F.Zeller,
+     J. Chem. Phys., 2024, 160, 114110.
+
+   for works involving QCG cite
+
+   • S.Spicher, C.Plett, P.Pracht, A.Hansen, S.Grimme,
+     JCTC, 2022, 18 (5), 3174-3189.
+   • C.Plett, S. Grimme,
+     Angew. Chem. Int. Ed. 2023, 62, e202214477.
+
+   for works involving MECP screening cite
+
+   • P.Pracht, C.Bannwarth, JCTC, 2022, 18 (10), 6370-6385.
+
+   Original code
+     P.Pracht, S.Grimme, Universität Bonn, MCTC
+   with help from (alphabetical order):
+     C.Bannwarth, F.Bohle, S.Ehlert, G.Feldmann, J.Gorges,
+     S.Grimme, C.Plett, P.Pracht, S.Spicher, P.Steinbach,
+     P.Wesolowski, F.Zeller
+
+   Online documentation is available at
+   https://crest-lab.github.io/crest-docs/
+
+   This program is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+   GNU Lesser General Public License (LGPL) for more details.
+
+ Command line input:
+ $ crest control_ref.xyz --cregen control_opt_geometries.xyz --T 8 --ewin 4
+
+  --cregen : CREGEN standalone usage. Sorting file <control_opt_geometries.xyz>
+  --T 8 (CPUs/Threads selected)
+  --ewin 4
+
+> Setting up backup calculator ... done.
+ ----------------
+ Calculation info
+ ----------------
+> User-defined calculation level:
+ : xTB calculation via tblite lib
+ : GFN2-xTB level
+ :   Molecular charge    : 0
+ :   Fermi temperature   : 300.00000
+ :   Accuracy            : 1.00000
+ :   max SCC cycles      : 500
+
+ Using only the cregen sorting routine.
+ input  file name : control_opt_geometries.xyz
+ output file name : control_opt_geometries.xyz.sorted
+ number of atoms                :   31
+ number of points on xyz files  :   83
+ RMSD threshold                 :   0.1250
+ Bconst threshold               :   0.0100
+ population threshold           :   0.0500
+ # fragment in coord            :     1
+ # bonds in reference structure :    32
+ number of reliable points      :    83
+ sorting energy window (EWIN)   :    4.0000 / kcal*mol⁻¹
+ number of removed by energy    :   59
+ number of remaining points     :   24
+ reference state Etot           :  -875.21991977899995     
+CREGEN> running RMSDs ... done.
+ number of doubles removed by rot/RMSD         :           2
+ total number unique points considered further :          22
+       Erel/kcal        Etot weight/tot  conformer     set   degen     origin
+       1   0.000  -875.21992    0.49195    0.49195       1       1     
+       2   0.117  -875.21973    0.40379    0.40379       2       1     
+       3   1.768  -875.21710    0.02496    0.02496       3       1     
+       4   1.910  -875.21688    0.01962    0.01962       4       1     
+       5   2.116  -875.21655    0.01388    0.02775       5       2     
+       6   2.116  -875.21655    0.01388                                
+       7   2.527  -875.21589    0.00694    0.00694       6       1     
+       8   2.797  -875.21546    0.00440    0.00440       7       1     
+       9   3.048  -875.21506    0.00288    0.00576       8       2     
+      10   3.048  -875.21506    0.00288                                
+      11   3.189  -875.21484    0.00227    0.00455       9       2     
+      12   3.189  -875.21484    0.00227                                
+      13   3.319  -875.21463    0.00182    0.00182      10       1     
+      14   3.465  -875.21440    0.00143    0.00143      11       1     
+      15   3.606  -875.21417    0.00113    0.00113      12       1     
+      16   3.631  -875.21413    0.00108    0.00108      13       1     
+      17   3.647  -875.21411    0.00105    0.00105      14       1     
+      18   3.665  -875.21408    0.00102    0.00102      15       1     
+      19   3.792  -875.21388    0.00082    0.00082      16       1     
+      20   3.868  -875.21376    0.00072    0.00072      17       1     
+      21   3.966  -875.21360    0.00061    0.00123      18       2     
+      22   3.966  -875.21360    0.00061                                
+T /K                                  :   298.15
+E lowest                              :  -875.21992
+ensemble average energy (kcal)        :    0.287
+ensemble entropy (J/mol K, cal/mol K) :    9.920    2.371
+ensemble free energy (kcal/mol)       :   -0.707
+population of lowest in %             :   49.195
+ number of unique conformers for further calc           18
+ list of relative energies saved as "crest.energies"
+
+ -----------------
+ Wall Time Summary
+ -----------------
+ CREST runtime (total)               0 d,  0 h,  0 min,  0.068 sec
+ ------------------------------------------------------------------
+ CREGEN                     ...        0 min,  0.046 sec ( 67.818%)
+ I/O and setup              ...        0 min,  0.022 sec ( 32.182%)
+ ------------------------------------------------------------------
+ * wall-time:     0 d,  0 h,  0 min,  0.068 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.134 sec
+ * ratio c/w:     1.990 speedup
+ ------------------------------------------------------------------
+ CREST terminated normally.

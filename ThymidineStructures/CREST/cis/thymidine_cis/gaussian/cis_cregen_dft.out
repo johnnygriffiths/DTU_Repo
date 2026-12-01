@@ -1,0 +1,132 @@
+
+       ╔════════════════════════════════════════════╗
+       ║            ___ ___ ___ ___ _____           ║
+       ║           / __| _ \ __/ __|_   _|          ║
+       ║          | (__|   / _|\__ \ | |            ║
+       ║           \___|_|_\___|___/ |_|            ║
+       ║                                            ║
+       ║  Conformer-Rotamer Ensemble Sampling Tool  ║
+       ║          based on the xTB methods          ║
+       ║                                            ║
+       ╚════════════════════════════════════════════╝
+       Version 3.0.2, Tue, 05 August 16:25:20, 08/05/2025
+       commit (6914a25) compiled by 'usr@b54ea9d7c43e'
+
+   Cite work conducted with this code as
+
+   • P.Pracht, F.Bohle, S.Grimme, PCCP, 2020, 22, 7169-7192.
+   • S.Grimme, JCTC, 2019, 15, 2847-2862.
+   • P.Pracht, S.Grimme, C.Bannwarth, F.Bohle, S.Ehlert,
+     G.Feldmann, J.Gorges, M.Müller, T.Neudecker, C.Plett,
+     S.Spicher, P.Steinbach, P.Wesołowski, F.Zeller,
+     J. Chem. Phys., 2024, 160, 114110.
+
+   for works involving QCG cite
+
+   • S.Spicher, C.Plett, P.Pracht, A.Hansen, S.Grimme,
+     JCTC, 2022, 18 (5), 3174-3189.
+   • C.Plett, S. Grimme,
+     Angew. Chem. Int. Ed. 2023, 62, e202214477.
+
+   for works involving MECP screening cite
+
+   • P.Pracht, C.Bannwarth, JCTC, 2022, 18 (10), 6370-6385.
+
+   Original code
+     P.Pracht, S.Grimme, Universität Bonn, MCTC
+   with help from (alphabetical order):
+     C.Bannwarth, F.Bohle, S.Ehlert, G.Feldmann, J.Gorges,
+     S.Grimme, C.Plett, P.Pracht, S.Spicher, P.Steinbach,
+     P.Wesolowski, F.Zeller
+
+   Online documentation is available at
+   https://crest-lab.github.io/crest-docs/
+
+   This program is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+   GNU Lesser General Public License (LGPL) for more details.
+
+ Command line input:
+ $ crest cis_ref.xyz --cregen cis_opt_geometries.xyz --T 8 --ewin 4
+
+  --cregen : CREGEN standalone usage. Sorting file <cis_opt_geometries.xyz>
+  --T 8 (CPUs/Threads selected)
+  --ewin 4
+
+> Setting up backup calculator ... done.
+ ----------------
+ Calculation info
+ ----------------
+> User-defined calculation level:
+ : xTB calculation via tblite lib
+ : GFN2-xTB level
+ :   Molecular charge    : 0
+ :   Fermi temperature   : 300.00000
+ :   Accuracy            : 1.00000
+ :   max SCC cycles      : 500
+
+ Using only the cregen sorting routine.
+ input  file name : cis_opt_geometries.xyz
+ output file name : cis_opt_geometries.xyz.sorted
+ number of atoms                :   42
+ number of points on xyz files  :   105
+ RMSD threshold                 :   0.1250
+ Bconst threshold               :   0.0100
+ population threshold           :   0.0500
+ # fragment in coord            :     1
+ # bonds in reference structure :    44
+ number of reliable points      :   105
+ sorting energy window (EWIN)   :    4.0000 / kcal*mol⁻¹
+ number of removed by energy    :   80
+ number of remaining points     :   25
+ reference state Etot           :  -1143.6033668800001     
+CREGEN> running RMSDs ... done.
+ number of doubles removed by rot/RMSD         :           2
+ total number unique points considered further :          23
+       Erel/kcal        Etot weight/tot  conformer     set   degen     origin
+       1   0.000 -1143.60337    0.40416    0.40416       1       1     
+       2   0.462 -1143.60263    0.18546    0.37089       2       2     
+       3   0.462 -1143.60263    0.18543                                
+       4   1.274 -1143.60134    0.04714    0.09428       3       2     
+       5   1.274 -1143.60134    0.04714                                
+       6   1.442 -1143.60107    0.03552    0.03552       4       1     
+       7   1.466 -1143.60103    0.03413    0.03413       5       1     
+       8   1.553 -1143.60089    0.02945    0.02945       6       1     
+       9   2.452 -1143.59946    0.00646    0.00646       7       1     
+      10   2.832 -1143.59885    0.00341    0.00341       8       1     
+      11   2.892 -1143.59876    0.00308    0.00308       9       1     
+      12   2.899 -1143.59875    0.00304    0.00304      10       1     
+      13   2.997 -1143.59859    0.00258    0.00258      11       1     
+      14   3.022 -1143.59855    0.00247    0.00494      12       2     
+      15   3.022 -1143.59855    0.00247                                
+      16   3.049 -1143.59851    0.00236    0.00236      13       1     
+      17   3.358 -1143.59802    0.00140    0.00140      14       1     
+      18   3.514 -1143.59777    0.00108    0.00108      15       1     
+      19   3.670 -1143.59752    0.00083    0.00083      16       1     
+      20   3.787 -1143.59733    0.00068    0.00068      17       1     
+      21   3.833 -1143.59726    0.00063    0.00063      18       1     
+      22   3.915 -1143.59713    0.00055    0.00055      19       1     
+      23   3.942 -1143.59708    0.00052    0.00052      20       1     
+T /K                                  :   298.15
+E lowest                              : -1143.60337
+ensemble average energy (kcal)        :    0.532
+ensemble entropy (J/mol K, cal/mol K) :   14.996    3.584
+ensemble free energy (kcal/mol)       :   -1.069
+population of lowest in %             :   40.416
+ number of unique conformers for further calc           20
+ list of relative energies saved as "crest.energies"
+
+ -----------------
+ Wall Time Summary
+ -----------------
+ CREST runtime (total)               0 d,  0 h,  0 min,  0.114 sec
+ ------------------------------------------------------------------
+ CREGEN                     ...        0 min,  0.084 sec ( 74.137%)
+ I/O and setup              ...        0 min,  0.029 sec ( 25.863%)
+ ------------------------------------------------------------------
+ * wall-time:     0 d,  0 h,  0 min,  0.114 sec
+ *  cpu-time:     0 d,  0 h,  0 min,  0.148 sec
+ * ratio c/w:     1.298 speedup
+ ------------------------------------------------------------------
+ CREST terminated normally.

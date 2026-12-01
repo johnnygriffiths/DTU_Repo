@@ -1,0 +1,1326 @@
+ 
+                                                    \ /               
+                                              ..-'''-*-               
+                                              \.-'''\ \               
+      _____ _____      _                             | |              
+     |  ___/  __ \    | |                         __/ /               
+     | |_  | /  \/ ___| | __ _ ___ ___  ___  ___ |_  '.               
+     |  _| | |    / __| |/ _` / __/ __|/ _ \/ __|   `.  \             
+     | |   | \__/\ (__| | (_| \__ \__ \  __/\__ \     \ '.            
+     \_|    \____/\___|_|\__,_|___/___/\___||___/      , |            
+                                                       | |            
+                                                      / ,'            
+                                              -....--'  /             
+                                              `.. __..-'              
+                                                                      
+ ********************************************************* 
+   FCCLASSES3:                                             
+   A code for vibronic simulations                         
+                                                           
+                                                           
+ ********************************************************* 
+
+
+ GIT VERSION INFO
+  Commit id  : v3.0.4-0-gc73a9b5
+  Commit date: 2024-08-01 12:00:32 +0200
+
+ CURRENT RUN INFO
+  Date&Time  : 2026-09-01, 10:25:34
+  Input file : fcc_ccsd_fc.inp
+  Input type : NEW
+
+
+
+ INPUT OPTIONS:
+-------------------------------
+$$$
+;GENERAL OPTIONS:
+; NAT        = (read from structure files)
+; NVIB       = (determined vibrational analysis)
+PROPERTY     =   OPA   
+MODEL        =   VG   
+DIPOLE       =   FC   
+DIPDER_COORD =   CARTESIAN  
+TEMP         =     0.00
+DE           =  (read)
+BROADFUN     =   GAU  
+HWHM         =   0.0100
+RESOL        =   0.0010  ; (default: HWHM/10)
+METHOD       =   TI   
+ROT          =   1
+SPCMIN       =  (estimated)
+SPCMAX       =  (estimated)
+;CLASSIC SPECTRUM
+CLASSIC      =   YES 
+CLASS_NTRIAL =   1000
+CLASS_PRINT_CONF =  NO
+;TI RELATED OPTIONS
+BOLZTHR      =    8.0E-01
+C1MAX        =   30
+C2MAX        =   25
+MAXINT       =    1.0E+06
+;VIBRATIONAL ANALYSIS
+NORMALMODES  =   COMPUTE  
+RM_COORD     =   NONE    
+COORDS       =   CARTESIAN  
+FORCE_REAL   =   NO   
+;INPUT DATA FILES
+STATE1_FILE  =   formaldehyde_optfreq_ccsd_fc.fcc
+STATE2_FILE  =   formaldehyde_freq_td_fc.fcc
+MASS_FILE    =   
+ELDIP_FILE   =   eldip_formaldehyde_freq_td_fc_fchk
+MAGDIP_FILE  =   
+NAC_FILE     =   
+NRCOUP_FILE  =   eldip_formaldehyde_freq_td_fc_fchk
+HESS1_FILE   =   formaldehyde_optfreq_ccsd_fc.fcc
+HESS2_FILE   =   formaldehyde_optfreq_ccsd_fc.fcc
+GRAD1_FILE   =   formaldehyde_optfreq_ccsd_fc.fcc
+GRAD2_COORD  =   CARTESIAN
+GRAD2_FILE   =   formaldehyde_freq_td_fc.fcc
+;VERBOSE LEVEL
+VERBOSE      =   1
+  
+-------------------------------
+
+
+
+ ==> State 1 <==
+
+ Geometry file: formaldehyde_optfreq_ccsd_fc.fcc
+
+
+ Energy file: formaldehyde_optfreq_ccsd_fc.fcc
+ Gradient file: formaldehyde_optfreq_ccsd_fc.fcc
+
+NOTE: The calculation for this State will assume non-stationary point since the gradient                  
+      is not negligible (maximum atomic gradient:   0.000607 a.u.)                                        
+ 
+ Hessian file: formaldehyde_optfreq_ccsd_fc.fcc
+
+
+
+ ---------------------------------------
+  Check effect of symmetry operations
+  on Hessian elements (or gs^t\beta)
+ ---------------------------------------
+
+ Using input geometry instead of rotating to principal axis of intertia to detect symmetry
+
+ 
+ C02(z) symmetry element found
+ 
+ Symmetry operation  : 1
+ Max abs difference  :   0.000000
+    original value   :   0.000002
+    transformed value:   0.000002
+    Rel difference(%):   0.000001
+
+ ---------------------------------------
+
+
+
+ =========================
+  ANALYSIS OF DOFs
+ =========================
+
+ => STATE 1 <=
+ Geometry (Angstroms)
+ 4    # Nr. of atoms
+   Atom       X         Y         Z      Mass
+C          0.0000    0.0000   -0.5306   12.0000
+O         -0.0000   -0.0000    0.6800   15.9949
+H          0.0000    0.9445   -1.1282    1.0078
+H         -0.0000   -0.9445   -1.1282    1.0078
+ 
+
+ ------------------------------------------------
+   INERTIA TENSOR (to be multiplied by 10**5)
+ ------------------------------------------------
+
+             1           2           3
+  
+    1     0.27291     0.00000     0.00000
+    2     0.00000     0.24014     0.00000
+    3     0.00000     0.00000     0.03277
+ ------------------------------------------------
+
+
+ ------------------------------------------------
+   ROTATIONAL CONSTANTS (AND ROTATION MATRIX)
+ ------------------------------------------------
+
+ ROOT NO.    1           2           3
+
+     3277.47887724013.77393627291.252813
+  
+    1     0.00000     0.00000     1.00000
+    2    -0.00000     1.00000     0.00000
+    3     1.00000     0.00000     0.00000
+ ------------------------------------------------
+
+  Rotational constants (GHz)
+   281.08482    38.36338    33.75622
+  Rotational temperatures (K)
+    13.48994     1.84115     1.62004
+
+
+ -------------------
+  DOF   Dimension
+ -------------------
+  Vib    6
+  Rot    3
+  Tra    3
+ -------------------
+
+
+ Translating State1 to its Center of Mass
+ Initial COM:       0.0000      0.0000      0.0745
+
+
+ ================================
+  VIBRATIONAL ANALYSIS ON STATE1
+ ================================
+
+ ----------------------------------
+   Redundant Frequencies (cm-1)
+ ----------------------------------
+     1    -0.00002
+     2    -0.00002
+     3    -0.00001
+     4    -0.00000
+     5     0.00000
+     6     0.00002
+ ----------------------------------
+
+
+ ------------------------
+   FREQUENCIES (cm-1)
+ ------------------------
+     1  1194.88354
+     2  1278.68658
+     3  1548.55771
+     4  1827.43300
+     5  2952.96088
+     6  3017.41889
+ ------------------------
+
+ =====================
+  THERMOCHEMISTRY     
+ =====================
+  Temperature (K):    0.00
+  Pressure (atm) :    1.00
+ 
+  Rotational constants (GHz)
+   281.08482    38.36338    33.75622
+  Rotational temperatures (K)
+    13.48994     1.84115     1.62004
+ 
+  Partition Functions
+  qt =      0.000    
+  qr =      0.000    
+  qv =      0.000    
+ 
+  Contributions to entropy
+  St (cm-1/K) = -Infinity
+  Sr (cm-1/K) = -Infinity
+  Sv (cm-1/K) =       NaN
+ 
+  Thermal corrections (AU)
+  Zero Point Energy =   0.269278E-01
+  Internal Energy   =   0.269278E-01
+  Enthalpy          =   0.269278E-01
+  Gibbs Free Energy =            NaN
+ 
+  Thermal corrections (AU) - vibrational only
+  Number of vibrations:       6
+  V-internal Energy   =   0.269278E-01
+  V-enthalpy          =   0.269278E-01
+  V-gibbs Free Energy =            NaN
+
+
+ ==> State 2 <==
+
+ Geometry file: formaldehyde_freq_td_fc.fcc
+
+
+ Energy file: formaldehyde_freq_td_fc.fcc
+ Gradient file: formaldehyde_freq_td_fc.fcc
+
+NOTE: The calculation for this State will assume non-stationary point since the gradient                  
+      is not negligible (maximum atomic gradient:   0.089630 a.u.)                                        
+ 
+ Hessian file: formaldehyde_optfreq_ccsd_fc.fcc
+
+
+
+
+ =========================
+  ANALYSIS OF DOFs
+ =========================
+
+ => STATE 2 <=
+ Geometry (Angstroms)
+ 4    # Nr. of atoms
+   Atom       X         Y         Z      Mass
+C          0.0000    0.0000   -0.5306   12.0000
+O         -0.0000   -0.0000    0.6800   15.9949
+H          0.0000    0.9445   -1.1282    1.0078
+H         -0.0000   -0.9445   -1.1282    1.0078
+ 
+
+ ------------------------------------------------
+   INERTIA TENSOR (to be multiplied by 10**5)
+ ------------------------------------------------
+
+             1           2           3
+  
+    1     0.27291     0.00000     0.00000
+    2     0.00000     0.24014     0.00000
+    3     0.00000     0.00000     0.03277
+ ------------------------------------------------
+
+
+ ------------------------------------------------
+   ROTATIONAL CONSTANTS (AND ROTATION MATRIX)
+ ------------------------------------------------
+
+ ROOT NO.    1           2           3
+
+     3277.47887724013.77393627291.252813
+  
+    1     0.00000     0.00000     1.00000
+    2    -0.00000     1.00000     0.00000
+    3     1.00000     0.00000     0.00000
+ ------------------------------------------------
+
+  Rotational constants (GHz)
+   281.08482    38.36338    33.75622
+  Rotational temperatures (K)
+    13.48994     1.84115     1.62004
+
+
+ -------------------
+  DOF   Dimension
+ -------------------
+  Vib    6
+  Rot    3
+  Tra    3
+ -------------------
+
+
+ Translating State2 to its Center of Mass
+ Initial COM:       0.0000      0.0000      0.0745
+
+
+ ================================
+  VIBRATIONAL ANALYSIS ON STATE2
+ ================================
+
+Normal modes read from State1 for VG
+
+
+ ------------------------
+   FREQUENCIES (cm-1)
+ ------------------------
+     1  1194.88354
+     2  1278.68658
+     3  1548.55771
+     4  1827.43300
+     5  2952.96088
+     6  3017.41889
+ ------------------------
+
+
+ -------------------------------------
+   State2 Gradient (Q1-space) x1e5
+ -------------------------------------
+     1    -0.00000
+     2    -0.00000
+     3    -1.25959
+     4    64.71975
+     5    60.86430
+     6     0.00000
+ -------------------------------------
+
+
+
+ ===================== 
+  Final Normal Modes  
+ ===================== 
+
+ ---------------------------------------------------------------------------------
+   STATE1 NORMAL MODE MATRIX IN MWC (after orthogonalizition)
+ ---------------------------------------------------------------------------------
+
+ ROOT NO.    1           2           3           4           5           6
+
+     1194.883543 1278.686583 1548.557715 1827.432997 2952.960876 3017.418892
+  
+    1    -0.51638    -0.00000     0.00000    -0.00000    -0.00000    -0.00000
+    2     0.00000    -0.44366     0.00000    -0.00000    -0.00000    -0.33145
+    3    -0.00000    -0.00000    -0.04194     0.74716     0.20032     0.00000
+    4     0.14783     0.00000    -0.00000     0.00000     0.00000     0.00000
+    5    -0.00000     0.27443    -0.00000     0.00000    -0.00000     0.00259
+    6     0.00000     0.00000     0.32762    -0.59974     0.00100    -0.00000
+    7     0.59645     0.00000    -0.00000     0.00000     0.00000     0.00000
+    8    -0.00000     0.21883    -0.32983    -0.17918     0.59926     0.56671
+    9    -0.00000     0.56218    -0.58023    -0.09447    -0.34760    -0.35201
+   10     0.59645     0.00000    -0.00000     0.00000     0.00000     0.00000
+  
+   11    -0.00000     0.21883     0.32983     0.17918    -0.59926     0.56671
+   12     0.00000    -0.56218    -0.58023    -0.09447    -0.34760     0.35201
+ ---------------------------------------------------------------------------------
+
+
+ ---------------------------------------------------------------------------------
+   STATE2 NORMAL MODE MATRIX IN MWC (after orthogonalizition)
+ ---------------------------------------------------------------------------------
+
+ ROOT NO.    1           2           3           4           5           6
+
+     1194.883543 1278.686583 1548.557715 1827.432997 2952.960876 3017.418892
+  
+    1    -0.51638    -0.00000     0.00000    -0.00000    -0.00000    -0.00000
+    2     0.00000    -0.44366     0.00000    -0.00000    -0.00000    -0.33145
+    3    -0.00000    -0.00000    -0.04194     0.74716     0.20032     0.00000
+    4     0.14783     0.00000    -0.00000     0.00000     0.00000     0.00000
+    5    -0.00000     0.27443    -0.00000     0.00000    -0.00000     0.00259
+    6     0.00000     0.00000     0.32762    -0.59974     0.00100    -0.00000
+    7     0.59645     0.00000    -0.00000     0.00000     0.00000     0.00000
+    8    -0.00000     0.21883    -0.32983    -0.17918     0.59926     0.56671
+    9    -0.00000     0.56218    -0.58023    -0.09447    -0.34760    -0.35201
+   10     0.59645     0.00000    -0.00000     0.00000     0.00000     0.00000
+  
+   11    -0.00000     0.21883     0.32983     0.17918    -0.59926     0.56671
+   12     0.00000    -0.56218    -0.58023    -0.09447    -0.34760     0.35201
+ ---------------------------------------------------------------------------------
+
+
+
+
+                 ASSIGNMENTS AND ANALYSIS OF 1 WITH RESPECT TO 2
+ STATE 1                              MODES STATE 2
+IND DEF    FREQUENCY     SHIFT    I21 C21  I22 C22   I23 C23     FR(I21)  I90 I95 I99
+   1  P     1194.88     0.00000    1 1.00    2 0.00    3 0.00       0.00   1   1   1
+   2  P     1278.69     0.00000    2 1.00    1 0.00    3 0.00       0.00   1   1   1
+   3  P     1548.56     0.25301    3 1.00    2 0.00    1 0.00       0.00   1   1   1
+   4  P     1827.43    -9.33518    4 1.00    2 0.00    3 0.00       0.00   1   1   1
+   5  P     2952.96    -3.36214    5 1.00    2 0.00    3 0.00       0.00   1   1   1
+   6  P     3017.42    -0.00000    6 1.00    2 0.00    3 0.00       0.00   1   1   1
+   
+ *********************************************************** 
+  
+  AVERAGE MAX PROJECTION     1.000000    St Dev   0.000000
+  AVERAGE FREQ DIFF          0.000000    St Dev   0.000000
+  AVERAGE ABS FREQ DIFF      0.000000    St Dev   0.000000
+  AVERAGE ABS DISPLACE      -2.074051    St Dev   3.480982
+  SUM DISPL**2              98.513538
+  
+ *********************************************************** 
+  
+
+
+
+                 ASSIGNMENTS AND ANALYSIS OF 2 WITH RESPECT TO 1
+ STATE 2                              MODES STATE 1
+IND DEF    FREQUENCY     SHIFT    I11 C11  I12 C12   I13 C13     FR(I11)  I90 I95 I99
+   1  P     1194.88    -0.00000    1 1.00    2 0.00    3 0.00       0.00   1   1   1
+   2  P     1278.69    -0.00000    2 1.00    1 0.00    3 0.00       0.00   1   1   1
+   3  P     1548.56    -0.25301    3 1.00    2 0.00    1 0.00       0.00   1   1   1
+   4  P     1827.43     9.33518    4 1.00    2 0.00    3 0.00       0.00   1   1   1
+   5  P     2952.96     3.36214    5 1.00    2 0.00    3 0.00       0.00   1   1   1
+   6  P     3017.42     0.00000    6 1.00    2 0.00    3 0.00       0.00   1   1   1
+   
+ *********************************************************** 
+  
+  AVERAGE MAX PROJECTION     1.000000    St Dev   0.000000
+  AVERAGE FREQ DIFF          0.000000    St Dev   0.000000
+  AVERAGE ABS FREQ DIFF      0.000000    St Dev   0.000000
+  AVERAGE ABS DISPLACE       2.074051    St Dev   3.480982
+  SUM DISPL**2              98.513538
+  
+ *********************************************************** 
+  
+
+ ADDITIONAL ANALYSIS ON DUSCHINSKY MATRIX
+ ----------------------------------------
+  Determinant:     1.0000
+
+  ** A = GM·GMT **
+  Det(A)     :     1.0000
+  Trace(A)   :     6.0000
+  Det(A-I)   :     0.0000
+  Trace(A-I) :     0.0000
+ ----------------------------------------
+
+   
+   
+ STATE1 MODES SORTED BY DECREASING DIMENSIONLESS SHIFT
+   IND    MODE    FREQUENCY   DIMENSIONLESS SHIFT
+     1       4    1827.43300      -0.85183E+00
+     2       5    2952.96088      -0.38999E+00
+     3       3    1548.55771       0.21253E-01
+     4       2    1278.68658       0.75734E-10
+     5       6    3017.41889      -0.15332E-10
+     6       1    1194.88354       0.21161E-12
+   
+   
+ MODES OF STATE1 IN ORDER OF DECREASING FR COUPL
+ ESTIMATED BY THE MAGNITUDE OF THE  0-0 INTEGRAL FC(0,0)
+ 1D MODEL WITH THE MODE OF STATE2 WITH LARGEST PROJECTION
+ ONLY FREQ CHANGE (NO DUSCHINSKY NO DISPLACEMENT). WE PRINT OUT 1/FC(0,0)
+    IND   MODE1   FREQ        MODE2      FR           FR. SHIFT        1/FC(0,0)
+     1     1  1194.88354         1  1194.88354         0.00000         1.00000
+     2     2  1278.68658         2  1278.68658         0.00000         1.00000
+     3     3  1548.55771         3  1548.55771         0.00000         1.00000
+     4     4  1827.43300         4  1827.43300         0.00000         1.00000
+     5     5  2952.96088         5  2952.96088         0.00000         1.00000
+     6     6  3017.41889         6  3017.41889         0.00000         1.00000
+   
+   
+   
+   
+ STATE2 MODES SORTED BY DECREASING DIMENSIONLESS SHIFT
+   IND    MODE    FREQUENCY   DIMENSIONLESS SHIFT
+     1       4    1827.43300       0.85183E+00
+     2       5    2952.96088       0.38999E+00
+     3       3    1548.55771      -0.21253E-01
+     4       2    1278.68658      -0.75734E-10
+     5       6    3017.41889       0.15332E-10
+     6       1    1194.88354      -0.21161E-12
+   
+   
+ MODES OF STATE2 IN ORDER OF DECREASING FR COUPL
+ ESTIMATED BY THE MAGNITUDE OF THE  0-0 INTEGRAL FC(0,0)
+ 1D MODEL WITH THE MODE OF STATE1 WITH LARGEST PROJECTION
+ ONLY FREQ CHANGE (NO DUSCHINSKY NO DISPLACEMENT). WE PRINT OUT 1/FC(0,0)
+    IND   MODE2   FREQ        MODE1      FR           FR. SHIFT        1/FC(0,0)
+     1     1  1194.88354         1  1194.88354         0.00000         1.00000
+     2     2  1278.68658         2  1278.68658         0.00000         1.00000
+     3     3  1548.55771         3  1548.55771         0.00000         1.00000
+     4     4  1827.43300         4  1827.43300         0.00000         1.00000
+     5     5  2952.96088         5  2952.96088         0.00000         1.00000
+     6     6  3017.41889         6  3017.41889         0.00000         1.00000
+   
+   
+  
+  
+ DIMENSIONLESS SHIFTS 
+   IND     STATE1       STATE2
+     1     0.21161E-12    -0.21161E-12
+     2     0.75734E-10    -0.75734E-10
+     3     0.21253E-01    -0.21253E-01
+     4    -0.85183E+00     0.85183E+00
+     5    -0.38999E+00     0.38999E+00
+     6    -0.15332E-10     0.15332E-10
+  SUM SQUARED DIMENSIONLESS DISPL STATE1        0.8782
+  SUM SQUARED DIMENSIONLESS DISPL STATE2        0.8782
+  VALUE STATE1 GROUND VIB WAVEFUN AT GEO2       0.6446
+  VALUE STATE2 GROUND VIB WAVEFUN AT GEO1       0.6446
+  VALUE STATE1 GROUND VIB WAVEFUN AT (GEO1+GEO2)/2      0.8960
+  VALUE STATE2 GROUND VIB WAVEFUN AT (GEO1+GEO2)/2      0.8960
+
+ Printing Duschinski matrix to 'duschinsky.dat'
+
+
+ Printing Shift vector to 'displacement.dat'
+
+
+NOTE: DE derived from state files:  13.457 (eV)                                                           
+ 
+
+
+ ===========================
+  REORGANIZATION ENERGY
+ ===========================
+     0.004046  (Hartree)
+     0.110087  (eV)
+
+
+ ------------------------------------------------------
+ Extrapolation form (generalized) vertical point:
+ ------------------------------------------------------
+ Extrapolated vertical energy:       13.45707  (eV)
+ Extrapolated adiabatic energy:      13.45707  (eV)
+ Extrapolated reorg. energy   :       0.00000  (eV)
+ ------------------------------------------------------
+
+
+
+ ===============================
+  ZERO-POINT ENERGY CORRECTIONS 
+ ===============================
+
+
+                    ZERO POINT ENERGY (CM-1)
+    E01=      5909.97    E02=      5909.97
+
+
+                    0-0 ENERGY DIFFERENCE
+      13.34698 eV
+
+
+                    ADIABATIC ENERGY (DIFFERENCE BETWEEN En AT MINIMA) 
+      13.34698 eV
+
+
+ Combination abs/ECDNO
+ A standard one-photon absorption calculation  will be performed
+
+
+ ====================
+
+  TRANSITION DIPOLES 
+
+ ====================
+ Model for tr. dipoles: FC
+ Reading electric dipole file: eldip_formaldehyde_freq_td_fc_fchk
+ 
+
+
+ ================= 
+  TRANSITION INFO  
+ ================= 
+            DATA FOR VERTICAL TRANSITION 
+  electric transition dipoles (au) at initial GEO 1
+           -0.00000000    0.00000000    0.00000000
+  electric transition dipoles (au) at initial GEO 2
+           -0.00000000    0.00000000    0.00000000
+  Square tr dipoles: geo1  0.00000000  geo2   0.00000000  Diff (d1-d2)/d1    0.0000 %
+   
+ ------------------
+  State2 -> State1
+ ------------------
+ Reorganization Energy (eV) on State1        0.110087
+ Vertical emission energy (eV)              13.236896
+ Fluorescence lifetime from minimum (ns)  4.230746E+30
+ ********************************************** 
+   
+ ------------------
+  State1 -> State2
+ ------------------
+ Reorganization Energy on State2 (eV)        0.110087
+ Vertical absorption energy (eV)            13.457069
+ Absorption oscillator strength           3.160657E-32
+ ********************************************** 
+   
+     
+ TRANSITION DIPOLE MOMENTS AT INITIAL-STATE GEOMETRY OBTAINED BY LINEAR INTERPOLATION IN NORMAL COORDINATES
+     
+ ORIGINAL TRANSITION ELECTRIC DIPOLE at GEO1 
+At Geo State 1           -0.00000000    0.00000000    0.00000000        0.00000000
+ INTERP. TRANSITION ELECTRIC DIPOLE at GEO1 
+At Geo State 1           -0.00000000    0.00000000    0.00000000        0.00000000
+  error component x   0.0000000000000000     
+  error component y   0.0000000000000000     
+  error component z   0.0000000000000000     
+ angle between the two vectors in degrees   0.0000000000000000     
+  
+ ORIGINAL TRANSITION MAGNETIC DIPOLE at GEO1 
+At Geo State 1           -0.00000000    0.00000000    0.00000000        0.00000000
+ INTERP. TRANSITION MAGNETIC DIPOLE at GEO1 
+At Geo State 1           -0.00000000    0.00000000    0.00000000        0.00000000
+  error component x   0.0000000000000000     
+  error component y   0.0000000000000000     
+  error component z   0.0000000000000000     
+ angle between the two vectors in degrees   0.0000000000000000     
+     
+     
+ angle between the interp. elec. and magn. dip    0.0000000000000000     
+     
+ TRANSITION DIPOLE MOMENTS AT FINAL-STATE GEOMETRY OBTAINED BY LINEAR INTERPOLATION IN NORMAL COORDINATES
+ ORIGINAL TRANSITION ELECTRIC DIPOLE at GEO2 
+At Geo State 2           -0.00000000    0.00000000    0.00000000        0.00000000
+ INTERP. TRANSITION ELECTRIC DIPOLE at GEO2 
+At Geo State 2           -0.00000000    0.00000000    0.00000000        0.00000000
+  error component x   0.0000000000000000     
+  error component y   0.0000000000000000     
+  error component z   0.0000000000000000     
+ angle between the two vectors in degrees   0.0000000000000000     
+  
+ ORIGINAL TRANSITION MAGNETIC DIPOLE at GEO2 
+At Geo State 2           -0.00000000    0.00000000    0.00000000        0.00000000
+ INTERP. TRANSITION MAGNETIC DIPOLE at GEO2 
+At Geo State 2           -0.00000000    0.00000000    0.00000000        0.00000000
+  error component x   0.0000000000000000     
+  error component y   0.0000000000000000     
+  error component z   0.0000000000000000     
+ angle between the two vectors in degrees   0.0000000000000000     
+     
+     
+ angle between the interp. elec. and magn. dip    0.0000000000000000     
+ IF RUNNING ABS/EMI THEN IN SUBSEQUENT EMI/ABS CALCULATION
+ USE THE INTERPOLATED VALUES AT GEO2/GEO1LIKE INITIAL-STATE DATA
+ TO OBTAIN COHERENT HERZBERG-TELLER RESULTS
+ WITH HTi OPTION
+  FINAL STATE DIP0 AND DIPM0 ACTUALLY USED IN CALCULATIONS
+  dip0(1)= -0.0000000    dipm0(1)= -0.0000000
+  dip0(2)=  0.0000000    dipm0(2)=  0.0000000
+  dip0(3)=  0.0000000    dipm0(3)=  0.0000000
+ FC part of total intensity   9.5866951024925377E-032
+ TOTAL INTENSITY 0K   9.5866951024925377E-032
+    
+    
+ CHECK TOTAL INTENSITY RECOMPUTING DIPq1 from dipq2
+ TR DIPOLE DERIVATIVES IN NORMAL COORDINATES STATE1
+
+
+ FC(GEO1 from input) contribution to total Intensity   9.5866951024925377E-032
+   
+   
+ TOTAL INTENSITY 0K final estimate   9.5866951024925377E-032
+      
+ *******************************************
+ GENERALIZED OSC. STRENGTH INCLUDING HT EFFECT    3.1606566818702750E-032
+ ***********************************************
+ ANALYTICAL MOMENTS OF THE SPECTRUM
+ ZERO-TH MOMENT
+ FC zeroth moment   9.5866951024925377E-032
+ FCHT zeroth moment T=0K   9.5866951024925377E-032
+ FCHT zeroth moment input T   9.5866951024925377E-032
+
+ FIRST MOMENT
+  FC component (eV)     13.457069403121526     
+  FC-HT component (eV)     0.0000000000000000     
+  HT component (eV)     0.0000000000000000     
+  FIRST MOMENT (eV)     13.457069403121526     
+    
+  FC VARIANCE (eV**2)     2.8826482946725854E-002
+  FC Gradient contr.    (eV**2)     2.8826482946725854E-002
+  FC Freq. shift contr. (eV**2)     1.6716549033129567E-021
+  FC Duschinsky  contr. (eV**2)     0.0000000000000000     
+  FWHM (eV)  0.39980990863141319     
+  FWHM (cm-1)   3224.6847782774025     
+ ***********************************************
+  
+  
+
+NOTE: Spectra resolution set to:  0.00100                                                                 
+ 
+
+NOTE: Initial energy of exported spectrum (en0) estimated:  12.8470                                       
+ 
+
+NOTE: Final energy of exported spectrum (enfin) estimated:  16.8470                                       
+ 
+
+NOTE: To ensure exact match of TI and TD results, final spectral range reset to:   12.8470-               
+          16.8470(eV)                                                                                     
+ 
+
+ ----------------------------------------
+ Refined spectral range for simulations: 
+  nene       =      4001
+  From E(eV) =   12.8470
+  To   E(eV) =   16.8470
+ 
+  Ead (eV)   =      13.3470
+  E00 (eV)   =      13.3470
+ 
+ Related time-domain parameters
+ (with extended range):
+  ntime        =         2102
+  dt           =       0.9837
+  tfin         =    2067.3418
+  dE_extra(eV) =       0.1010
+ ----------------------------------------
+
+    
+    
+    
+    
+  ---------------------------------------
+  CLASSICAL APPROXIMATION OF THE SPECTRUM
+ DIPTOT   9.5866951024925377E-032
+ number of classical bins         160   16.846982521664884        12.846982521664884        2.5000000000000001E-002
+ boltz   0.0000000000000000     
+ test tanh  0.76159415595576485     
+   
+   
+  INDEX   FREQ      ST.DEV(Boltz)   ST DEV.(Wigner)
+     1  1194.884          0.0000          9.5833
+     2  1278.687          0.0000          9.2639
+     3  1548.558          0.0000          8.4181
+     4  1827.433          0.0000          7.7492
+     5  2952.961          0.0000          6.0960
+     6  3017.419          0.0000          6.0306
+ check average and standard deviation
+ average   6.5357853799120763E-002
+ standard deviation  0.98613416904615370     
+    
+    
+    
+    
+  SUMMARY CLASSICAL SPECTRUM: BOLTZMANN DISTRIBUTION
+ Sum gradient terms   1125465.8008173315     
+ Average energy on initial state eV   0.0000000000000000     
+ Average energy on each initial osc cm-1   0.0000000000000000     
+ Average energy on final state eV   13.457069405094858     
+    
+ Average transition energy  eV   13.457069405094858     
+ Variance transition energy eV**2   3.6476928257419586E-027
+ Standard deviation transition energy eV   6.0396132539608516E-014
+ First moment  eV   13.457069405095361     
+ Second moment  eV**2   181.09271697354734     
+ Variance clas spectrum eV**2  -6.2527760746888816E-012
+ Standard deviation clas spec eV                       NaN
+    
+ gradient factor average   1125.4658008173315     
+ gradient factor st deviation   2.4101609596982598E-011
+ gradient factor minimum   1125.4658008173074     
+ gradient factor maxiumu   1125.4658008173074     
+    
+ average position and st. deviation for each mode
+       1        0.00000000          0.000000
+       2        0.00000000          0.000000
+       3        0.00000000          0.000000
+       4        0.00000000          0.000000
+       5        0.00000000          0.000000
+       6        0.00000000          0.000000
+ average energy for each osc cm-1 on I and F states
+  MODE      FREQ        FREQ/4        EN INITIAL     EN FINAL GRAD   EN FINAL HESS   EN FINAL TOT
+     1           1194.8835            298.7209            0.0000            0.0000            0.0000            0.0000
+     2           1278.6866            319.6716            0.0000            0.0000            0.0000            0.0000
+     3           1548.5577            387.1394            0.0000            0.0000            0.0000            0.0000
+     4           1827.4330            456.8582            0.0000            0.0000            0.0000            0.0000
+     5           2952.9609            738.2402            0.0000            0.0000            0.0000            0.0000
+     6           3017.4189            754.3547            0.0000            0.0000            0.0000            0.0000
+    
+    
+    
+    
+  SUMMARY CLASSICAL SPECTRUM: WIGNER DISTRIBUTION
+ Sum gradient terms   1125465.8013847801     
+ Average energy on initial state eV  0.35415126918839090     
+ Average energy on each initial osc cm-1   476.07049512966870     
+ Average energy on final state eV   13.825176251113128     
+    
+ Average transition energy  eV   13.471024981924732     
+ Variance transition energy eV**2   2.7623726351444607E-002
+ Standard deviation transition energy eV  0.16620386984497265     
+ First moment  eV   13.471024982679802     
+ Second moment  eV**2   181.49613781034773     
+ Variance clas spectrum eV**2   2.7623726364367940E-002
+ Standard deviation clas spec eV  0.16620386988385061     
+    
+ gradient factor average   1125.4658013847800     
+ gradient factor st deviation   5.6920834868531686E-006
+ gradient factor minimum   1125.4657824442536     
+ gradient factor maxiumu   1125.4658183093450     
+    
+ average position and st. deviation for each mode
+       1        1.02280723          9.308664
+       2        0.44455586          9.003909
+       3        0.41561205          8.449300
+       4        0.27149439          7.568836
+       5        0.56253403          5.999980
+       6        0.71382099          5.938877
+ average energy for each osc cm-1 on I and F states
+  MODE      FREQ        FREQ/4        EN INITIAL     EN FINAL GRAD   EN FINAL HESS   EN FINAL TOT
+     1           1194.8835            298.7209          281.8458           -0.0000          281.8458          281.8458
+     2           1278.6866            319.6716          301.9785           -0.0000          301.9785          301.9785
+     3           1548.5577            387.1394          390.0155           -1.1490          390.0155          388.8666
+     4           1827.4330            456.8582          435.8397           38.5640          435.8397          474.4037
+     5           2952.9609            738.2402          715.1558           75.1443          715.1558          790.3000
+     6           3017.4189            754.3547          731.5862            0.0000          731.5862          731.5862
+ iverif          11
+
+
+ ____________________________________________
+  ============================================
+ 
+  PROGRAM: ti_spectra
+   Compute vibronic spectra with a harmonic 
+   TI formulation                           
+                                            
+  References:                               
+   J. Chem. Phys., 126, 084509 (2007)
+   J. Chem. Phys., 126, 184102 (2007)
+   J. Chem. Phys., 128, 224311 (2008)
+   Int. J. Quantum Chem., 110, 476 (2010)
+ ____________________________________________
+  ============================================
+ 
+    
+ ------------------------------------
+  DATA FOR CONVOLUTION
+ ------------------------------------
+   Using Gaussian inhomogenoeus broadening
+   Parameters to write the spectrum:
+     En0 (eV)     =     12.8470
+     Enfin (eV)   =     16.8470
+     No. of Points=        4001
+     Step (eV)    =      0.0010
+     HALF WIDTH at HALF MAXIMUM (eV) =     0.010000
+     No. points for each peak   35
+     Normalization factor (eV)=   46.97186
+   BINNED SPECTRUM:
+     BINNING: WIDTH (eV)       0.0001
+     No. bins            32262
+ ------------------------------------
+    
+
+FRANCK-CONDON INTEGRAL BETWEEN GROUND VIB. STATES
+0-0 INTEGRAL  =  8.028897E-01
+
+     0-0 transition transition
+   6.1798896584498343E-032   dip0sqFC    9.5866951024925377E-032
+    
+ **********************************   
+ DIP0 for calculation
+      -0.0000000   0.0000000   0.0000000           0.0000000
+      -0.0000000   0.0000000   0.0000000           0.0000000
+      -0.0000000   0.0000000   0.0000000           0.0000000
+      -0.0000000   0.0000000   0.0000000           0.0000000
+  Notice for FC they are those at GEO1 i.e.:
+  Gr. State if is an absorption calculation
+  Ex. State if is an emission calculation
+ Those at GEO2 are used for HT
+ Attention is needed when making comparison
+ **********************************   
+    
+ 0-0 Intensity (au)  0.64463191875613790     
+ sum of squares of tr moments   9.5866951024925377E-032
+ calling routine convspe
+   
+  zero-order moment stick spectrum up to now   6.1798896584498343E-032
+  First moment stick spectrum up to now   13.346976017592455     
+  second moment stick spectrum up to now   178.14176881418811     
+  variance stick spectrum up to now  -5.6843418860808015E-014
+ cpu time up to now in s   1.9861999999999998E-002
+ 
+ -------------------------------------------------
+                                                  
+    STARTING COMPUTATION OF THE SPECTRUM          
+                                                  
+ -------------------------------------------------
+ 
+   
+   
+ STATE1 MOTHER STATE N.             1
+   
+           IDENTIFICATION OF THE CORE SUBSYSTEM
+     state1 osc.           1  projected on no. osc state2           1
+ nord =           1 -> osc state2=           1
+ isub0           1           1
+    STATE2 SUBSYSTEM FOR TEMPERATURE
+           1           1
+   
+   SUBSYSTEM of THE REMAINING OSCILLATORS
+           1           2
+           2           3
+           3           4
+           4           5
+           5           6
+ total number of osc of state2           1
+ INDEX   OSCILLATOR
+           1           1
+ Entering Routine formin-OPA
+
+
+ ====================
+ 
+  Starting CLASS 1
+ 
+ ====================
+ FHT  0.64463191875613790     
+    
+    
+    
+ COMPUTE OVERTONES OF EACH SINGLE MODE
+ UP TO THE  QUANTUM NUMBER          29
+ INTEGRALS TO BE COMPUTED         174
+ FHT  0.64463191875613790     
+ FCTT  0.64463191875613790     
+  
+ FC(HT) INTEGRALS OVERTONES STATE 2; MODE N.           1
+ WITH GROUND VIB STATE1
+         1                 0         1         2         3         4
+          FC           0.802890  -.000000  -.000000  0.000000  0.000000
+                           5         6         7         8         9
+          FC           -.000000  -.000000  0.000000  0.000000  -.000000
+                          10        11        12        13        14
+          FC           -.000000  0.000000  0.000000  -.000000  -.000000
+                          15        16        17        18        19
+          FC           0.000000  0.000000  -.000000  -.000000  0.000000
+                          20        21        22        23        24
+          FC           0.000000  -.000000  -.000000  0.000000  0.000000
+                          25        26        27        28        29
+          FC           -.000000  -.000000  0.000000  0.000000  -.000000
+ SUM FC FACTORS FOR THIS MODE   1.4432674537561529E-026
+ FHT  0.64463191875613790     
+ FCTT  0.64463191875613790     
+  
+ FC(HT) INTEGRALS OVERTONES STATE 2; MODE N.           2
+ WITH GROUND VIB STATE1
+         2                 0         1         2         3         4
+          FC           0.802890  -.000000  -.000000  0.000000  0.000000
+                           5         6         7         8         9
+          FC           -.000000  -.000000  0.000000  0.000000  -.000000
+                          10        11        12        13        14
+          FC           -.000000  0.000000  0.000000  -.000000  -.000000
+                          15        16        17        18        19
+          FC           0.000000  0.000000  -.000000  -.000000  0.000000
+                          20        21        22        23        24
+          FC           0.000000  -.000000  -.000000  0.000000  0.000000
+                          25        26        27        28        29
+          FC           -.000000  -.000000  0.000000  0.000000  -.000000
+ SUM FC FACTORS FOR THIS MODE   1.8486887188868960E-021
+ FHT  0.64463191875613790     
+ FCTT  0.64463191875613790     
+  
+ FC(HT) INTEGRALS OVERTONES STATE 2; MODE N.           3
+ WITH GROUND VIB STATE1
+         3                 0         1         2         3         4
+          FC           0.802890  -.012066  0.000128  -.000001  0.000000
+                           5         6         7         8         9
+          FC           -.000000  0.000000  -.000000  0.000000  -.000000
+                          10        11        12        13        14
+          FC           0.000000  -.000000  0.000000  -.000000  0.000000
+                          15        16        17        18        19
+          FC           -.000000  0.000000  -.000000  0.000000  -.000000
+                          20        21        22        23        24
+          FC           0.000000  -.000000  0.000000  -.000000  0.000000
+                          25        26        27        28        29
+          FC           -.000000  0.000000  -.000000  0.000000  -.000000
+ SUM FC FACTORS FOR THIS MODE   1.4560041350445498E-004
+ FHT  0.64463191875613790     
+ FCTT  0.64463191875613790     
+  
+ FC(HT) INTEGRALS OVERTONES STATE 2; MODE N.           4
+ WITH GROUND VIB STATE1
+         4                 0         1         2         3         4
+          FC           0.802890  0.483606  0.205974  0.071629  0.021572
+                           5         6         7         8         9
+          FC           0.005811  0.001429  0.000325  0.000069  0.000014
+                          10        11        12        13        14
+          FC           0.000003  0.000000  0.000000  0.000000  0.000000
+                          15        16        17        18        19
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+                          20        21        22        23        24
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+                          25        26        27        28        29
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+ SUM FC FACTORS FOR THIS MODE  0.28193256876111517     
+ FHT  0.64463191875613790     
+ FCTT  0.64463191875613790     
+  
+ FC(HT) INTEGRALS OVERTONES STATE 2; MODE N.           5
+ WITH GROUND VIB STATE1
+         5                 0         1         2         3         4
+          FC           0.802890  0.221408  0.043173  0.006874  0.000948
+                           5         6         7         8         9
+          FC           0.000117  0.000013  0.000001  0.000000  0.000000
+                          10        11        12        13        14
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+                          15        16        17        18        19
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+                          20        21        22        23        24
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+                          25        26        27        28        29
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+ SUM FC FACTORS FOR THIS MODE   5.0933646192611183E-002
+ FHT  0.64463191875613790     
+ FCTT  0.64463191875613790     
+  
+ FC(HT) INTEGRALS OVERTONES STATE 2; MODE N.           6
+ WITH GROUND VIB STATE1
+         6                 0         1         2         3         4
+          FC           0.802890  0.000000  0.000000  0.000000  0.000000
+                           5         6         7         8         9
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+                          10        11        12        13        14
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+                          15        16        17        18        19
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+                          20        21        22        23        24
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+                          25        26        27        28        29
+          FC           0.000000  0.000000  0.000000  0.000000  0.000000
+ SUM FC FACTORS FOR THIS MODE   7.5763015079424308E-023
+ SUM OVERLAP   0.33301181536723085     
+ C1 CLASS cpu time    5.9100000000000125E-004
+ SUM FC**2 UP TO NOW  0.97764373412336847     
+ SUM FC**2 CLASS C1  0.33301181536723057     
+   
+  zero-order moment stick spectrum up to now   9.3723723979030109E-032
+  First moment stick spectrum up to now   13.444720085238664     
+  second moment stick spectrum up to now   180.78280925564218     
+  variance stick spectrum up to now   2.2311085222213478E-002
+  corresponding HWHM  0.17586850665772957     
+ SUM FC**2 UP TO NOW <        1000 cm-1   0.64463191875613790     
+ SUM FC**2 UP TO NOW <        2000 cm-1   0.87865264539950771     
+ SUM FC**2 UP TO NOW <        3000 cm-1   0.92767419011209695     
+ SUM FC**2 UP TO NOW <        4000 cm-1   0.97009964405127891     
+ SUM FC**2 UP TO NOW <        5000 cm-1   0.97009964405251647     
+ SUM FC**2 UP TO NOW <        6000 cm-1   0.97709429356932309     
+ SUM FC**2 UP TO NOW <        7000 cm-1   0.97709429356932320     
+ SUM FC**2 UP TO NOW <        8000 cm-1   0.97755965416107582     
+ No. of independent integrals   175.00000000000000     
+ Max. frequency included (eV)    10.849254294350935     
+ nosc2=  6  nq= 29  freq(cm-1)=3017.419  freqMAX(eV)=10.84925
+
+
+ ====================
+ 
+  Starting CLASS 2
+ 
+ ====================
+   
+   
+   
+ COMPUTE COMBINATION BANDS OF CLASS C2 
+ UP TO THE QUANTUM NUMBERS          24          24
+ INTEGRALS TO BE COMPUTED        9360
+   
+   
+ ANALYZING THE DIFFERENCE BETWEEN C2 FACTORS AND
+ WHAT EXPECTED FROM C1*C1 CORRESPONDENT FC FACTOR 
+ FOR MOTHER ST 1 WITH RESPECT TO GROUND IN STATE 1
+ FOR MOTHER STATE>1 WITH RESPECT TO THE VIB STATE
+ OF  STATE1 WITH MORE VIB QUANTA
+   
+ FOR EACH MODE i PRINTS OUT THE TWO MODES j(1st)  
+ AND k(2nd) WITH the C2 FC FACTOR(i,NQ;j/k;NQ)
+ MORE DIFFERENT FROM WHAT EXPECTED FROM C1 DATA
+ INDEX(i)  1st  NQ  FC**2      2nd   NQ   FC**2
+    1      PURE: NO SIGNIFICANT DUSCHINSKY MIXING  FOR THIS MODE
+   
+    2      PURE: NO SIGNIFICANT DUSCHINSKY MIXING  FOR THIS MODE
+   
+    3      PURE: NO SIGNIFICANT DUSCHINSKY MIXING  FOR THIS MODE
+   
+    4      PURE: NO SIGNIFICANT DUSCHINSKY MIXING  FOR THIS MODE
+   
+    5      PURE: NO SIGNIFICANT DUSCHINSKY MIXING  FOR THIS MODE
+   
+ MATRIX FC INTEGRALS C2 bands with nq1=nq2=1
+ ---------------------------------------------------------------------------------
+
+ ROOT NO.    1           2           3           4           5           6
+
+        0.005444    0.005826    0.007056    0.008326    0.013455    0.013748
+  
+    1     0.00000     0.00000     0.00000    -0.00000    -0.00000    -0.00000
+    2     0.00000     0.00000     0.00000    -0.00000    -0.00000    -0.00000
+    3     0.00000     0.00000     0.00000    -0.00727    -0.00333    -0.00000
+    4    -0.00000    -0.00000    -0.00727     0.00000     0.13336     0.00000
+    5    -0.00000    -0.00000    -0.00333     0.13336     0.00000     0.00000
+    6    -0.00000    -0.00000    -0.00000     0.00000     0.00000     0.00000
+ ---------------------------------------------------------------------------------
+
+    FC SUM OVER STATE 2
+    AFTER COMPUTATION COMBINATION BANDS FOR EACH PAIR OF MODES
+   2.2351234474695929E-002
+ SUM UP TO NOW   0.35536304984192679     
+ FCT is instead   6.4631747801232122E-310
+ C2 class cpu time    4.1339999999999988E-003
+ SUM FC**2 UP TO NOW  0.99999496859806425     
+ SUM FC**2 CLASS C2   2.2351234474695780E-002
+   
+  zero-order moment stick spectrum up to now   9.5866468679762417E-032
+  First moment stick spectrum up to now   13.457059162848573     
+  second moment stick spectrum up to now   181.12126513559309     
+  variance stick spectrum up to now   2.8823823186343134E-002
+  corresponding HWHM  0.19989573169316108     
+ SUM FC**2 UP TO NOW <        1000 cm-1   0.64463191875613790     
+ SUM FC**2 UP TO NOW <        2000 cm-1   0.87865264539950771     
+ SUM FC**2 UP TO NOW <        3000 cm-1   0.92767419011209695     
+ SUM FC**2 UP TO NOW <        4000 cm-1   0.97015246252247100     
+ SUM FC**2 UP TO NOW <        5000 cm-1   0.98794875995452491     
+ SUM FC**2 UP TO NOW <        6000 cm-1   0.99495299085190414     
+ SUM FC**2 UP TO NOW <        7000 cm-1   0.99817926917361954     
+ SUM FC**2 UP TO NOW <        8000 cm-1   0.99932245502531691     
+ No. of independent integrals   8815.0000000000000     
+ Max. frequency included in this step (eV)    17.765583829401315     
+ nosc2=  6  nq= 24  freq(cm-1)=3017.419  freqMAX(eV)= 8.97869
+ nosc2=  5  nq= 24  freq(cm-1)=2952.961  freqMAX(eV)=17.76558
+ Max. frequency included up to now (eV)    17.765583829401315     
+
+
+ ====================
+ 
+  Starting CLASS 3
+ 
+ ====================
+ ireal qsugge2           1
+ dnfcmax qsugge1   1000000.0000000000     
+   
+   
+ FIND THE BEST ENNUPLA FOR CLASS           3
+ No. of possible n-plets   20.000000000000000     
+ ntipo           2
+ nord           3
+ n1 n2           1           6
+ dnfcmax qsugge   1000000.0000000000     
+ dmmfc   1000000.0000000000     
+ dcore   1.0000000000000000     
+   
+     IND   MODE   SUGGESTED NUM OF STATES 
+ dnum dnum1 dmmfc   1.0000000000000000        1.0000000000000000        1000000.0000000000     
+ FIRST TRIAL WITH  THRESHOLDS 
+  RATIO TO THE OVERTONE MAX.       1.0000000000000001E-009
+  MIX:  Minimum eq q num FC        1.0000000000000001E-009
+ INDEX  C1   C2   HT0  aC1  C1t  C2t  HTt   aC1t T1  T2   total   HT outside
+    1    1    1    1    1    1    1    1    1    0    0    1        2
+    2    1    1    1    1    1    1    1    1    0    0    1        2
+    3    3    1    1    3    1    1    1    1    0    0    3        2
+    4    9    1    1    9    1    1    1    1    0    0    9        2
+    5    6    1    1    6    1    1    1    1    0    0    6        2
+    6    1    1    1    1    1    1    1    1    0    0    1        2
+ Selection of integrals achieved
+ TRIAL No.           1
+ USING THRESHOLDS: 
+  RATIO TO THE OVERTONE MAX.       1.0000000000000001E-009
+  MIX:  Minimum eq q num FC        1.0000000000000001E-009
+   
+ ACCEPTED VECTOR OF MAX. EXCITATION ON EACH Q2 MODE
+ INDEX  C1   C2   HT0  aC1  C1t  C2t  HTt   aC1t T1  T2   total   HT outside
+    1    1    1    1    1    1    1    1    1    0    0    1        2
+    2    1    1    1    1    1    1    1    1    0    0    1        2
+    3    3    1    1    3    1    1    1    1    0    0    3        2
+    4    9    1    1    9    1    1    1    1    0    0    9        2
+    5    6    1    1    6    1    1    1    1    0    0    6        2
+    6    1    1    1    1    1    1    1    1    0    0    1        2
+   
+   
+   
+ No. selected modes for HT outside classes           6
+   
+   
+   
+ COMBINATION BANDS OF CLASS C3 
+ No. of MODES TO BE EXCITED           3
+ No. of 3-plets to be considered   1.0000000000000000     
+ slower index           1
+ computed integrals up to now   0.0000000000000000     
+    FC SUM OVER STATE 2
+    AFTER COMPUTATION COMB. BANDS FOR CLASS C3
+ n integrals computed at this step   162.00000000000000     
+ n integrals computed up to now   9696.0000000000000     
+ C3 class cpu time    1.8699999999999967E-004
+ SUM FC**2 UP TO NOW  0.99999999999993650     
+ SUM FC**2 C3 class   5.0314018722463771E-006
+   
+  zero-order moment stick spectrum up to now   9.5866951024919301E-032
+  First moment stick spectrum up to now   13.457062847376340     
+  second moment stick spectrum up to now   181.12136693339866     
+  variance stick spectrum up to now   2.8826455162032971E-002
+  corresponding HWHM  0.19990485797549210     
+ SUM FC**2 UP TO NOW <        1000 cm-1   0.64463191875613790     
+ SUM FC**2 UP TO NOW <        2000 cm-1   0.87865264539950771     
+ SUM FC**2 UP TO NOW <        3000 cm-1   0.92767419011209695     
+ SUM FC**2 UP TO NOW <        4000 cm-1   0.97015246252247100     
+ SUM FC**2 UP TO NOW <        5000 cm-1   0.98794875995452491     
+ SUM FC**2 UP TO NOW <        6000 cm-1   0.99495299085190414     
+ SUM FC**2 UP TO NOW <        7000 cm-1   0.99818328579608562     
+ SUM FC**2 UP TO NOW <        8000 cm-1   0.99932647210134096     
+ No. of independent integrals   8895.0000000000000     
+ Max. frequency included in this step (eV)    4.0271778407759982     
+ nosc2=  5  nq=  5  freq(cm-1)=2952.961  freqMAX(eV)= 1.83060
+ nosc2=  4  nq=  8  freq(cm-1)=1827.433  freqMAX(eV)= 3.64318
+ nosc2=  3  nq=  2  freq(cm-1)=1548.558  freqMAX(eV)= 4.02718
+ Max. frequency included up to now (eV)    17.765583829401315     
+
+
+ ====================
+ 
+  Starting CLASS 4
+ 
+ ====================
+ noscex2           5           4           3
+ nfc2core           1
+ ireal qsugge2           1
+ dnfcmax qsugge1   1000000.0000000000     
+   
+   
+ FIND THE BEST ENNUPLA FOR CLASS           4
+ No. of possible n-plets   15.000000000000000     
+ ntipo           2
+ nord           4
+ n1 n2           1           6
+ dnfcmax qsugge   1000000.0000000000     
+ dmmfc   1000000.0000000000     
+ dcore   1.0000000000000000     
+   
+     IND   MODE   SUGGESTED NUM OF STATES 
+ dnum dnum1 dmmfc   1.0000000000000000        1.0000000000000000        1000000.0000000000     
+ FIRST TRIAL WITH  THRESHOLDS 
+  RATIO TO THE OVERTONE MAX.       1.0000000000000001E-009
+  MIX:  Minimum eq q num FC        1.0000000000000001E-009
+ INDEX  C1   C2   HT0  aC1  C1t  C2t  HTt   aC1t T1  T2   total   HT outside
+    1    1    1    1    1    1    1    1    1    0    0    1        2
+    2    1    1    1    1    1    1    1    1    0    0    1        2
+    3    3    1    1    3    1    1    1    1    0    0    3        2
+    4    9    1    1    9    1    1    1    1    0    0    9        2
+    5    6    1    1    6    1    1    1    1    0    0    6        2
+    6    1    1    1    1    1    1    1    1    0    0    1        2
+ Selection of integrals achieved
+ TRIAL No.           1
+ USING THRESHOLDS: 
+  RATIO TO THE OVERTONE MAX.       1.0000000000000001E-009
+  MIX:  Minimum eq q num FC        1.0000000000000001E-009
+   
+ ACCEPTED VECTOR OF MAX. EXCITATION ON EACH Q2 MODE
+ INDEX  C1   C2   HT0  aC1  C1t  C2t  HTt   aC1t T1  T2   total   HT outside
+    1    1    1    1    1    1    1    1    1    0    0    1        2
+    2    1    1    1    1    1    1    1    1    0    0    1        2
+    3    3    1    1    3    1    1    1    1    0    0    3        2
+    4    9    1    1    9    1    1    1    1    0    0    9        2
+    5    6    1    1    6    1    1    1    1    0    0    6        2
+    6    1    1    1    1    1    1    1    1    0    0    1        2
+   
+   
+   
+ No. selected modes for HT outside classes           6
+ No. of modes to be excited < Class order           4
+          3< 4
+  NO NEED TO CONSIDER HIGHER ORDER CLASSES
+ THE CALCULATION STOPS HERE
+    
+ FINAL FCT  0.99999999999993650     
+ MOTHER STATE No.           1   COMPLETED
+  RECOVERED FRACTION OF THE FC SPECTRUM= 1.000
+ tintconf   9.5866951024925377E-032
+ FC recovery for each state
+ average=  0.99999999999993650     
+   
+  zero-order moment stick spectrum up to now   9.5866951024919301E-032
+  First moment stick spectrum up to now   13.457062847376340     
+  second moment stick spectrum up to now   181.12136693339866     
+  variance stick spectrum up to now   2.8826455162032971E-002
+  corresponding HWHM  0.19990485797549210     
+ cpu time for this MOTHER STATE  0.14388300000000001     
+     
+     
+ ********************************
+   MOMENT ANALYSIS FROM SUM-OVER-STATES NUM. CALC.
+  zero-order moment stick spectrum   9.5866951024919301E-032
+  First moment stick spectrum (eV)   13.457062847376340     
+  Second moment stick spectrum (eV**2)   181.12136693339866     
+  Variance stick spectrum (eV**2)   2.8826455162032971E-002
+  FWHM (eV)   0.39980971595098419     
+  FWHM (cm-1)    3224.6832242047467     
+ ********************************
+     
+ total cpu time  0.16376800000000000     
+
+
+
+===============================
+
+ SUMMARY OF NOTES AND WARNINGS
+
+===============================
+ ---------------------------------
+ 7 notes raised along the run
+ Look for NOTE in the output
+ ---------------------------------
+
+ 
+ ****************** FCclasses finished *******************
+ Timing...   
+  CPU (s)       0.167
+ *********************************************************
+ 

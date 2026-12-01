@@ -1,0 +1,738 @@
+POTENTIAL ENERGY DISTRIBUTION (PED) OF THE NORMAL MODES OF CYANOACETYLENE, WITH WORKING
+Written by VerticalGradient/NEXAFS/ccsd/ped_working.py (calculation: VerticalGradient/NEXAFS/ccsd/ped.py).
+Units are atomic units (Hartree Eh, bohr, electron mass me) unless stated otherwise.
+The final PED table and the assignments are in section 7.
+
+====================================================================================================
+0. WHERE THE DATA COMES FROM
+====================================================================================================
+Everything is calculated from two pieces of data, both read from the FCclasses state file
+    VerticalGradient/NEXAFS/ccsd/Carbon/state1_2/C_ground_state.fcc
+  (a) the ground-state geometry  (block GEOM, Angstrom)
+  (b) the ground-state Cartesian Hessian  (block HESS, lower triangle, Eh/bohr^2)
+That state file was built from eT outputs. Origin of (a) and (b):
+  (a) CCSD/aug-cc-pVTZ optimised geometry, eT job 1_geom_opt_gs:
+        VerticalGradient/NEXAFS/ccsd/1_geom_opt_gs.optimized_geometry.xyz
+  (b) CCSD/aug-cc-pVTZ Hessian, eT job 3_hess_harm_freq_cholesky (central differences of
+      analytical gradients, displacement 1.0E-04 au), block
+      '- Lower triangular elements of the Hessian:' in
+        VerticalGradient/NEXAFS/ccsd/3_hess_harm_freq_cholesky.out
+Nothing else is used from the calculations. The remaining inputs are constants set in ped.py:
+  mass of N  = 14.003074 amu (most abundant isotope)
+  mass of C  = 12.000000 amu (most abundant isotope)
+  mass of H  = 1.007825 amu (most abundant isotope)
+  1 amu = 1822.888486 me;  1 Angstrom = 1.889726125 bohr;
+  wavenumber (cm-1) = omega (au) x 219474.6313
+
+Checks that the state file really holds the eT data:
+  geometry: largest difference from 1_geom_opt_gs.optimized_geometry.xyz = 0.0e+00 bohr
+  Hessian:  largest difference from the eT block (line 14138 of 3_hess_harm_freq_cholesky.out) = 0.0e+00 Eh/bohr^2 over 120 elements
+
+The PED depends only on geometry, Hessian
+and masses, so the PED and the mode assignments below are the same for the NEXAFS and
+the XPS spectra, at the C and N edges, and in the CCSD and the CC3 folders. What differs
+between the spectra is the final-state energy and gradient, i.e. how strongly each
+mode is excited (which labels X^v appear), not what motion mode X is.
+
+====================================================================================================
+1. INPUT DATA
+====================================================================================================
+1a. Geometry (from GEOM in the state file; bohr = Angstrom x 1.889726125)
+
+atom      x (Angstrom)   y (Angstrom)   z (Angstrom)        x (bohr)       y (bohr)       z (bohr)   mass (amu)      mass (me)
+N        4.800808195   -0.000000000    0.000000000     9.072212666   -0.000000000    0.000000000    14.003074     25526.0424
+C3       3.648211454    0.000000000    0.000000000     6.894120493    0.000000000    0.000000000    12.000000     21874.6618
+C2       2.270885622    0.000000000   -0.000000000     4.291351885    0.000000000   -0.000000000    12.000000     21874.6618
+C1       1.071470636    0.000000000   -0.000000000     2.024786052    0.000000000   -0.000000000    12.000000     21874.6618
+H        0.012624093   -0.000000000   -0.000000000     0.023856079   -0.000000000   -0.000000000     1.007825      1837.1526
+
+The molecule lies along x:  N≡C3–C2≡C1–H  (atoms listed above in the order of the .fcc file).
+The carbons are numbered in order of ionisation, i.e. increasing C 1s binding energy:
+  C1 = C-H (terminal) carbon  -> XPS band 1 (core-ionised state 1)
+  C2 = central carbon         -> XPS band 2 (core-ionised state 2)
+  C3 = nitrile carbon         -> XPS band 3 (core-ionised state 3)
+
+1b. Cartesian Hessian H (from HESS in the state file), Eh/bohr^2. The file gives the lower
+    triangle row by row (120 numbers); H is completed by symmetry, H_ij = H_ji.
+
+                Nx          Ny          Nz         C3x         C3y         C3z         C2x         C2y
+Nx       1.2414200  -0.0000000   0.0000000  -1.2154479  -0.0000000  -0.0000000  -0.0421105   0.0000000
+Ny      -0.0000000   0.0198018   0.0000000   0.0000000  -0.0373538   0.0000000   0.0000000   0.0178410
+Nz       0.0000000   0.0000000   0.0198018   0.0000000   0.0000000  -0.0373538   0.0000000   0.0000000
+C3x     -1.2154479   0.0000000   0.0000000   1.6663884   0.0000001  -0.0000000  -0.4107158  -0.0000001
+C3y     -0.0000000  -0.0373538   0.0000000   0.0000001   0.0823839   0.0000000   0.0000000  -0.0554936
+C3z     -0.0000000   0.0000000  -0.0373538  -0.0000000   0.0000000   0.0823840   0.0000000   0.0000000
+C2x     -0.0421105   0.0000000   0.0000000  -0.4107158   0.0000000   0.0000000   1.5287609   0.0000000
+C2y      0.0000000   0.0178410   0.0000000  -0.0000001  -0.0554936   0.0000000   0.0000000   0.0670849
+C2z     -0.0000000   0.0000000   0.0178410   0.0000000   0.0000000  -0.0554935  -0.0000001   0.0000000
+C1x      0.0164318   0.0000000   0.0000000  -0.0369954   0.0000000   0.0000000  -1.0892098   0.0000000
+C1y     -0.0000000   0.0007075   0.0000000  -0.0000000   0.0043848   0.0000000   0.0000000  -0.0331997
+C1z     -0.0000000   0.0000000   0.0007075   0.0000000   0.0000000   0.0043848   0.0000000   0.0000000
+Hx      -0.0003283   0.0000000   0.0000000  -0.0032873   0.0000000   0.0000000   0.0132110   0.0000000
+Hy      -0.0000000  -0.0009965   0.0000000  -0.0000000   0.0060776   0.0000000   0.0000000   0.0037666
+Hz      -0.0000000   0.0000000  -0.0009965   0.0000001   0.0000000   0.0060776  -0.0000001   0.0000000
+
+               C2z         C1x         C1y         C1z          Hx          Hy          Hz
+Nx      -0.0000000   0.0164318  -0.0000000  -0.0000000  -0.0003283  -0.0000000  -0.0000000
+Ny       0.0000000   0.0000000   0.0007075   0.0000000   0.0000000  -0.0009965   0.0000000
+Nz       0.0178410   0.0000000   0.0000000   0.0007075   0.0000000   0.0000000  -0.0009965
+C3x      0.0000000  -0.0369954  -0.0000000   0.0000000  -0.0032873  -0.0000000   0.0000001
+C3y      0.0000000   0.0000000   0.0043848   0.0000000   0.0000000   0.0060776   0.0000000
+C3z     -0.0554935   0.0000000   0.0000000   0.0043848   0.0000000   0.0000000   0.0060776
+C2x     -0.0000001  -1.0892098   0.0000000   0.0000000   0.0132110   0.0000000  -0.0000001
+C2y      0.0000000   0.0000000  -0.0331997   0.0000000   0.0000000   0.0037666   0.0000000
+C2z      0.0670849   0.0000000   0.0000000  -0.0331997   0.0000000   0.0000000   0.0037666
+C1x      0.0000000   1.5297110   0.0000000   0.0000000  -0.4199459   0.0000000  -0.0000000
+C1y      0.0000000   0.0000000   0.0525109   0.0000000   0.0000000  -0.0244034   0.0000000
+C1z     -0.0331997   0.0000000   0.0000000   0.0525109   0.0000000   0.0000000  -0.0244034
+Hx       0.0000000  -0.4199459   0.0000000   0.0000000   0.4103506  -0.0000000   0.0000000
+Hy       0.0000000   0.0000000  -0.0244034   0.0000000  -0.0000000   0.0155556   0.0000000
+Hz       0.0037666  -0.0000000   0.0000000  -0.0244034   0.0000000   0.0000000   0.0155556
+
+
+====================================================================================================
+2. NORMAL MODES
+====================================================================================================
+2a. Mass-weighted Hessian  Hmw_ij = H_ij / sqrt(m_i m_j)   (m in me; each atom's mass is used
+    for its x, y and z). Diagonalising Hmw gives 15 eigenvalues lambda (Eh/(me bohr^2)).
+    Wavenumber = sqrt(lambda) x 219474.6313 cm-1.
+
+  no.        lambda (au)     sqrt(lambda) (au)   wavenumber (cm-1)
+    1   -1.778307512e-09   -4.216998354e-05           -9.26  <- translation/rotation, dropped
+    2   -1.898277132e-11   -4.356922230e-06           -0.96  <- translation/rotation, dropped
+    3   -1.883402957e-11   -4.339819071e-06           -0.95  <- translation/rotation, dropped
+    4    8.882022187e-10    2.980272167e-05            6.54  <- translation/rotation, dropped
+    5    8.889105954e-10    2.981460373e-05            6.54  <- translation/rotation, dropped
+    6    1.238865267e-06    1.113043246e-03          244.28  <- mode 1
+    7    1.238867258e-06    1.113044140e-03          244.28  <- mode 2
+    8    6.684084406e-06    2.585359628e-03          567.42  <- mode 3
+    9    6.684084944e-06    2.585359732e-03          567.42  <- mode 4
+   10    1.055268456e-05    3.248489582e-03          712.96  <- mode 5
+   11    1.055268829e-05    3.248490155e-03          712.96  <- mode 6
+   12    1.669526061e-05    4.085983432e-03          896.77  <- mode 7
+   13    9.912600054e-05    9.956204123e-03         2185.13  <- mode 8
+   14    1.219509227e-04    1.104313917e-02         2423.69  <- mode 9
+   15    2.502223047e-04    1.581841663e-02         3471.74  <- mode 10
+
+The molecule is linear, so 3 translations + 2 rotations = 5 eigenvalues should be zero.
+They are not exactly zero because the Hessian is numerical; they are dropped (a negative
+eigenvalue is shown as a negative wavenumber). The other 3N - 5 = 10 are the vibrations,
+numbered by increasing wavenumber as in FCclasses. eT numbers them the other way round.
+Modes 1+2, 3+4 and 5+6 are degenerate pairs of bends (the same bend in two perpendicular
+planes); within a pair the two vectors can be rotated into each other, so their individual
+y/z components are arbitrary, but the PED of the pair is not.
+
+Comparison with eT's own harmonic frequencies (line 14178 of 3_hess_harm_freq_cholesky.out):
+
+  mode (FCC)  mode (eT)   this work (cm-1)     eT (cm-1)   difference
+           1         10             244.28        244.21        +0.07
+           2          9             244.28        244.21        +0.07
+           3          8             567.42        567.17        +0.25
+           4          7             567.42        567.17        +0.25
+           5          6             712.96        712.85        +0.11
+           6          5             712.96        712.85        +0.11
+           7          4             896.77        896.47        +0.30
+           8          3            2185.13       2184.28        +0.85
+           9          2            2423.69       2422.76        +0.93
+          10          1            3471.74       3471.30        +0.44
+
+The largest difference is 0.93 cm-1. eT uses its own atomic masses and conversion
+constants; which of these causes the small difference has not been traced.
+
+2b. Cartesian displacements of each mode:  d_k = (eigenvector k) / sqrt(m)   [bohr per unit
+    mass-weighted normal coordinate, i.e. me^-1/2]. Columns = modes, rows = Cartesians.
+
+            mode 1      mode 2      mode 3      mode 4      mode 5
+Nx       1.318e-09   2.232e-09   3.444e-10   1.350e-10  -4.714e-09
+Ny      -2.950e-03  -5.028e-10  -1.709e-03   8.363e-11   6.657e-11
+Nz      -5.028e-10   2.950e-03  -8.363e-11  -1.709e-03  -8.985e-05
+C3x      1.437e-09   2.023e-09   5.956e-12  -1.003e-11  -4.199e-09
+C3y      2.926e-03   4.988e-10   4.886e-03  -2.392e-10  -3.217e-10
+C3z      4.988e-10  -2.926e-03   2.392e-10   4.886e-03   4.342e-04
+C2x      1.779e-09   3.087e-09   5.060e-10  -4.043e-10   3.821e-09
+C2y      3.854e-03   6.569e-10  -4.108e-03   2.011e-10  -6.838e-10
+C2z      6.569e-10  -3.854e-03  -2.011e-10  -4.108e-03   9.229e-04
+C1x      1.837e-09   3.171e-09   5.666e-10  -4.565e-10   4.969e-09
+C1y     -2.698e-03  -4.600e-10   9.990e-04  -4.890e-11   2.212e-09
+C1z     -4.600e-10   2.698e-03   4.890e-11   9.990e-04  -2.985e-03
+Hx       1.829e-09   3.034e-09   5.872e-10  -5.193e-10   4.752e-09
+Hy      -7.612e-03  -1.298e-09   2.581e-03  -1.264e-10  -1.529e-08
+Hz      -1.298e-09   7.612e-03   1.264e-10   2.581e-03   2.063e-02
+
+            mode 6      mode 7      mode 8      mode 9     mode 10
+Nx       1.236e-09  -3.701e-03   2.287e-03   3.082e-03  -2.832e-06
+Ny      -8.985e-05   1.694e-10  -1.207e-11  -1.240e-11  -1.725e-14
+Nz      -6.657e-11  -2.455e-10   2.510e-11   2.708e-11   7.105e-14
+C3x      8.456e-10  -2.520e-03  -2.228e-03  -4.862e-03   7.835e-05
+C3y      4.342e-04  -2.106e-10  -1.294e-10  -1.994e-10   1.264e-12
+C3z      3.217e-10   8.471e-11   2.150e-11   4.095e-11  -8.860e-13
+C2x     -8.718e-10   2.582e-03  -4.405e-03   2.880e-03  -7.711e-04
+C2y      9.229e-04   5.264e-10   4.602e-11   2.088e-10  -5.609e-12
+C2z      6.838e-10  -1.542e-09   8.733e-11  -1.439e-10   8.954e-12
+C1x     -1.042e-09   3.903e-03   3.417e-03  -1.337e-03   2.502e-03
+C1y     -2.985e-03  -3.042e-10   1.414e-12   8.697e-12   2.173e-12
+C1z     -2.212e-09   2.840e-09  -4.685e-11  -4.496e-11   7.130e-12
+Hx      -1.035e-09   4.202e-03   6.514e-03  -3.298e-03  -2.151e-02
+Hy       2.063e-02   7.426e-09  -6.403e-10   2.403e-10   9.461e-12
+Hz       1.529e-08  -3.003e-08   1.445e-10  -3.766e-09  -3.330e-10
+
+
+====================================================================================================
+3. INTERNAL COORDINATES AND THE WILSON B MATRIX
+====================================================================================================
+3N - 5 = 10 internal coordinates: 4 bond stretches and 3 linear bends, each bend with two
+components (a, b) in perpendicular planes. Bond lengths from the geometry of section 1a:
+
+  r(N≡C)   atoms N-C3:  |x(N) - x(C3)| = |9.072212666 - 6.894120493| = 2.178092173 bohr = 1.152597 Angstrom
+  r(C–C)   atoms C3-C2:  |x(C3) - x(C2)| = |6.894120493 - 4.291351885| = 2.602768608 bohr = 1.377326 Angstrom
+  r(C≡C)   atoms C2-C1:  |x(C2) - x(C1)| = |4.291351885 - 2.024786052| = 2.266565833 bohr = 1.199415 Angstrom
+  r(C–H)   atoms C1-H:  |x(C1) - x(H)| = |2.024786052 - 0.023856079| = 2.000929973 bohr = 1.058847 Angstrom
+
+Molecular axis (H -> N): (1.000000, 0.000000, 0.000000)
+Perpendicular directions for the bends: a = (0.0, -1.0, 0.0), b = (0.0, 0.0, -1.0)
+
+B_iq = d(internal coordinate i) / d(Cartesian q):
+  stretch r(A-B):   +e on atom A, -e on atom B, e = unit vector from B to A
+  bend A-B-C (B in the middle), component along p:
+                    +p/r_AB on A,  +p/r_BC on C,  -p (1/r_AB + 1/r_BC) on B
+  (change of the A-B-C angle away from 180 degrees, in radians, for small displacements)
+
+  β(N≡C–C)   atoms N-C3-C2:  1/r_AB = 1/2.178092 = 0.459117,  1/r_BC = 1/2.602769 = 0.384206,  sum = 0.843324 bohr^-1
+  β(C–C≡C)   atoms C3-C2-C1:  1/r_AB = 1/2.602769 = 0.384206,  1/r_BC = 1/2.266566 = 0.441196,  sum = 0.825402 bohr^-1
+  β(C≡C–H)   atoms C2-C1-H:  1/r_AB = 1/2.266566 = 0.441196,  1/r_BC = 1/2.000930 = 0.499768,  sum = 0.940964 bohr^-1
+
+B matrix (rows = internal coordinates, columns = Cartesians; stretches dimensionless,
+bends in rad/bohr):
+
+                   Nx        Ny        Nz       C3x       C3y       C3z       C2x       C2y       C2z
+r(N≡C)        1.00000  -0.00000   0.00000  -1.00000   0.00000  -0.00000   0.00000   0.00000   0.00000
+r(C–C)        0.00000   0.00000   0.00000   1.00000   0.00000   0.00000  -1.00000  -0.00000  -0.00000
+r(C≡C)        0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   1.00000   0.00000   0.00000
+r(C–H)        0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000
+β(N≡C–C)a     0.00000  -0.45912   0.00000  -0.00000   0.84332  -0.00000   0.00000  -0.38421   0.00000
+β(N≡C–C)b     0.00000   0.00000  -0.45912  -0.00000  -0.00000   0.84332   0.00000   0.00000  -0.38421
+β(C–C≡C)a     0.00000   0.00000   0.00000   0.00000  -0.38421   0.00000  -0.00000   0.82540  -0.00000
+β(C–C≡C)b     0.00000   0.00000   0.00000   0.00000   0.00000  -0.38421  -0.00000  -0.00000   0.82540
+β(C≡C–H)a     0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000  -0.44120   0.00000
+β(C≡C–H)b     0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000  -0.44120
+
+                  C1x       C1y       C1z        Hx        Hy        Hz
+r(N≡C)        0.00000   0.00000   0.00000   0.00000   0.00000   0.00000
+r(C–C)        0.00000   0.00000   0.00000   0.00000   0.00000   0.00000
+r(C≡C)       -1.00000  -0.00000  -0.00000   0.00000   0.00000   0.00000
+r(C–H)        1.00000   0.00000   0.00000  -1.00000  -0.00000  -0.00000
+β(N≡C–C)a     0.00000   0.00000   0.00000   0.00000   0.00000   0.00000
+β(N≡C–C)b     0.00000   0.00000   0.00000   0.00000   0.00000   0.00000
+β(C–C≡C)a     0.00000  -0.44120   0.00000   0.00000   0.00000   0.00000
+β(C–C≡C)b     0.00000   0.00000  -0.44120   0.00000   0.00000   0.00000
+β(C≡C–H)a    -0.00000   0.94096  -0.00000   0.00000  -0.49977   0.00000
+β(C≡C–H)b    -0.00000  -0.00000   0.94096   0.00000   0.00000  -0.49977
+
+
+====================================================================================================
+4. THE MODES IN INTERNAL COORDINATES:  L = B d
+====================================================================================================
+L_ik = sum_q B_iq d_qk = change of internal coordinate i per unit of normal coordinate k
+(B from section 3, d from section 2b).
+
+                 mode 1      mode 2      mode 3      mode 4      mode 5
+r(N≡C)       -1.194e-10   2.089e-10   3.385e-10   1.450e-10  -5.148e-10
+r(C–C)       -3.422e-10  -1.064e-09  -5.000e-10   3.942e-10  -8.020e-09
+r(C≡C)       -5.749e-11  -8.399e-11  -6.066e-11   5.220e-11  -1.147e-09
+r(C–H)        8.320e-12   1.370e-10  -2.052e-11   6.287e-11   2.170e-10
+β(N≡C–C)a     2.341e-03   3.991e-10   6.483e-03  -3.174e-10  -3.912e-11
+β(N≡C–C)b     3.991e-10  -2.341e-03   3.174e-10   6.483e-03   5.280e-05
+β(C–C≡C)a     3.247e-03   5.535e-10  -5.709e-03   2.795e-10  -1.417e-09
+β(C–C≡C)b     5.535e-10  -3.247e-03  -2.795e-10  -5.709e-03   1.912e-03
+β(C≡C–H)a    -4.350e-04  -7.414e-11   1.462e-03  -7.159e-11   1.002e-08
+β(C≡C–H)b    -7.414e-11   4.350e-04   7.159e-11   1.462e-03  -1.353e-02
+
+                 mode 6      mode 7      mode 8      mode 9     mode 10
+r(N≡C)        3.902e-10  -1.181e-03   4.515e-03   7.944e-03  -8.118e-05
+r(C–C)        1.717e-09  -5.102e-03   2.177e-03  -7.742e-03   8.495e-04
+r(C≡C)        1.706e-10  -1.321e-03  -7.822e-03   4.217e-03  -3.274e-03
+r(C–H)       -7.834e-12  -2.991e-04  -3.097e-03   1.961e-03   2.401e-02
+β(N≡C–C)a     5.280e-05  -4.576e-10  -1.213e-10  -2.427e-10   3.229e-12
+β(N≡C–C)b     3.912e-11   7.768e-10  -2.695e-11   7.741e-11  -4.220e-12
+β(C–C≡C)a     1.912e-03   6.496e-10   8.709e-11   2.451e-10  -6.074e-12
+β(C–C≡C)b     1.417e-09  -2.558e-09   8.450e-11  -1.147e-10   4.585e-12
+β(C≡C–H)a    -1.353e-02  -4.230e-09   3.010e-10  -2.040e-10  -2.089e-13
+β(C≡C–H)b    -1.002e-08   1.836e-08  -1.548e-10   1.903e-09   1.692e-10
+
+
+====================================================================================================
+5. FORCE CONSTANTS IN INTERNAL COORDINATES:  F = A^T H A
+====================================================================================================
+A = M^-1 B^T (B M^-1 B^T)^-1, with M the diagonal matrix of the masses (section 1a).
+A turns a change of the internal coordinates into Cartesian displacements that do not
+translate or rotate the molecule; B A = 1. H is the Cartesian Hessian of section 1b.
+
+Check: largest deviation of B A from the unit matrix = 2.4e-16
+
+A matrix (rows = Cartesians in bohr, columns = internal coordinates):
+
+           r(N≡C)     r(C–C)     r(C≡C)     r(C–H)  β(N≡C–C)a  β(N≡C–C)b  β(C–C≡C)a  β(C–C≡C)b  β(C≡C–H)a  β(C≡C–H)b
+Nx        0.72549    0.49024    0.25500    0.01976    0.00000    0.00000    0.00000    0.00000    0.00000    0.00000
+Ny        0.00000    0.00000    0.00000    0.00000   -0.64656    0.00000   -0.45032    0.00000   -0.05953    0.00000
+Nz        0.00000    0.00000    0.00000    0.00000    0.00000   -0.64656    0.00000   -0.45032    0.00000   -0.05953
+C3x      -0.27451    0.49024    0.25500    0.01976    0.00000    0.00000    0.00000    0.00000    0.00000    0.00000
+C3y       0.00000    0.00000    0.00000    0.00000    0.94613    0.00000    0.21924    0.00000    0.00258    0.00000
+C3z       0.00000    0.00000    0.00000    0.00000    0.00000    0.94613    0.00000    0.21924    0.00000    0.00258
+C2x      -0.27451   -0.50976    0.25500    0.01976    0.00000    0.00000    0.00000    0.00000    0.00000    0.00000
+C2y       0.00000    0.00000    0.00000    0.00000    0.24658    0.00000    1.01934    0.00000    0.07681    0.00000
+C2z       0.00000    0.00000    0.00000    0.00000    0.00000    0.24658    0.00000    1.01934    0.00000    0.07681
+C1x      -0.27451   -0.50976   -0.74500    0.01976    0.00000    0.00000    0.00000    0.00000    0.00000    0.00000
+C1y       0.00000    0.00000    0.00000    0.00000   -0.36260    0.00000   -0.55047    0.00000    0.14145    0.00000
+C1z       0.00000    0.00000    0.00000    0.00000    0.00000   -0.36260    0.00000   -0.55047    0.00000    0.14145
+Hx       -0.27451   -0.50976   -0.74500   -0.98024    0.00000    0.00000    0.00000    0.00000    0.00000    0.00000
+Hy        0.00000    0.00000    0.00000    0.00000   -0.90039    0.00000   -1.93630    0.00000   -1.80242    0.00000
+Hz        0.00000    0.00000    0.00000    0.00000    0.00000   -0.90039    0.00000   -1.93630    0.00000   -1.80242
+
+F matrix (stretch-stretch in Eh/bohr^2, bend-bend in Eh/rad^2, stretch-bend in Eh/(bohr rad)):
+
+                r(N≡C)     r(C–C)     r(C≡C)     r(C–H)  β(N≡C–C)a  β(N≡C–C)b  β(C–C≡C)a  β(C–C≡C)b  β(C≡C–H)a  β(C≡C–H)b
+r(N≡C)         1.24143    0.02599   -0.01610    0.00033   -0.00000    0.00000    0.00000    0.00000    0.00000    0.00000
+r(C–C)         0.02599    0.47696    0.02417    0.00362    0.00000   -0.00000    0.00000   -0.00000    0.00000   -0.00000
+r(C≡C)        -0.01610    0.02417    1.10016   -0.00960    0.00000   -0.00000    0.00000   -0.00000   -0.00000   -0.00000
+r(C–H)         0.00033    0.00362   -0.00960    0.41035    0.00000    0.00000   -0.00000    0.00000   -0.00000    0.00000
+β(N≡C–C)a     -0.00000    0.00000    0.00000    0.00000    0.09388    0.00000   -0.00569    0.00000   -0.00433    0.00000
+β(N≡C–C)b      0.00000   -0.00000   -0.00000    0.00000    0.00000    0.09388    0.00000   -0.00569    0.00000   -0.00433
+β(C–C≡C)a      0.00000    0.00000    0.00000   -0.00000   -0.00569    0.00000    0.08087    0.00000    0.02214    0.00000
+β(C–C≡C)b      0.00000   -0.00000   -0.00000    0.00000    0.00000   -0.00569    0.00000    0.08087    0.00000    0.02214
+β(C≡C–H)a      0.00000    0.00000   -0.00000   -0.00000   -0.00433    0.00000    0.02214    0.00000    0.06228    0.00000
+β(C≡C–H)b      0.00000   -0.00000   -0.00000    0.00000    0.00000   -0.00433    0.00000    0.02214    0.00000    0.06228
+
+The diagonal elements F_ii are the ones used in the PED:
+  r(N≡C) 1.241427, r(C–C) 0.476964, r(C≡C) 1.100163, r(C–H) 0.410351, β(N≡C–C)a 0.093875, β(N≡C–C)b 0.093875, β(C–C≡C)a 0.080870, β(C–C≡C)b 0.080870, β(C≡C–H)a 0.062279, β(C≡C–H)b 0.062279
+
+====================================================================================================
+6. PED: SHARE OF EACH INTERNAL COORDINATE IN EACH MODE
+====================================================================================================
+Potential energy of mode k: lambda_k = sum_ij F_ij L_ik L_jk  (exact).
+PED keeps the diagonal terms:   PED_ik = F_ii x L_ik^2 / lambda_k x 100 %
+  F_ii from section 5, L_ik from section 4, lambda_k from section 2a.
+
+Check of the exact sum (all terms, diagonal and off-diagonal), % of lambda_k:
+  100.0000  100.0000  100.0000  100.0000  100.0000  100.0000  100.0000  100.0000  100.0000  100.0000
+
+6a. Every term of at least 0.5 %, written out (F_ii x L_ik^2 / lambda_k x 100):
+
+  mode 1 (244.3 cm-1), lambda = 1.238865e-06
+    β(N≡C–C)a  0.093875 x (+2.3413e-03)^2 / 1.238865e-06 x 100 =   41.54 %
+    β(C–C≡C)a  0.080870 x (+3.2472e-03)^2 / 1.238865e-06 x 100 =   68.83 %
+    β(C≡C–H)a  0.062279 x (-4.3496e-04)^2 / 1.238865e-06 x 100 =    0.95 %
+    raw sum of all 10 terms                              =  111.32 %
+
+  mode 2 (244.3 cm-1), lambda = 1.238867e-06
+    β(N≡C–C)b  0.093875 x (-2.3413e-03)^2 / 1.238867e-06 x 100 =   41.54 %
+    β(C–C≡C)b  0.080870 x (-3.2472e-03)^2 / 1.238867e-06 x 100 =   68.83 %
+    β(C≡C–H)b  0.062279 x (+4.3496e-04)^2 / 1.238867e-06 x 100 =    0.95 %
+    raw sum of all 10 terms                              =  111.32 %
+
+  mode 3 (567.4 cm-1), lambda = 6.684084e-06
+    β(N≡C–C)a  0.093875 x (+6.4833e-03)^2 / 6.684084e-06 x 100 =   59.03 %
+    β(C–C≡C)a  0.080870 x (-5.7090e-03)^2 / 6.684084e-06 x 100 =   39.43 %
+    β(C≡C–H)a  0.062279 x (+1.4625e-03)^2 / 6.684084e-06 x 100 =    1.99 %
+    raw sum of all 10 terms                              =  100.46 %
+
+  mode 4 (567.4 cm-1), lambda = 6.684085e-06
+    β(N≡C–C)b  0.093875 x (+6.4833e-03)^2 / 6.684085e-06 x 100 =   59.03 %
+    β(C–C≡C)b  0.080870 x (-5.7090e-03)^2 / 6.684085e-06 x 100 =   39.43 %
+    β(C≡C–H)b  0.062279 x (+1.4625e-03)^2 / 6.684085e-06 x 100 =    1.99 %
+    raw sum of all 10 terms                              =  100.46 %
+
+  mode 5 (713.0 cm-1), lambda = 1.055268e-05
+    β(C–C≡C)b  0.080870 x (+1.9120e-03)^2 / 1.055268e-05 x 100 =    2.80 %
+    β(C≡C–H)b  0.062279 x (-1.3528e-02)^2 / 1.055268e-05 x 100 =  108.00 %
+    raw sum of all 10 terms                              =  110.81 %
+
+  mode 6 (713.0 cm-1), lambda = 1.055269e-05
+    β(C–C≡C)a  0.080870 x (+1.9120e-03)^2 / 1.055269e-05 x 100 =    2.80 %
+    β(C≡C–H)a  0.062279 x (-1.3528e-02)^2 / 1.055269e-05 x 100 =  108.00 %
+    raw sum of all 10 terms                              =  110.81 %
+
+  mode 7 (896.8 cm-1), lambda = 1.669526e-05
+    r(N≡C)     1.241427 x (-1.1806e-03)^2 / 1.669526e-05 x 100 =   10.36 %
+    r(C–C)     0.476964 x (-5.1024e-03)^2 / 1.669526e-05 x 100 =   74.38 %
+    r(C≡C)     1.100163 x (-1.3205e-03)^2 / 1.669526e-05 x 100 =   11.49 %
+    raw sum of all 10 terms                              =   96.45 %
+
+  mode 8 (2185.1 cm-1), lambda = 9.912600e-05
+    r(N≡C)     1.241427 x (+4.5153e-03)^2 / 9.912600e-05 x 100 =   25.53 %
+    r(C–C)     0.476964 x (+2.1768e-03)^2 / 9.912600e-05 x 100 =    2.28 %
+    r(C≡C)     1.100163 x (-7.8224e-03)^2 / 9.912600e-05 x 100 =   67.91 %
+    r(C–H)     0.410351 x (-3.0965e-03)^2 / 9.912600e-05 x 100 =    3.97 %
+    raw sum of all 10 terms                              =   99.69 %
+
+  mode 9 (2423.7 cm-1), lambda = 1.219509e-04
+    r(N≡C)     1.241427 x (+7.9437e-03)^2 / 1.219509e-04 x 100 =   64.24 %
+    r(C–C)     0.476964 x (-7.7418e-03)^2 / 1.219509e-04 x 100 =   23.44 %
+    r(C≡C)     1.100163 x (+4.2166e-03)^2 / 1.219509e-04 x 100 =   16.04 %
+    r(C–H)     0.410351 x (+1.9610e-03)^2 / 1.219509e-04 x 100 =    1.29 %
+    raw sum of all 10 terms                              =  105.01 %
+
+  mode 10 (3471.7 cm-1), lambda = 2.502223e-04
+    r(C≡C)     1.100163 x (-3.2736e-03)^2 / 2.502223e-04 x 100 =    4.71 %
+    r(C–H)     0.410351 x (+2.4011e-02)^2 / 2.502223e-04 x 100 =   94.54 %
+    raw sum of all 10 terms                              =   99.40 %
+
+6b. All diagonal terms, % (rows = internal coordinates, columns = modes):
+
+               mode 1    mode 2    mode 3    mode 4    mode 5    mode 6    mode 7    mode 8    mode 9   mode 10
+r(N≡C)           0.00      0.00      0.00      0.00      0.00      0.00     10.36     25.53     64.24      0.00
+r(C–C)           0.00      0.00      0.00      0.00      0.00      0.00     74.38      2.28     23.44      0.14
+r(C≡C)           0.00      0.00      0.00      0.00      0.00      0.00     11.49     67.91     16.04      4.71
+r(C–H)           0.00      0.00      0.00      0.00      0.00      0.00      0.22      3.97      1.29     94.54
+β(N≡C–C)a       41.54      0.00     59.03      0.00      0.00      0.00      0.00      0.00      0.00      0.00
+β(N≡C–C)b        0.00     41.54      0.00     59.03      0.00      0.00      0.00      0.00      0.00      0.00
+β(C–C≡C)a       68.83      0.00     39.43      0.00      0.00      2.80      0.00      0.00      0.00      0.00
+β(C–C≡C)b        0.00     68.83      0.00     39.43      2.80      0.00      0.00      0.00      0.00      0.00
+β(C≡C–H)a        0.95      0.00      1.99      0.00      0.00    108.00      0.00      0.00      0.00      0.00
+β(C≡C–H)b        0.00      0.95      0.00      1.99    108.00      0.00      0.00      0.00      0.00      0.00
+
+6c. The two components (a, b) of each bend are added. The 'raw sum' of a mode differs from
+    100 % by the off-diagonal (coupling) terms that the PED leaves out:
+
+               mode 1    mode 2    mode 3    mode 4    mode 5    mode 6    mode 7    mode 8    mode 9   mode 10
+r(N≡C)           0.00      0.00      0.00      0.00      0.00      0.00     10.36     25.53     64.24      0.00
+r(C–C)           0.00      0.00      0.00      0.00      0.00      0.00     74.38      2.28     23.44      0.14
+r(C≡C)           0.00      0.00      0.00      0.00      0.00      0.00     11.49     67.91     16.04      4.71
+r(C–H)           0.00      0.00      0.00      0.00      0.00      0.00      0.22      3.97      1.29     94.54
+β(N≡C–C)        41.54     41.54     59.03     59.03      0.00      0.00      0.00      0.00      0.00      0.00
+β(C–C≡C)        68.83     68.83     39.43     39.43      2.80      2.80      0.00      0.00      0.00      0.00
+β(C≡C–H)         0.95      0.95      1.99      1.99    108.00    108.00      0.00      0.00      0.00      0.00
+raw sum        111.32    111.32    100.46    100.46    110.81    110.81     96.45     99.69    105.01     99.40
+
+6d. Normalised PED = each term / raw sum of its mode x 100, e.g. for the largest term of
+    each mode:
+
+    mode  1: β(C–C≡C)    68.83 /  111.32 x 100 =  61.83 %
+    mode  2: β(C–C≡C)    68.83 /  111.32 x 100 =  61.83 %
+    mode  3: β(N≡C–C)    59.03 /  100.46 x 100 =  58.76 %
+    mode  4: β(N≡C–C)    59.03 /  100.46 x 100 =  58.76 %
+    mode  5: β(C≡C–H)   108.00 /  110.81 x 100 =  97.47 %
+    mode  6: β(C≡C–H)   108.00 /  110.81 x 100 =  97.47 %
+    mode  7: r(C–C)      74.38 /   96.45 x 100 =  77.11 %
+    mode  8: r(C≡C)      67.91 /   99.69 x 100 =  68.12 %
+    mode  9: r(N≡C)      64.24 /  105.01 x 100 =  61.17 %
+    mode 10: r(C–H)      94.54 /   99.40 x 100 =  95.12 %
+
+====================================================================================================
+7. RESULT
+====================================================================================================
+PED (%), normalised per mode (section 6d). Raw sum close to 100 % = little coupling.
+Column FCC: mode number by increasing wavenumber, as in FCclasses; the labels X^v on the
+vibrational spectra use these numbers. Column eT: eT's number (decreasing wavenumber),
+eT mode = 11 - FCC mode.
+
+FCC  eT     cm-1     r(N≡C)    r(C–C)    r(C≡C)    r(C–H)  β(N≡C–C)  β(C–C≡C)  β(C≡C–H)  raw sum
+  1  10    244.3          0         0         0         0        37        62         1      111
+  2   9    244.3          0         0         0         0        37        62         1      111
+  3   8    567.4          0         0         0         0        59        39         2      100
+  4   7    567.4          0         0         0         0        59        39         2      100
+  5   6    713.0          0         0         0         0         0         3        97      111
+  6   5    713.0          0         0         0         0         0         3        97      111
+  7   4    896.8         11        77        12         0         0         0         0       96
+  8   3   2185.1         26         2        68         4         0         0         0      100
+  9   2   2423.7         61        22        15         1         0         0         0      105
+ 10   1   3471.7          0         0         5        95         0         0         0       99
+
+Contributions >= 10 %:
+  mode  1 (   244 cm-1): 62% β(C–C≡C), 37% β(N≡C–C)
+  mode  2 (   244 cm-1): 62% β(C–C≡C), 37% β(N≡C–C)
+  mode  3 (   567 cm-1): 59% β(N≡C–C), 39% β(C–C≡C)
+  mode  4 (   567 cm-1): 59% β(N≡C–C), 39% β(C–C≡C)
+  mode  5 (   713 cm-1): 97% β(C≡C–H)
+  mode  6 (   713 cm-1): 97% β(C≡C–H)
+  mode  7 (   897 cm-1): 77% r(C–C), 12% r(C≡C), 11% r(N≡C)
+  mode  8 (  2185 cm-1): 68% r(C≡C), 26% r(N≡C)
+  mode  9 (  2424 cm-1): 61% r(N≡C), 22% r(C–C), 15% r(C≡C)
+  mode 10 (  3472 cm-1): 95% r(C–H)
+
+Diagonal internal force constants (stretches Eh/bohr^2, bends Eh/rad^2):
+  r(N≡C) 1.241, r(C–C) 0.477, r(C≡C) 1.100, r(C–H) 0.410, β(N≡C–C)a 0.094, β(N≡C–C)b 0.094, β(C–C≡C)a 0.081, β(C–C≡C)b 0.081, β(C≡C–H)a 0.062, β(C≡C–H)b 0.062
+
+====================================================================================================
+8. WHY THE MODES ARE EXCITED: FORCES, BOND CHANGES AND HUANG-RHYS FACTORS (VG MODEL)
+====================================================================================================
+The vertical gradient (VG) model used by FCclasses gives the final (core-ionised or
+core-excited) state the ground-state Hessian and the final-state gradient g at the
+ground-state geometry. Everything in this section follows from g and from sections 1-5:
+
+  g_int = A^T g        force on each internal coordinate (Eh/bohr for stretches).
+                       g_int > 0: the energy rises as the bond lengthens, so the bond
+                       SHORTENS in the final state. Check: B^T g_int = g.
+  F_ii                 diagonal force constant of section 5 (Eh/bohr^2).
+  -g_int/F_ii          rough bond change if bonds were independent (couplings F_ij left out).
+  g.d_k                force projected on normal mode k (d_k of section 2b). It splits exactly
+                       into one term per internal coordinate:  g.d_k = sum_i g_int,i L_ik
+                       (L of section 4), which shows WHICH bonds drive the mode.
+  dQ_k = -g.d_k/lam_k  shift of the final-state minimum along mode k (lam_k of section 2a).
+  Dr_i = sum_k L_ik dQ_k   full VG bond change; each term L_ik dQ_k is the part of the
+                       change of bond i that mode k carries.
+  S_k = omega_k dQ_k^2 / 2 = (g.d_k)^2 / (2 omega_k^3)   Huang-Rhys factor (atomic units,
+                       omega_k = sqrt(lam_k)). This sets the intensities: line with n quanta
+                       in mode k ~ exp(-S_k) S_k^n / n!; the 0-0 line carries exp(-sum S_k).
+                       The 1/omega^3 makes low-frequency modes much easier to excite for the
+                       same projected force.
+  lambda_reorg = sum_k (g.d_k)^2 / (2 lam_k)   reorganisation energy (eV).
+Each S_k is compared with FCclasses' own HuangRhys.dat in the same folder.
+Signs: Dr < 0 = bond shorter in the final state. 1 mA = 0.001 Angstrom.
+The bends (modes 1-6) get no force: the molecule is linear and every gradient lies along
+the axis, so their S is zero (largest value printed as a check).
+
+----------------------------------------------------------------------------------------------------
+XPS C 1s, band 1: C1 = C-H (terminal) carbon, core-ionised state 1
+----------------------------------------------------------------------------------------------------
+Gradient: GRAD block of VerticalGradient/XPS/ccsd/Carbon/state1/C_excited_state.fcc  ('C1s state1 core-ionized gradient (raw, strict VG)'); CC3 folder uses the same gradient.
+
+(a) Forces, force constants and bond changes (stretches):
+    coordinate  g_int (Eh/bohr)  F_ii (Eh/bohr^2)  -g/F_ii (mA)  full VG Dr (mA)
+    r(N≡C)              0.00805            1.2414          -3.4             -4.1
+    r(C–C)              0.00445            0.4770          -4.9             -1.9
+    r(C≡C)              0.10688            1.1002         -51.4            -51.7
+    r(C–H)              0.02193            0.4104         -28.3            -29.5
+    bends: largest |g_int| = 0.0e+00;  check |B^T g_int - g| = 1.4e-17 Eh/bohr
+
+(b) Force projected on each stretching mode, split by internal coordinate (1e-4 au),
+    and the resulting Huang-Rhys factors:
+    mode    cm-1    r(N≡C)   r(C–C)   r(C≡C)   r(C–H)  = g.d_k     dQ_k      S_k  S FCclasses
+       7     897     -0.10    -0.23    -1.41    -0.07    -1.80    10.78   0.2372      0.2372
+       8    2185      0.36     0.10    -8.36    -0.68    -8.58     8.65   0.3729      0.3729
+       9    2424      0.64    -0.34     4.51     0.43     5.23    -4.29   0.1016      0.1016
+      10    3472     -0.01     0.04    -3.50     5.27     1.80    -0.72   0.0041      0.0041
+    modes 1-6 (bends): largest S = 3.6e-13
+    largest |S_k - S FCclasses| over all modes = 1.0e-08
+    sum S = 0.716;  0-0 line = exp(-sum S) = 48.9 % of the band;  reorganisation energy = 0.160 eV
+    e.g. S_8/S_7 = (g.d_8/g.d_7)^2 x (omega_7/omega_8)^3 = 22.7 x 0.0691 = 1.57
+
+(c) Bond changes carried by each mode, L_ik dQ_k (mA); rows add up to the full VG Dr:
+    coordinate   mode 7   mode 8   mode 9  mode 10 modes 1-6    total
+    r(N≡C)         -6.7     20.7    -18.0      0.0      -0.0     -4.1
+    r(C–C)        -29.1     10.0     17.6     -0.3      -0.0     -1.9
+    r(C≡C)         -7.5    -35.8     -9.6      1.2      -0.0    -51.7
+    r(C–H)         -1.7    -14.2     -4.5     -9.1       0.0    -29.5
+
+----------------------------------------------------------------------------------------------------
+XPS C 1s, band 2: C2 = central carbon, core-ionised state 2
+----------------------------------------------------------------------------------------------------
+Gradient: GRAD block of VerticalGradient/XPS/ccsd/Carbon/state2/C_excited_state.fcc  ('C1s state-3 core-ionized gradient'); CC3 folder uses the same gradient.
+
+(a) Forces, force constants and bond changes (stretches):
+    coordinate  g_int (Eh/bohr)  F_ii (Eh/bohr^2)  -g/F_ii (mA)  full VG Dr (mA)
+    r(N≡C)              0.00935            1.2414          -4.0             -3.7
+    r(C–C)              0.04157            0.4770         -46.1            -43.7
+    r(C≡C)              0.09613            1.1002         -46.2            -45.2
+    r(C–H)             -0.00969            0.4104          12.5             11.8
+    bends: largest |g_int| = 0.0e+00;  check |B^T g_int - g| = 1.4e-17 Eh/bohr
+
+(b) Force projected on each stretching mode, split by internal coordinate (1e-4 au),
+    and the resulting Huang-Rhys factors:
+    mode    cm-1    r(N≡C)   r(C–C)   r(C≡C)   r(C–H)  = g.d_k     dQ_k      S_k  S FCclasses
+       7     897     -0.11    -2.12    -1.27     0.03    -3.47    20.80   0.8836      0.8836
+       8    2185      0.42     0.90    -7.52     0.30    -5.89     5.94   0.1759      0.1759
+       9    2424      0.74    -3.22     4.05    -0.19     1.39    -1.14   0.0072      0.0072
+      10    3472     -0.01     0.35    -3.15    -2.33    -5.13     2.05   0.0332      0.0332
+    modes 1-6 (bends): largest S = 3.0e-12
+    largest |S_k - S FCclasses| over all modes = 2.1e-08
+    sum S = 1.100;  0-0 line = exp(-sum S) = 33.3 % of the band;  reorganisation energy = 0.162 eV
+    e.g. S_7/S_8 = (g.d_7/g.d_8)^2 x (omega_8/omega_7)^3 = 0.347 x 14.5 = 5.02
+
+(c) Bond changes carried by each mode, L_ik dQ_k (mA); rows add up to the full VG Dr:
+    coordinate   mode 7   mode 8   mode 9  mode 10 modes 1-6    total
+    r(N≡C)        -13.0     14.2     -4.8     -0.1      -0.0     -3.7
+    r(C–C)        -56.2      6.8      4.7      0.9      -0.0    -43.7
+    r(C≡C)        -14.5    -24.6     -2.5     -3.6      -0.0    -45.2
+    r(C–H)         -3.3     -9.7     -1.2     26.0       0.0     11.8
+
+----------------------------------------------------------------------------------------------------
+XPS C 1s, band 3: C3 = nitrile carbon, core-ionised state 3
+----------------------------------------------------------------------------------------------------
+Gradient: GRAD block of VerticalGradient/XPS/ccsd/Carbon/state3/C_excited_state.fcc  ('C1s state-3 core-ionized gradient'); CC3 folder uses the same gradient.
+
+(a) Forces, force constants and bond changes (stretches):
+    coordinate  g_int (Eh/bohr)  F_ii (Eh/bohr^2)  -g/F_ii (mA)  full VG Dr (mA)
+    r(N≡C)              0.09275            1.2414         -39.5            -38.4
+    r(C–C)              0.05193            0.4770         -57.6            -55.4
+    r(C≡C)              0.00937            1.1002          -4.5             -3.8
+    r(C–H)             -0.00509            0.4104           6.6              7.0
+    bends: largest |g_int| = 0.0e+00;  check |B^T g_int - g| = 1.4e-17 Eh/bohr
+
+(b) Force projected on each stretching mode, split by internal coordinate (1e-4 au),
+    and the resulting Huang-Rhys factors:
+    mode    cm-1    r(N≡C)   r(C–C)   r(C≡C)   r(C–H)  = g.d_k     dQ_k      S_k  S FCclasses
+       7     897     -1.09    -2.65    -0.12     0.02    -3.85    23.08   1.0882      1.0882
+       8    2185      4.19     1.13    -0.73     0.16     4.74    -4.78   0.1140      0.1140
+       9    2424      7.37    -4.02     0.40    -0.10     3.64    -2.99   0.0493      0.0493
+      10    3472     -0.08     0.44    -0.31    -1.22    -1.16     0.46   0.0017      0.0017
+    modes 1-6 (bends): largest S = 3.3e-12
+    largest |S_k - S FCclasses| over all modes = 3.5e-08
+    sum S = 1.253;  0-0 line = exp(-sum S) = 28.6 % of the band;  reorganisation energy = 0.167 eV
+    e.g. S_7/S_8 = (g.d_7/g.d_8)^2 x (omega_8/omega_7)^3 = 0.66 x 14.5 = 9.55
+
+(c) Bond changes carried by each mode, L_ik dQ_k (mA); rows add up to the full VG Dr:
+    coordinate   mode 7   mode 8   mode 9  mode 10 modes 1-6    total
+    r(N≡C)        -14.4    -11.4    -12.6     -0.0      -0.0    -38.4
+    r(C–C)        -62.3     -5.5     12.2      0.2      -0.0    -55.4
+    r(C≡C)        -16.1     19.8     -6.7     -0.8      -0.0     -3.8
+    r(C–H)         -3.7      7.8     -3.1      5.9       0.0      7.0
+
+----------------------------------------------------------------------------------------------------
+XPS N 1s: core-ionised state
+----------------------------------------------------------------------------------------------------
+Gradient: GRAD block of VerticalGradient/XPS/ccsd/Nitrogen/N_excited_state.fcc  ('N1s core-excited gradient (CCSD)'); CC3 folder uses the same gradient.
+
+(a) Forces, force constants and bond changes (stretches):
+    coordinate  g_int (Eh/bohr)  F_ii (Eh/bohr^2)  -g/F_ii (mA)  full VG Dr (mA)
+    r(N≡C)              0.09096            1.2414         -38.8            -38.1
+    r(C–C)              0.02988            0.4770         -33.1            -31.1
+    r(C≡C)              0.00205            1.1002          -1.0             -0.8
+    r(C–H)             -0.00595            0.4104           7.7              8.0
+    bends: largest |g_int| = 4.7e-06;  check |B^T g_int - g| = 7.5e-11 Eh/bohr
+
+(b) Force projected on each stretching mode, split by internal coordinate (1e-4 au),
+    and the resulting Huang-Rhys factors:
+    mode    cm-1    r(N≡C)   r(C–C)   r(C≡C)   r(C–H)  = g.d_k     dQ_k      S_k  S FCclasses
+       7     897     -1.07    -1.52    -0.03     0.02    -2.61    15.62   0.4983      0.4983
+       8    2185      4.11     0.65    -0.16     0.18     4.78    -4.82   0.1158      0.1158
+       9    2424      7.23    -2.31     0.09    -0.12     4.88    -4.00   0.0885      0.0885
+      10    3472     -0.07     0.25    -0.07    -1.43    -1.32     0.53   0.0022      0.0022
+    modes 1-6 (bends): largest S = 3.6e-08
+    largest |S_k - S FCclasses| over all modes = 1.8e-08
+    sum S = 0.705;  0-0 line = exp(-sum S) = 49.4 % of the band;  reorganisation energy = 0.114 eV
+    e.g. S_7/S_8 = (g.d_7/g.d_8)^2 x (omega_8/omega_7)^3 = 0.297 x 14.5 = 4.3
+
+(c) Bond changes carried by each mode, L_ik dQ_k (mA); rows add up to the full VG Dr:
+    coordinate   mode 7   mode 8   mode 9  mode 10 modes 1-6    total
+    r(N≡C)         -9.8    -11.5    -16.8     -0.0       0.0    -38.1
+    r(C–C)        -42.2     -5.6     16.4      0.2      -0.0    -31.1
+    r(C≡C)        -10.9     20.0     -8.9     -0.9      -0.0     -0.8
+    r(C–H)         -2.5      7.9     -4.2      6.7       0.0      8.0
+
+----------------------------------------------------------------------------------------------------
+NEXAFS C 1s, states 1+2 (gradient of eT state 1)
+----------------------------------------------------------------------------------------------------
+Gradient: GRAD block of VerticalGradient/NEXAFS/ccsd/Carbon/state1_2/C_excited_state.fcc  ('C1s state-3 core-excited gradient (raw, strict VG)'); CC3 folder uses the same gradient.
+
+(a) Forces, force constants and bond changes (stretches):
+    coordinate  g_int (Eh/bohr)  F_ii (Eh/bohr^2)  -g/F_ii (mA)  full VG Dr (mA)
+    r(N≡C)             -0.02073            1.2414           8.8              9.6
+    r(C–C)              0.02899            0.4770         -32.2            -32.7
+    r(C≡C)             -0.01679            1.1002           8.1              8.5
+    r(C–H)              0.04333            0.4104         -55.9            -55.4
+    bends: largest |g_int| = 0.0e+00;  check |B^T g_int - g| = 2.7e-13 Eh/bohr
+
+(b) Force projected on each stretching mode, split by internal coordinate (1e-4 au),
+    and the resulting Huang-Rhys factors:
+    mode    cm-1    r(N≡C)   r(C–C)   r(C≡C)   r(C–H)  = g.d_k     dQ_k      S_k  S FCclasses
+       7     897      0.24    -1.48     0.22    -0.13    -1.14     6.84   0.0957      0.0957
+       8    2185     -0.94     0.63     1.31    -1.34    -0.33     0.34   0.0006      0.0006
+       9    2424     -1.65    -2.24    -0.71     0.85    -3.75     3.07   0.0522      0.0522
+      10    3472      0.02     0.25     0.55    10.40    11.22    -4.48   0.1590      0.1590
+    modes 1-6 (bends): largest S = 5.4e-13
+    largest |S_k - S FCclasses| over all modes = 2.3e-09
+    sum S = 0.307;  0-0 line = exp(-sum S) = 73.5 % of the band;  reorganisation energy = 0.095 eV
+    e.g. S_10/S_7 = (g.d_10/g.d_7)^2 x (omega_7/omega_10)^3 = 96.4 x 0.0172 = 1.66
+
+(c) Bond changes carried by each mode, L_ik dQ_k (mA); rows add up to the full VG Dr:
+    coordinate   mode 7   mode 8   mode 9  mode 10 modes 1-6    total
+    r(N≡C)         -4.3      0.8     12.9      0.2      -0.0      9.6
+    r(C–C)        -18.5      0.4    -12.6     -2.0      -0.0    -32.7
+    r(C≡C)         -4.8     -1.4      6.9      7.8      -0.0      8.5
+    r(C–H)         -1.1     -0.6      3.2    -57.0       0.0    -55.4
+
+----------------------------------------------------------------------------------------------------
+NEXAFS C 1s, states 3+4 (gradient of eT state 3)
+----------------------------------------------------------------------------------------------------
+Gradient: GRAD block of VerticalGradient/NEXAFS/ccsd/Carbon/state3_4/C_excited_state.fcc  ('C1s state-3 core-excited gradient (raw, strict VG)'); CC3 folder uses the same gradient.
+
+(a) Forces, force constants and bond changes (stretches):
+    coordinate  g_int (Eh/bohr)  F_ii (Eh/bohr^2)  -g/F_ii (mA)  full VG Dr (mA)
+    r(N≡C)             -0.01305            1.2414           5.6              7.5
+    r(C–C)              0.07497            0.4770         -83.2            -84.3
+    r(C≡C)             -0.02621            1.1002          12.6             14.6
+    r(C–H)              0.00250            0.4104          -3.2             -2.1
+    bends: largest |g_int| = 0.0e+00;  check |B^T g_int - g| = 2.7e-13 Eh/bohr
+
+(b) Force projected on each stretching mode, split by internal coordinate (1e-4 au),
+    and the resulting Huang-Rhys factors:
+    mode    cm-1    r(N≡C)   r(C–C)   r(C≡C)   r(C–H)  = g.d_k     dQ_k      S_k  S FCclasses
+       7     897      0.15    -3.83     0.35    -0.01    -3.33    19.96   0.8141      0.8141
+       8    2185     -0.59     1.63     2.05    -0.08     3.02    -3.04   0.0461      0.0461
+       9    2424     -1.04    -5.80    -1.11     0.05    -7.90     6.48   0.2316      0.2316
+      10    3472      0.01     0.64     0.86     0.60     2.11    -0.84   0.0056      0.0056
+    modes 1-6 (bends): largest S = 4.6e-12
+    largest |S_k - S FCclasses| over all modes = 2.0e-08
+    sum S = 1.097;  0-0 line = exp(-sum S) = 33.4 % of the band;  reorganisation energy = 0.175 eV
+    e.g. S_7/S_9 = (g.d_7/g.d_9)^2 x (omega_9/omega_7)^3 = 0.178 x 19.7 = 3.52
+
+(c) Bond changes carried by each mode, L_ik dQ_k (mA); rows add up to the full VG Dr:
+    coordinate   mode 7   mode 8   mode 9  mode 10 modes 1-6    total
+    r(N≡C)        -12.5     -7.3     27.2      0.0      -0.0      7.5
+    r(C–C)        -53.9     -3.5    -26.5     -0.4      -0.0    -84.3
+    r(C≡C)        -13.9     12.6     14.4      1.5      -0.0     14.6
+    r(C–H)         -3.2      5.0      6.7    -10.7       0.0     -2.1
+
+----------------------------------------------------------------------------------------------------
+NEXAFS C 1s, states 5+6 (gradient of eT state 5)
+----------------------------------------------------------------------------------------------------
+Gradient: GRAD block of VerticalGradient/NEXAFS/ccsd/Carbon/state5_6/C_excited_state.fcc  ('C1s state-3 core-excited gradient (raw, strict VG)'); CC3 folder uses the same gradient.
+
+(a) Forces, force constants and bond changes (stretches):
+    coordinate  g_int (Eh/bohr)  F_ii (Eh/bohr^2)  -g/F_ii (mA)  full VG Dr (mA)
+    r(N≡C)             -0.04791            1.2414          20.4             22.2
+    r(C–C)              0.07145            0.4770         -79.3            -80.8
+    r(C≡C)             -0.01050            1.1002           5.0              7.1
+    r(C–H)              0.00171            0.4104          -2.2             -1.3
+    bends: largest |g_int| = 0.0e+00;  check |B^T g_int - g| = 2.7e-13 Eh/bohr
+
+(b) Force projected on each stretching mode, split by internal coordinate (1e-4 au),
+    and the resulting Huang-Rhys factors:
+    mode    cm-1    r(N≡C)   r(C–C)   r(C≡C)   r(C–H)  = g.d_k     dQ_k      S_k  S FCclasses
+       7     897      0.57    -3.65     0.14    -0.01    -2.95    17.65   0.6364      0.6364
+       8    2185     -2.16     1.56     0.82    -0.05     0.16    -0.16   0.0001      0.0001
+       9    2424     -3.81    -5.53    -0.44     0.03    -9.75     7.99   0.3527      0.3527
+      10    3472      0.04     0.61     0.34     0.41     1.40    -0.56   0.0025      0.0025
+    modes 1-6 (bends): largest S = 4.2e-12
+    largest |S_k - S FCclasses| over all modes = 1.3e-08
+    sum S = 0.992;  0-0 line = exp(-sum S) = 37.1 % of the band;  reorganisation energy = 0.178 eV
+    e.g. S_7/S_9 = (g.d_7/g.d_9)^2 x (omega_9/omega_7)^3 = 0.0914 x 19.7 = 1.8
+
+(c) Bond changes carried by each mode, L_ik dQ_k (mA); rows add up to the full VG Dr:
+    coordinate   mode 7   mode 8   mode 9  mode 10 modes 1-6    total
+    r(N≡C)        -11.0     -0.4     33.6      0.0      -0.0     22.2
+    r(C–C)        -47.7     -0.2    -32.7     -0.3      -0.0    -80.8
+    r(C≡C)        -12.3      0.7     17.8      1.0      -0.0      7.1
+    r(C–H)         -2.8      0.3      8.3     -7.1       0.0     -1.3
+
+----------------------------------------------------------------------------------------------------
+NEXAFS N 1s (gradient of eT state 1)
+----------------------------------------------------------------------------------------------------
+Gradient: GRAD block of VerticalGradient/NEXAFS/ccsd/Nitrogen/N_excited_state.fcc  ('N1s core-excited gradient (CCSD)'); CC3 folder uses the same gradient.
+
+(a) Forces, force constants and bond changes (stretches):
+    coordinate  g_int (Eh/bohr)  F_ii (Eh/bohr^2)  -g/F_ii (mA)  full VG Dr (mA)
+    r(N≡C)             -0.04556            1.2414          19.4             20.5
+    r(C–C)              0.03951            0.4770         -43.8            -45.6
+    r(C≡C)             -0.02236            1.1002          10.8             12.1
+    r(C–H)              0.00098            0.4104          -1.3             -0.6
+    bends: largest |g_int| = 0.0e+00;  check |B^T g_int - g| = 2.7e-13 Eh/bohr
+
+(b) Force projected on each stretching mode, split by internal coordinate (1e-4 au),
+    and the resulting Huang-Rhys factors:
+    mode    cm-1    r(N≡C)   r(C–C)   r(C≡C)   r(C–H)  = g.d_k     dQ_k      S_k  S FCclasses
+       7     897      0.54    -2.02     0.30    -0.00    -1.19     7.10   0.1030      0.1030
+       8    2185     -2.06     0.86     1.75    -0.03     0.52    -0.53   0.0014      0.0014
+       9    2424     -3.62    -3.06    -0.94     0.02    -7.60     6.23   0.2145      0.2145
+      10    3472      0.04     0.34     0.73     0.24     1.34    -0.54   0.0023      0.0023
+    modes 1-6 (bends): largest S = 1.0e-12
+    largest |S_k - S FCclasses| over all modes = 7.0e-09
+    sum S = 0.321;  0-0 line = exp(-sum S) = 72.5 % of the band;  reorganisation energy = 0.077 eV
+    e.g. S_9/S_7 = (g.d_9/g.d_7)^2 x (omega_7/omega_9)^3 = 41.1 x 0.0507 = 2.08
+
+(c) Bond changes carried by each mode, L_ik dQ_k (mA); rows add up to the full VG Dr:
+    coordinate   mode 7   mode 8   mode 9  mode 10 modes 1-6    total
+    r(N≡C)         -4.4     -1.3     26.2      0.0      -0.0     20.5
+    r(C–C)        -19.2     -0.6    -25.5     -0.2      -0.0    -45.6
+    r(C≡C)         -5.0      2.2     13.9      0.9      -0.0     12.1
+    r(C–H)         -1.1      0.9      6.5     -6.8       0.0     -0.6

@@ -1,0 +1,106 @@
+% Jmol renders of thymidine and the cyclobutene-deoxy analogue with TikZ overlays.
+% Images: figures/thymidine_{control,analogue}_crop.png, made by make_figures.py from
+% ThymidineStructures/thymidine_{control,analogue}.png (crop box x 180-1820, y 90-950 in
+% 2000x1000 preview pixels). Coordinates below are fractions of the cropped image:
+% x = (px-180)/1640, y = 1-(py-90)/860 for preview pixel (px,py).
+% Needs: tikz with calc; \pr defined as a prime.
+% Usage:
+%   \begin{tikzpicture} \structimage{thymidine_control_crop}{6cm} \controllabels \torsionoverlay \end{tikzpicture}
+
+\tikzset{
+  lab/.style={font=\scriptsize\bfseries, text=blue!70!black, fill=white, fill opacity=0.75,
+              text opacity=1, inner sep=0.8pt, rounded corners=1pt},
+  tor/.style={line width=6pt, opacity=0.45, line cap=round},
+  torlab/.style={font=\footnotesize\bfseries, fill=white, fill opacity=0.8, text opacity=1,
+                 inner sep=1pt, rounded corners=1pt},
+  nulab/.style={font=\scriptsize, text=black!75, fill=white, fill opacity=0.7, text opacity=1,
+                inner sep=0.5pt},
+  modhl/.style={line width=6pt, opacity=0.40, line cap=round, red},
+}
+
+% #1 image file (in figures/), #2 width. Sets up the image coordinate frame.
+\newcommand{\structimage}[2]{%
+  \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=#2]{#1}};
+  \coordinate (img-x) at (img.south east);
+  \coordinate (img-y) at (img.north west);
+}
+\newcommand{\inimg}{\begin{scope}[x={(img-x)}, y={(img-y)}]}
+\newcommand{\outimg}{\end{scope}}
+
+% --- thymidine (control) atom positions in the render ---------------------------
+\newcommand{\controlatoms}{%
+  \coordinate (C1p) at (0.4116,0.6453);   \coordinate (C2p) at (0.3262,0.7093);
+  \coordinate (C3p) at (0.1860,0.6628);   \coordinate (C4p) at (0.2012,0.4709);
+  \coordinate (O4p) at (0.3384,0.4767);   \coordinate (C5p) at (0.1585,0.2093);
+  \coordinate (O5p) at (0.1951,0.1419);   \coordinate (O3p) at (0.1433,0.9012);
+  \coordinate (N1)  at (0.5396,0.5581);  \coordinate (C2)  at (0.5579,0.3256);
+  \coordinate (N3)  at (0.6890,0.2558);  \coordinate (C4)  at (0.8018,0.3721);
+  \coordinate (C5)  at (0.7744,0.6105);  \coordinate (C6)  at (0.6463,0.6802);
+}
+
+% atom labels for the control render
+\newcommand{\controllabels}{%
+  \inimg \controlatoms
+  \node[lab] at (0.4421,0.7384)  {C1\pr};
+  \node[lab] at (0.2805,0.7733)  {C2\pr};
+  \node[lab] at (0.1098,0.7209)  {C3\pr};
+  \node[lab] at (0.1372,0.4070)  {C4\pr};
+  \node[lab] at (0.3537,0.3837)  {O4\pr};
+  \node[lab] at (0.0915,0.3023)  {C5\pr};
+  \node[lab] at (0.2226,0.0349)  {O5\pr};
+  \node[lab] at (0.2073,0.9651)  {O3\pr};
+  \node[lab] at (0.5366,0.4419) {N1};
+  \node[lab] at (0.6067,0.3605) {C2};
+  \node[lab] at (0.6890,0.3663) {N3};
+  \node[lab] at (0.7439,0.4535) {C4};
+  \node[lab] at (0.7378,0.5930) {C5};
+  \node[lab] at (0.6646,0.5640) {C6};
+  \outimg
+}
+
+% rotatable bonds of the torsions + endocyclic nu labels (control render)
+\newcommand{\torsionoverlay}{%
+  \inimg \controlatoms
+  \draw[tor, red]            (C1p) -- (N1);
+  \draw[tor, green!60!black] (C4p) -- (C5p);
+  \draw[tor, orange]         (C3p) -- (C4p);
+  \draw[tor, violet]         (C5p) -- (O5p);
+  \draw[tor, cyan!70!black]  (C3p) -- (O3p);
+  \node[torlab, text=red]             at (0.4787,0.6860) {$\chi$};
+  \node[torlab, text=green!50!black]  at (0.2226,0.3023) {$\gamma$};
+  \node[torlab, text=orange!90!black] at (0.1524,0.5756) {$\delta$};
+  \node[torlab, text=violet]          at (0.1341,0.1337) {$\beta$};
+  \node[torlab, text=cyan!60!black]   at (0.2012,0.8140) {$\varphi$};
+  \node[nulab] at (0.3872,0.5523) {$\nu_0$};
+  \node[nulab] at (0.3689,0.6977) {$\nu_1$};
+  \node[nulab] at (0.2561,0.6512) {$\nu_2$};
+  \node[nulab] at (0.2165,0.5581) {$\nu_3$};
+  \node[nulab] at (0.2713,0.5116) {$\nu_4$};
+  \outimg
+}
+
+% --- comparison overlays ------------------------------------------------------------
+% control: the C5=C6 bond that the modification saturates
+\newcommand{\controlmod}{%
+  \inimg \controlatoms
+  \draw[modhl] (C5) -- (C6);
+  \node[lab] at (0.5366,0.4419) {N1};
+  \node[lab] at (0.7378,0.5930) {C5};
+  \node[lab] at (0.6646,0.5640) {C6};
+  \outimg
+}
+% analogue: fused cyclobutene + CH2OH; sp3 C5 and C6
+\newcommand{\analoguemod}{%
+  \inimg
+  \coordinate (aN1) at (0.4909,0.5407);   \coordinate (aC6) at (0.5915,0.6570);
+  \coordinate (aC5) at (0.7073,0.5291);  \coordinate (aC7) at (0.6524,0.8198);
+  \coordinate (aC8) at (0.7530,0.7326);  \coordinate (aCH2) at (0.8750,0.7326);
+  \coordinate (aO) at (0.9543,0.5930);
+  \draw[modhl] (aC6) -- (aC7) -- (aC8) -- (aC5) -- cycle;
+  \draw[modhl] (aC8) -- (aCH2) -- (aO);
+  \node[lab] at (0.4848,0.4244) {N1};
+  \node[lab] at (0.6555,0.4535) {C5};
+  \node[lab] at (0.5976,0.5523) {C6};
+  \node[lab, text=red!80!black] at (0.8902,0.8488) {CH$_2$OH};
+  \outimg
+}

@@ -1,0 +1,94 @@
+#!/bin/sh
+INP=$1
+MEM=10
+JOB=${INP%.*}
+shift
+GAUSS_SCRDIR=/work3/jochar/Thymidine/gaussian_${JOB}_\$LSB_JOBID
+ORGDIR=`pwd`
+SAVE=0
+CORES=8
+QUEUE=hpc
+while [ $# -gt 0 ]
+do
+ case $1 in
+  -M | -m | --memory )
+   MEM=$2
+   shift; shift ;;
+  -q | --queue )
+   QUEUE=$2
+   shift; shift;;
+  -lc )
+   CORES=$2
+   shift; shift;;
+  -s | --save-tmp )
+   SAVE=5
+   shift ;;
+  *   )
+   echo "Can't figure out, what to do with keyword " $1 
+   exit ;;
+ esac
+done
+#
+g16root=/appl/hgauss/Gaussian_16_A03
+export g16root=/appl/hgauss/Gaussian_16_A03
+GAUSS_EXEDIR=$g16root/g16/bsd:$g16root/g16/local:$g16root/g16/extras:$g16root/g16
+GAUSS_ARCHDIR=$g16root/g16/arch
+GAUSS_BSDDIR=$g16root/g16/bsd
+GMAIN=$GAUSS_EXEDIR
+PATH=$PATH:$GAUSS_EXEDIR
+LD_LIBRARY_PATH=$GAUSS_EXEDIR
+G16BASIS=$g16root/g16/basis
+F_ERROPT1="271,271,2,1,2,2,2,2"
+export GAUSS_EXEDIR GAUSS_ARCHDIR GAUSS_BSDDIR PATH GMAIN  LD_LIBRARY_PATH F_ERROPT1 
+SUBMIT='bsub.tmp'
+cat > $SUBMIT <<!EOSLURM
+#!/bin/sh
+# embedded options to bsub - start with #LSF
+# -- our name ---
+#BSUB -J ${JOB} 
+# -- choose queue --
+#BSUB -q ${QUEUE}
+# -- Notify me by email when execution begins  --
+#BSUB -B
+# -- Notify me by email when execution ends    --
+#BSUB -N
+# -- email address -- 
+#BSUB -u jochar@dtu.dk
+# -- estimated wall clock time (execution time): hh:mm -- 
+#BSUB -W 48:00
+### -- specify that we need 2GB of memory per core/slot -- 
+#BSUB -R "rusage[mem=${MEM}GB]"
+# -- parallel environment requests -- just one core now
+#BSUB -n ${CORES} 
+### -- specify that the cores MUST BE on a single host! It's a SMP job! --
+#BSUB -R "span[hosts=1]"
+### -- Specify the output and error file. %J is the job-id -- 
+### -- -o and -e mean append, -oo and -eo mean overwrite -- 
+#BSUB -o ${JOB}_%J.out
+#BSUB -e ${JOB}_%J.err 
+# -- end of LSF options -- 
+# -- commands you want to execute --
+g16root=/appl/hgauss/Gaussian_16_A03
+export g16root=/appl/hgauss/Gaussian_16_A03
+source $g16root/g16/bsd/g16.profile
+GAUSS_EXEDIR=$g16root/g16/bsd:$g16root/g16/local:$g16root/g16/extras:$g16root/g16
+GAUSS_ARCHDIR=$g16root/g16/arch
+GAUSS_BSDDIR=$g16root/g16/bsd
+GMAIN=$GAUSS_EXEDIR
+PATH=$PATH:$GAUSS_EXEDIR
+LD_LIBRARY_PATH=$GAUSS_EXEDIR
+G16BASIS=$g16root/g16/basis
+F_ERROPT1="271,271,2,1,2,2,2,2"
+export GAUSS_EXEDIR GAUSS_ARCHDIR GAUSS_BSDDIR PATH GMAIN  LD_LIBRARY_PATH F_ERROPT1 
+module unload intel/2019.1.144 
+module load intel/2013.1.039
+GAUSS_SCRDIR=/work3/jochar/Thymidine/gaussian_${JOB}_\$LSB_JOBID
+mkdir /work3/jochar/Thymidine/gaussian_${JOB}_\$LSB_JOBID
+export GAUSS_SCRDIR
+cd $ORGDIR
+$g16root/g16/g16 ${JOB}
+!EOSLURM
+bsub < $SUBMIT 
+#if [ $SAVE -le 1 ]; then
+#   rm -r $GAUSS_SCRDIR
+#fi

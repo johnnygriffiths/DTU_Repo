@@ -1,0 +1,117 @@
+ANALOGUE TETRANUCLEOTIDE DUPLEX - BUILD DECISIONS
+=================================================
+Strand A T2 (thymidine) -> cyclobutene-deoxy analogue, in the methyl-capped
+ACGT/CGAT duplex. Everything else identical to ../control (see
+../control/MODELS_README.txt). Built by build_analogue_duplex.py; numbers
+below are from build_report.txt.
+
+1. WHICH THYMINE
+----------------
+The duplex has two T's: strand A T2 and strand B T4.
+- Strand A T2 pairs with B A3 -> an INTERNAL base pair (bp2), stacked on both
+  sides.
+- Strand B T4 pairs with A A1 -> the TERMINAL base pair at a frayed end, next to
+  a methyl cap.
+Chosen: strand A T2 only. Zubatiuk et al. (2013) note that only the central part
+of such a short duplex is reliable; one modification keeps the comparison with
+the control clean (single variable).
+
+2. WHICH ANALOGUE GEOMETRY
+--------------------------
+Source: CREST/deoxy/thymidine_deoxy/gaussian/optfreq/xyz/deoxy_conf_015.xyz
+(B3LYP-D3BJ/6-31G(d,p) opt+freq, no imaginary frequencies; same level as the
+duplex runs).
+- It is the lowest C2'-endo ANTI conformer (2nd lowest anti overall, +0.20
+  kcal/mol above the C3'-endo one; summary/conformers_summary.md, Table 8).
+- Anti, not the syn global minimum: B-DNA needs an anti glycosidic bond.
+- C2'-endo is the B-DNA sugar pucker. (The duplex keeps its own sugar anyway,
+  only the base is transferred, but the base orientation relative to the sugar
+  then matches B-DNA as closely as possible.)
+
+3. HOW IT WAS INSERTED
+----------------------
+- Kabsch superposition of the analogue nucleoside onto T2 using C1', N1, C2,
+  O2, N3, C4, O4: the glycosidic bond + the Watson-Crick face, i.e. the atoms
+  thymine and the analogue share. RMSD 0.044 A.
+- Thymine base atoms deleted (N1 C2 O2 N3 H3 C4 O4 C5 C5M+3H C6 H6), analogue
+  base atoms inserted (22 atoms: base + cyclobutene ring + CH2OH). The duplex's
+  own sugar, backbone and caps are kept.
+- Not done with psfgen/CHARMM (no topology for the analogue) or by hand in
+  Avogadro (how the original bad thymine H's appeared). Scripted = reproducible
+  and re-usable for other analogues.
+
+4. THE STERIC CLASH AND HOW IT WAS REMOVED
+------------------------------------------
+Finding: the cyclobutene ring (fused at C5-C6, C5 and C6 sp3) and its CH2OH sit
+on the 5' face of the base and overlap the 5'-neighbour A1 in canonical B-DNA:
+ring CH 1.3 A from A1 H2', ring CH2 1.94 A from A1 C8, CH2OH oxygen 1.39 A from
+A1 C8 (a bond length - would risk a spurious bond in DFT).
+- Rotating the CH2OH group or the whole base about the glycosidic bond (full
+  360 deg chi scan) does not help: no orientation gets contacts above 1.23 A.
+- A rigid shift of the terminal pair along the stacking axis needs ~2-2.5 A,
+  which breaks two backbone P-O bonds (3.2-3.7 A). Not usable.
+- Chemically this is expected: the ring occupies the same place as the
+  cyclobutane in a thymine-dimer lesion, which is known to distort DNA.
+
+Fix: restrained distance-geometry relaxation (numpy, FIRE minimiser; xtb,
+RDKit, scipy not available locally). Only to get a clash-free STARTING
+geometry; it is not an energy model.
+- All bond lengths (1-2) and angles (1-3) held at their starting values.
+- 1-4 distances held stiff inside each base (+C1') -> rings stay rigid/planar;
+  soft in backbone/sugars -> torsions can adjust to open the stack.
+- Watson-Crick H-bonds of all four base pairs restrained, so the stack opens
+  by UN-STACKING, not by un-pairing. (A first attempt that restrained only the
+  analogue pair let A1:T4 partially un-pair, 1.8 -> 2.4-2.6 A; fixed.)
+- Base pairs 3 and 4 (C3:G2, G4:C1) tethered to their start positions; the rest
+  weakly tethered.
+- Repulsive wall for all other pairs below contact (H..H 2.0, H..C 2.4,
+  H..N/O 1.8, N/O..N/O 2.7, other heavy 3.0 A).
+Result:
+- Max bond-length change 0.005 A, max 1-3 change 0.009 A; no inverted
+  stereocentres; topology unchanged.
+- All WC H-bonds within 0.01 A of start.
+- Terminal pair A1:T4 moved as a unit: mean 0.68 A, max 1.73 A.
+  Analogue pair: mean 0.29 A, max 0.96 A. Base pairs 3-4: < 0.06 A.
+- Chi(O4'-C1'-N1-C2) of the analogue -97.6 -> -112.2 deg (still anti).
+- All non-bonded contacts now at or above the thresholds.
+duplex_analogue_unrelaxed.xyz is kept for reference only - do NOT run it.
+
+5. COUNTERIONS, CHARGE, MULTIPLICITY
+------------------------------------
+- Same 4 models as the control (Zubatiuk 2013).
+- Na+ placed on the RELAXED backbone with the control's rule (2.40 A from both
+  non-bridging O, opposite P), so the ions follow the moved phosphates.
+- Formula C85 H106 N30 O45 P6 (+6 Na). Analogue base adds C3H4O vs thymine.
+  Model 1/3: charge -6, 1282 electrons; Model 2/4: charge 0, 1342 electrons.
+  Both even -> closed shell, multiplicity 1.
+
+6. GAUSSIAN INPUTS
+------------------
+modelN/analogue_duplex_modelN.com, made from ../control/modelN/*.com: same
+route lines (B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ, 3-step loose opt ->
+opt -> freq, IEFPCM settings for Models 3-4), same %nprocshared=16 / %mem=16GB,
+only geometry, charge, title and .chk name changed. Link1 sections verified
+identical to the control.
+
+7. CAVEATS
+----------
+- The control starts from canonical B-DNA; the analogue starts from a locally
+  opened stack. Both are fully optimised at the same DFT level, but in a
+  flexible 4-bp duplex each can settle in a different local minimum. Compare
+  the central step (bp2) geometry with that in mind.
+- Only one CH2OH / hydroxyl orientation was generated. It is the clash-free
+  one, not necessarily the lowest-energy one in the duplex.
+- If step 1 shows large early energy drops or the terminal pair frays, a
+  GFN2-xTB pre-optimisation on the cluster (xtb should be there, since
+  CREST runs on it)
+  starting from duplex_analogue_OMe.xyz is a cheap extra safety step.
+
+FILES
+-----
+build_analogue_duplex.py       builds everything below (rerunnable)
+build_report.txt               numbers from the last run
+duplex_analogue_OMe.xyz        relaxed start, Models 1, 3
+duplex_analogue_OMe_Na.xyz     relaxed start + 6 Na+, Models 2, 4
+duplex_analogue_unrelaxed.xyz  raw superposition (clashes) - reference only
+atom_labels_partial.txt        residue/atom names per atom index (used by ../analysis)
+modelN/analogue_duplex_modelN.com   Gaussian inputs
