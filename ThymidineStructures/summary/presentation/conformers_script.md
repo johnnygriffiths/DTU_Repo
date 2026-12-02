@@ -1,6 +1,6 @@
 # Speaker script: cyclobutene-deoxy thymidine analogue (nucleoside → base pair → duplex)
 
-Goes with `conformers_presentation.pdf` (31 slides, including 4 section dividers). About 28–31 minutes. Times are
+Goes with `conformers_presentation.pdf` (32 slides, including 4 section dividers). About 29–32 minutes. Times are
 approximate; skip the bracketed *[optional]* sentences if you are short of time.
 Sources: `../conformers_summary.md`, `../summary.md`, `../summary_uncapped.md`, and the READMEs in
 `../../tetranucleotide_duplex/`.
@@ -9,40 +9,48 @@ Sources: `../conformers_summary.md`, `../summary.md`, `../summary_uncapped.md`, 
 
 ## 1. Title (0:20)
 
-Today I'll take our cyclobutene-deoxy thymidine analogue, which I'll call X, through three levels of structure: the
-isolated nucleoside, its base pair with adenine, and finally a short DNA duplex.
+This is the theoretical analysis of your cyclobutene-deoxy thymidine analogue, which I'll call X. I've looked at it at
+three levels: the isolated nucleoside, its base pair with adenine, and a short DNA duplex.
 
-## 2. Outline (0:40)
+## 2. What the calculations provide (1:00)
 
-Each part follows a published study, so we can compare against a known reference: Alcolea Palafox for the
-nucleoside conformers, Brovarets′ and co-workers for the base pair, and Zubatiuk and co-workers for the duplex.
+This table is the map for the talk. For each level it shows what I calculated, what that calculation produces, and
+which published study I compare it with.
 
-The question is the same each time: does the modification change the structure in a way that would matter for
-recognition and incorporation into DNA? Where I connect a result to biology, I'm using the paper's own argument and
-applying it to our molecule by analogy. We have not tested those links.
+For the nucleoside, a full conformer search gives the energies and populations of every low-energy shape, with the
+torsions, sugar puckers and internal hydrogen bonds. Those are the quantities Alcolea Palafox uses for thymidine and
+IUdR. For the base pair, the calculations give the binding energy, the strength of each hydrogen bond and the
+glycosidic geometry, which are what Brovarets′ and co-workers use. For the duplex, they give helical parameters and a
+binding energy per pair, as in Zubatiuk and co-workers.
+
+Each of those papers links a calculated quantity to a biological step: phosphorylation by thymidine kinase,
+Watson–Crick fidelity, or fitting into the helix. My calculations give X's value for that quantity. The link to biology
+is the paper's argument; I apply it to X by analogy and don't test it.
 
 ## 3. Thymidine and the analogue X (0:50)
 
-Here are the two molecules side by side. On the left is thymidine; on the right, our analogue, which I'll call X.
+You know these structures, so I'll only point out the two features that matter for the calculations.
 
-The sugar is the same 2′-deoxyribose, and the Watson–Crick face of the base, O2, N3–H and O4, is untouched. The
-change is at C5 and C6. In thymidine those are joined by a double bond and the base is flat. In X that double bond is
-gone: a four-membered cyclobutene ring, highlighted in red, is fused across C5–C6, with a CH₂OH group on the ring carbon next to
-C5. C5 keeps its methyl.
+What is unchanged: the sugar and the Watson–Crick face, O2, N3–H and O4. That means the pairing and the sugar
+conformation can be compared directly with thymidine.
 
-So both C5 and C6 become sp³, tetrahedral, and that is the root of the main structural effect you'll see throughout:
-the base is no longer flat around N1.
+What is changed: C5 and C6 are sp³. Two effects follow, and both recur through the talk. N1 is no longer held planar
+by a conjugated ring, so the glycosidic bond can tilt. And the cyclobutene and its CH₂OH add bulk above the base
+plane, which matters once X has stacking neighbours.
 
 ## 4. Section: Part 1 — Isolated nucleoside (0:05)
 
-## 5. Aim and workflow (1:00)
+## 5. Conformer search: what it produces (1:00)
 
-First, the nucleoside on its own. Does the modification change which conformers it prefers?
+First, the nucleoside on its own. The conformer search gives every low-energy minimum of thymidine and X at the same
+level of theory, and from those the syn/anti balance, torsions, sugar pucker, internal hydrogen bonds and glycosidic
+geometry.
 
-I followed the isolated-state analysis in Alcolea Palafox, 2014, which compares the antiviral IUdR with thymidine.
+The reference is the isolated-state analysis in Alcolea Palafox, 2014, which compares the antiviral IUdR with
+thymidine and ties several of these quantities to kinase phosphorylation and the anti preference.
 
 The workflow: a CREST conformer search with GFN2-xTB, DFT re-optimisation with B3LYP-D3BJ/6-31G(d,p), CREGEN
-re-ranking within 4 kcal/mol, then tight optimisations with frequencies. That leaves 18 thymidine conformers and 37
+re-ranking within 4 kcal/mol, then tight optimisations with frequencies. That leaves 18 thymidine conformers and 38
 analogue conformers, all true minima. I classify them by the glycosidic torsion χ as syn, anti or high-anti, as the
 paper does.
 
@@ -87,12 +95,12 @@ The lowest anti conformer is 2.26 kcal/mol above the minimum in thymidine and 2.
 gap is about 0.3 kcal/mol larger in the analogue. In IUdR the paper found only 0.09 kcal/mol, so neither of ours
 behaves like IUdR.
 
-Within 4 kcal/mol the anti-to-syn ratio falls from 1.6 to 1.0, so the analogue shifts the balance towards syn.
+Within 4 kcal/mol the anti-to-syn ratio falls from 1.6 to 1.1, so the analogue shifts the balance towards syn.
 
 ## 9. Exocyclic torsions (0:50)
 
 The paper argues that β trans, the orientation of the 5′-hydroxyl, is required for phosphorylation by thymidine
-kinase. In thymidine 39 % of conformers have β trans; in the analogue only 14 %. On the paper's argument, that makes
+kinase. In thymidine 39 % of conformers have β trans; in the analogue only 13 %. On the paper's argument, that makes
 the first phosphorylation step less favourable.
 
 γ near 50° still dominates, so that feature is kept. The anti χ values are spread much more widely in the analogue.
@@ -129,7 +137,7 @@ more.
 
 On the right: the paper lists four ranges for a "high-stability" anti conformer. Both systems have exactly three
 conformers meeting all four, all C2′-endo with β trans, and the lowest is at the same energy in both, about 2.5
-kcal/mol. But that is three of six anti conformers in thymidine and three of thirteen in the analogue. The analogue
+kcal/mol. But that is three of six anti conformers in thymidine and three of fourteen in the analogue. The analogue
 can reach the ideal form at no extra cost, but its anti ensemble is more spread out.
 
 ## 14. Lowest anti conformers (0:45)
@@ -141,12 +149,12 @@ As a check, our thymidine conformer 007 reproduces the paper's thymidine conform
 The analogue conformer 015 is worth remembering. It is the lowest C2′-endo anti conformer, which is the B-DNA-like
 shape, and it is the one I used to build the duplex in Part 3.
 
-## 15. Part 1 summary (0:45)
+## 15. Part 1: what the nucleoside calculations show (0:45)
 
 The global minimum is unchanged. The analogue has relatively more syn conformers, a weaker H6···O5′ contact, more
 widely spaced acceptor oxygens and much less β trans. The sugar is, if anything, more favourable. The key structural
-signature is the pyramidal N1. Overall, the analogue can adopt thymidine's biologically relevant anti form at the same
-energy, but that form is a smaller part of its ensemble.
+signature is the pyramidal N1. In numbers: X reaches thymidine's C2′-endo anti form at the same energy, but it is
+three of fourteen anti conformers instead of three of six.
 
 ## 16. Section: Part 2 — X·A base pair (0:05)
 
@@ -160,6 +168,10 @@ a large basis, at both geometries.
 
 The uncapped model keeps the full nucleosides, thymidine or X paired with deoxyadenosine. MP2 is not feasible at that
 size, so it is DFT only, with the interaction energy at B3LYP-D3BJ in the same large basis.
+
+These give the interaction energy and its Hartree–Fock/correlation split, the NBO strength of each hydrogen bond, and
+the glycosidic angles and distance, which I test against the paper's Watson–Crick and isomorphism criteria. Running
+two models checks that the answer doesn't depend on the capping.
 
 All structures are true minima. I haven't yet run the paper's QTAIM, vibrational or energy-decomposition analyses.
 
@@ -204,7 +216,7 @@ analogy.
 The reason is the pyramidal N1 again: in the uncapped pair the N1–C1′ bond is 13.5° out of plane, the same as in the
 isolated nucleoside. The modification also makes the pair slightly non-planar at every level.
 
-## 21. Part 2 summary (0:45)
+## 21. Part 2: what the base-pair calculations show (0:45)
 
 The analogue keeps the full Watson–Crick pattern with adenine. It binds about 1 kcal/mol more weakly, and capped MP2
 and uncapped DFT agree on that to 0.01 kcal/mol. It keeps the minor-groove third contact. Its only real structural
@@ -268,53 +280,74 @@ parameters, hydrogen-bond distances, and binding energies.
 the paper's ideal B-DNA values, for example a rise of 3.35 against 3.36 Å and a twist of 35.6 against 35.9°. The inputs
 for the binding-energy calculations are also scripted.
 
-## 27. Direction (1:15)
+## 27. What the duplex calculations will provide (1:15)
 
-So the duplex is designed to answer five questions.
+Here is what each duplex output will let you infer.
 
-First, does B-form survive around X? We'll check slide, roll, inclination and the sugar puckers against the A/B
-boundary. Zubatiuk found that natural mini-helices stay B-form; we'll see whether that holds with the analogue.
+The helical parameters, slide, roll, inclination and the sugar puckers, show whether X keeps the B-form that Zubatiuk
+found in natural mini-helices.
 
-Second, is the distortion local? We compare the step next to X with the other steps.
+Comparing the step next to X with the other steps shows whether any distortion is local.
 
-Third, does the base-pair picture from Part 2 survive in the helix: the hydrogen-bond distances, the glycosidic
-angle, the pyramidal N1?
+The hydrogen-bond distances, the glycosidic angle and the pyramidal N1 in the helix show whether the base-pair picture
+from Part 2 holds with neighbours and a backbone.
 
-Fourth, what does it cost? From the binding energies per base pair we can compare with the 1 kcal/mol pair-level loss.
-The difference is the cost of stacking and backbone strain.
+The binding energy per base pair gives the cost of X in the helix. Subtracting the 1 kcal/mol pair-level loss leaves
+the cost of stacking and backbone strain.
 
-And fifth, the four models separate the effects of counterions and solvent.
+And the four models separate the effects of counterions and solvent.
 
 Next steps are to finish the eight optimisations, run the structure analysis, and then run the binding-energy jobs. If
 the analogue duplex frays early, I'll pre-optimise with GFN2-xTB, and I should also try other orientations of the
 CH₂OH group.
 
-## 28. Section: Conclusions (0:05)
+## 28. Section: The papers' criteria applied to X (0:05)
 
-## 29. Conclusions so far (1:00)
+## 29. Nucleoside: Alcolea Palafox criteria (1:30)
 
-To pull it together:
+Rather than draw my own conclusions, I've gathered the points the reference papers make, and put X's numbers next to
+thymidine's. The right-hand column is what each paper's argument says when applied to X.
 
-As a nucleoside, X can reach thymidine's B-DNA-like anti form at the same energy, but anti makes up less of its
-ensemble.
+From Alcolea Palafox: β trans, the orientation of the 5′-hydroxyl, is required for phosphorylation by thymidine kinase.
+39 % of thymidine's conformers have it, 13 % of X's. So fewer of X's conformers are ready for the first
+phosphorylation.
 
-As a base pair, it keeps the Watson–Crick pattern with adenine, binds about 1 kcal/mol more weakly, keeps the
-minor-groove contact, and its glycosidic direction is just outside the isomorphism window.
+A south-type sugar is thought to help phosphorylation, and higher puckering means a more flexible sugar. All four of
+X's lowest conformers are south, and its puckering range is wider. On that point X is at least as favourable.
 
-The common thread is the pyramidal N1, from the sp³ C6: the glycosidic bond tilts by 8 to 13 degrees in both the
-nucleoside and the pair.
+The paper's most stable anti form is held by a weak H6···O5′ contact. In X that contact lengthens from 2.37 to 2.66 Å
+and is lost in the third anti conformer, which fits the larger syn–anti free-energy gap.
 
-In the duplex, the cyclobutene ring clashes with its 5′ neighbour in canonical B-DNA. So my expectation is that
-stacking, not pairing, will be the main penalty. The duplex calculations will test that.
+The paper's four ranges for a high-stability anti conformer: X meets them at the same energy as thymidine, but in
+three of fourteen anti conformers rather than three of six.
 
-## 30. Limitations (0:45)
+IUdR has anti and syn almost isoenergetic. X moves the other way, towards syn.
+
+And the paper finds IUdR and thymidine's acceptor oxygens within about 0.05 Å of each other. In X they move 0.14 to
+0.34 Å, four to seven times more.
+
+## 30. Base pair and duplex: Brovarets′ and Zubatiuk criteria (1:15)
+
+From Brovarets′ and co-workers: the weak CH···O contact is the "third support point" that keeps Watson–Crick geometry
+and helps enzymatic incorporation. X keeps it, and it is shorter and stronger.
+
+Pairs inside their glycosidic windows "would excellently accommodate within the DNA double helix". X's α₂ is outside,
+but with the sugar attached only by 0.36°.
+
+The interaction energy is inside the paper's range for pairs with a CH···O contact, about 1 kcal/mol weaker, all in
+the Hartree–Fock term. Both canonical hydrogen bonds are kept, slightly weaker.
+
+From Zubatiuk: B-DNA characteristics are preserved in natural mini-helices. For X that is still open. The cyclobutene
+clashes with the 5′ neighbour in ideal B-DNA, and the DFT duplex will decide whether B-form is kept.
+
+## 31. Limitations (0:45)
 
 Briefly: all geometries are at one DFT level with a modest basis, and the biological links are the papers' arguments.
 The nucleoside and pair calculations are gas phase. For the pair I've only done Watson–Crick pairing and haven't yet
 confirmed the C2–H···O2 contact as a true hydrogen bond with QTAIM. The duplex is short, the two systems start from
 different structures, and I've used one CH₂OH orientation and a different functional from the paper.
 
-## 31. Questions
+## 32. Questions
 
 Thank you. I'm happy to take questions.
 
@@ -325,7 +358,7 @@ Thank you. I'm happy to take questions.
 - **Why is syn the global minimum when DNA uses anti?** In the gas phase the syn form is held by a strong
   intramolecular O2···H5′ hydrogen bond. In solution, in the enzyme or in the duplex, that bond competes with solvent,
   protein or backbone.
-- **Why not MP2 for everything?** MP2 optimisations and frequencies are too expensive for 37 nucleoside conformers
+- **Why not MP2 for everything?** MP2 optimisations and frequencies are too expensive for 38 nucleoside conformers
   and for the full nucleoside pairs. The capped pair gives an MP2 check, and its analogue − control ΔE_int (1.03) agrees
   with uncapped DFT (1.04).
 - **Is a 1 kcal/mol difference meaningful?** It is small, but it is the same at two geometries, two methods and two

@@ -31,8 +31,9 @@
 \newcommand{\pr}{\ensuremath{'}}               % prime for sugar atoms
 \newcommand{\kcal}{kcal\,mol\ensuremath{^{-1}}}
 \newcommand{\paper}[1]{{\small\color{gray}\textit{Paper:} #1}}
-\newcommand{\hl}[1]{{\color{dtured}\textbf{#1}}}
+\newcommand{\hl}[1]{\leavevmode{\color{dtured}\textbf{#1}}}
 \newcommand{\hb}{\ensuremath{\cdots}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \input{figures/structures.tex}
 
 \AtBeginSection[]{
@@ -43,8 +44,8 @@
   \end{frame}
 }
 
-\title{A cyclobutene-deoxy thymidine analogue}
-\subtitle{From isolated nucleoside to A$\cdot$T base pair to DNA duplex}
+\title{A cyclobutene-deoxy thymidine analogue: theoretical analysis}
+\subtitle{Isolated nucleoside, X$\cdot$A base pair and DNA duplex}
 \author{Johnny}
 \date{}
 
@@ -55,20 +56,28 @@
   \titlepage
 \end{frame}
 
-\begin{frame}{Outline}
-  \begin{enumerate}
-    \item \textbf{Isolated nucleoside}: conformers of the analogue (X) vs thymidine \\
-          {\small\color{gray}following Alcolea Palafox (2014), \S3.2}
-    \item \textbf{X$\cdot$A base pair}: H-capped (MP2) and full-nucleoside (DFT) models \\
-          {\small\color{gray}following Brovarets\pr, Yurenko \& Hovorun (2015, 2013)}
-    \item \textbf{Tetranucleotide duplex}: setup, status and direction \\
-          {\small\color{gray}following Zubatiuk et al.\ (2013)}
-  \end{enumerate}
+\begin{frame}{What the calculations provide}
+  \footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{>{\bfseries}L{0.12\textwidth}L{0.24\textwidth}L{0.29\textwidth}L{0.29\textwidth}}
+    \toprule
+    Level & Calculation & Produces & Lets us compare X with dT on \\
+    \midrule
+    Nucleoside & CREST $\rightarrow$ DFT conformer search, frequencies
+      & conformer energies and populations; $\chi$, $\beta$, $\gamma$, sugar pucker; intramolecular H-bonds
+      & the conformational criteria of \textbf{Alcolea Palafox (2014)} \\
+    X$\cdot$A pair & capped MP2 and full-nucleoside DFT; CP $\Delta E_{\text{int}}$, NBO
+      & binding energy and its HF/correlation split; strength of each H-bond; glycosidic geometry
+      & the pairing and isomorphism criteria of \textbf{Brovarets\pr, Yurenko \& Hovorun (2013--15)} \\
+    Duplex & DFT on a 4\,bp duplex, 4 environments
+      & helical and step parameters; backbone torsions; binding energy per pair
+      & the B-form criteria of \textbf{Zubatiuk et al.\ (2013)} \\
+    \bottomrule
+  \end{tabular}
 
-  \bigskip
-  Each part asks: does the modification change the structure in a way that would matter
-  for recognition and incorporation in DNA? Links to biology are \hl{the papers' arguments,
-  applied by analogy}.
+  \bigskip\small
+  Each paper links a structural or energetic quantity to a biological step (kinase phosphorylation,
+  Watson--Crick fidelity, fit in the helix). The calculations give X's value for that quantity;
+  the \hl{link to biology is the paper's argument}, applied to X by analogy.
 \end{frame}
 
 % ---------------------------------------------------------------------------
@@ -97,22 +106,23 @@
   \vspace{0.3em}
   \small
   \begin{itemize}
-    \item Same 2\pr-deoxyribose and the same Watson--Crick face (O2, N3--H, O4).
-    \item C5=C6 is saturated: a cyclobutene is fused across C5--C6, with CH$_2$OH on the carbon next to C5;
-          C5 keeps its methyl. (Jmol renders.)
+    \item \textbf{Unchanged}: sugar and Watson--Crick face (O2, N3--H, O4), so pairing and sugar
+          conformation compare directly with dT.
+    \item \textbf{Changed}: sp\textsuperscript{3} C5 and C6 $\Rightarrow$ N1 no longer held planar by the ring;
+          the cyclobutene and CH$_2$OH add bulk above the base plane. Both effects recur below. (Jmol renders.)
   \end{itemize}
 \end{frame}
 
 % ===========================================================================
 \section{Part 1: Isolated nucleoside}
 
-\begin{frame}{Aim and workflow}
+\begin{frame}{Conformer search: what it produces}
   \small
   \begin{itemize}
-    \item Does the modification change which conformers the nucleoside prefers?
-    \item Framework: Alcolea Palafox, \textit{J.\ Biomol.\ Struct.\ Dyn.}\ (2014), \S3.2 -
-          IUdR vs thymidine (dT): syn/anti populations, torsions, sugar pucker, H-bonds,
-          O\hb O distances, glycosidic geometry.
+    \item \textbf{Output}: every low-energy minimum of dT and X at the same level $\Rightarrow$ syn/anti
+          balance, torsions, sugar pucker, intramolecular H-bonds, O\hb O distances, glycosidic geometry.
+    \item \textbf{Reference}: Alcolea Palafox, \textit{J.\ Biomol.\ Struct.\ Dyn.}\ (2014), \S3.2 (IUdR vs dT),
+          which ties several of these quantities to kinase phosphorylation and the anti preference.
   \end{itemize}
 
   \centering
@@ -128,8 +138,8 @@
     \midrule
     Atoms                                    & 31  & 39  \\
     CREST conformers                         & 129 & 496 \\
-    DFT optimisations: inputs / run / normal & 91 / 91 / 83 & 312 / 203 / 199 \\
-    Final minima ($\le 4$\,\kcal, no imag.\ freq.) & 18 & 37 \\
+    DFT optimisations: inputs / run / normal & 91 / 91 / 83 & 312 / 312 / 305 \\
+    Final minima ($\le 4$\,\kcal, no imag.\ freq.) & 18 & 38 \\
     \bottomrule
   \end{tabular}
 
@@ -195,11 +205,11 @@
     \toprule
     & Thymidine & Analogue \\
     \midrule
-    syn / anti / high-anti / other            & 7 / 6 / 5 / 0 & 15 / 13 / 2 / 7 \\
+    syn / anti / high-anti / other            & 7 / 6 / 5 / 0 & 15 / 14 / 2 / 7 \\
     $\Delta(E+\text{ZPE})$, lowest anti $-$ global min.\ (\kcal) & 2.26 & 2.34 \\
     $\Delta G$, lowest anti $-$ global min.\ (\kcal)             & 1.42 & \hl{1.73} \\
     anti forms / syn, 0--2\,\kcal               & 0 / 5 & 0 / 7 \\
-    anti forms / syn, 0--4\,\kcal               & 11 / 7 = 1.6 & \hl{15 / 15 = 1.0} \\
+    anti forms / syn, 0--4\,\kcal               & 11 / 7 = 1.6 & \hl{16 / 15 = 1.1} \\
     \bottomrule
   \end{tabular}
 
@@ -210,7 +220,7 @@
   \medskip
   \begin{itemize}
     \item Neither thymidine nor the analogue behaves like IUdR: syn wins by $>2$\,\kcal.
-    \item Analogue: gap $+0.31$\,\kcal{} larger in $G$; anti/syn falls 1.6 $\rightarrow$ 1.0.
+    \item Analogue: gap $+0.31$\,\kcal{} larger in $G$; anti/syn falls 1.6 $\rightarrow$ 1.1.
   \end{itemize}
 \end{frame}
 
@@ -221,10 +231,10 @@
     \toprule
     & Thymidine & Analogue \\
     \midrule
-    $\beta$ trans, all conformers    & 7/18 (39\,\%) & \hl{5/37 (14\,\%)} \\
-    $\beta$ trans, anti forms        & 7/11          & 5/15 \\
-    $\beta$ g+, all conformers       & 8/18          & 24/37 \\
-    $\gamma$ g+, all conformers      & 15/18         & 30/37 \\
+    $\beta$ trans, all conformers    & 7/18 (39\,\%) & \hl{5/38 (13\,\%)} \\
+    $\beta$ trans, anti forms        & 7/11          & 5/16 \\
+    $\beta$ g+, all conformers       & 8/18          & 25/38 \\
+    $\gamma$ g+, all conformers      & 15/18         & 31/38 \\
     $\chi$ anti range                & $-124.8^\circ$ to $-130.8^\circ$ & $-109.7^\circ$ to $-145.1^\circ$ \\
     $\gamma$, lowest anti            & $65.1^\circ$  & $53.3^\circ$ \\
     \bottomrule
@@ -260,11 +270,11 @@
         \midrule
         four lowest   & 1 / 3 & \hl{0 / 4} \\
         0--2\,\kcal   & 2 / 3 & 2 / 5 \\
-        anti forms    & 7 / 4 & 8 / 7 \\
+        anti forms    & 7 / 4 & 8 / 8 \\
         \midrule
         $\nu_{\max}$ anti & 32.6--34.5 & 28.1--38.0 \\
         $P$ N-type    & 10--43 & $-48$--41 \\
-        $P$ S-type    & 162--180 & 159--231 \\
+        $P$ S-type    & 162--180 & 154--231 \\
         \bottomrule
       \end{tabular}
 
@@ -369,11 +379,11 @@
         \toprule
         anti conformers meeting & dT & X \\
         \midrule
-        $\chi\in[-142.9,-120.7]$     & 6 / 6 & \hl{4 / 13} \\
-        $\beta\in[156.4,177.3]$      & 3 / 6 & 5 / 13 \\
-        $\gamma\in[43.8,58.9]$       & 4 / 6 & 7 / 13 \\
-        $\nu_{\max}\in[31.5,39.1]$   & 6 / 6 & 12 / 13 \\
-        \textbf{all four}            & \textbf{3 / 6} & \textbf{3 / 13} \\
+        $\chi\in[-142.9,-120.7]$     & 6 / 6 & \hl{4 / 14} \\
+        $\beta\in[156.4,177.3]$      & 3 / 6 & 5 / 14 \\
+        $\gamma\in[43.8,58.9]$       & 4 / 6 & 7 / 14 \\
+        $\nu_{\max}\in[31.5,39.1]$   & 6 / 6 & 13 / 14 \\
+        \textbf{all four}            & \textbf{3 / 6} & \textbf{3 / 14} \\
         lowest, $\Delta(E+\text{ZPE})$ & 007: +2.52 & 015: +2.54 \\
         \bottomrule
       \end{tabular}
@@ -415,22 +425,22 @@
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}{Part 1 summary}
+\begin{frame}{Part 1: what the nucleoside calculations show}
   \small
   \begin{enumerate}
     \item \textbf{Same global minimum}: syn, C2\pr-endo, held by O2\hb H5\pr.
-    \item \textbf{More syn}: anti/syn 1.6 $\rightarrow$ 1.0; syn--anti $\Delta G$ $+0.31$\,\kcal.
+    \item \textbf{More syn}: anti/syn 1.6 $\rightarrow$ 1.1; syn--anti $\Delta G$ $+0.31$\,\kcal.
     \item \textbf{H6\hb O5\pr{} weakened} in the lowest anti form (2.66 vs 2.37\,\AA).
     \item \textbf{Pyramidal N1}: N1--C1\pr{} 8--13° out of plane (vs $\le 1.2^\circ$).
     \item \textbf{Oxygen acceptors further apart} by 0.14--0.34\,\AA.
-    \item \textbf{$\beta$ trans rarer} (14\,\% vs 39\,\%) - needed for TK phosphorylation per the paper.
+    \item \textbf{$\beta$ trans rarer} (13\,\% vs 39\,\%) - needed for TK phosphorylation per the paper.
     \item \textbf{Sugar}: same in lowest anti forms; more flexible and S-type at the bottom.
     \item \textbf{High-stability anti form} reached at the same energy (+2.54 vs +2.52\,\kcal).
   \end{enumerate}
 
   \medskip
-  \hl{Net:} the analogue can adopt thymidine's biologically relevant anti form at no extra cost,
-  but it is a smaller, more spread-out part of the ensemble.
+  \hl{In numbers:} X reaches dT's C2\pr-endo, $\beta$ t, $\gamma$ g+ anti form at the same energy,
+  but that form is 3 of 14 anti conformers rather than 3 of 6.
 \end{frame}
 
 % ===========================================================================
@@ -457,6 +467,9 @@
   \vspace{0.8em}
   \raggedright
   \begin{itemize}
+    \item \textbf{Output}: $\Delta E_{\text{int}}$ and its HF/correlation split, NBO $E^{(2)}$ per H-bond,
+          glycosidic $\alpha_1$, $\alpha_2$ and C1\pr\hb C1\pr{} $\Rightarrow$ tested against the paper's WC and
+          isomorphism criteria. Two models check that the result does not depend on capping.
     \item All minima: no imaginary frequencies.
     \item Differences from the paper: D3(BJ) on B3LYP; no QTAIM, vibrational or EDA analyses yet.
     \item MP2 is not feasible for the full nucleoside pairs, so uncapped is DFT-only.
@@ -560,7 +573,7 @@
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}{Part 2 summary}
+\begin{frame}{Part 2: what the base-pair calculations show}
   \begin{itemize}
     \item X keeps the full Watson--Crick H-bonding pattern with adenine.
     \item Binding is $\approx 1$\,\kcal{} weaker - capped MP2 and uncapped DFT agree to 0.01\,\kcal.
@@ -700,19 +713,26 @@
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}{Direction: what the duplex should tell us}
-  \small
-  \begin{enumerate}
-    \item \textbf{Does B-form survive around X?} Slide, Roll, Inclination, X-disp on the roll--slide chart;
-          C2\pr-endo sugars; BI/BII. Zubatiuk et al.\ found B-form kept in natural mini-helices - is it kept here?
-    \item \textbf{Is the distortion local?} Compare step 2 / bp2 with bp3--bp4: does the stack reopen to
-          Rise $\approx 3.4$\,\AA, or does X stay buckled?
-    \item \textbf{Does the pair-level picture hold in the helix?} WC distances, $\lambda_Y$ vs $\alpha_2$,
-          pyramidal N1, C2--H\hb O2 contact.
-    \item \textbf{What does it cost?} $\Delta E_{\text{bind}}$ per base pair, X vs T. Compare with the
-          $\approx 1$\,\kcal{} pair-level loss; the difference is the cost of stacking and backbone strain.
-    \item \textbf{Environment}: Models 1--4 separate the effects of counterions and solvent.
-  \end{enumerate}
+\begin{frame}{What the duplex calculations will provide}
+  \footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+  \centering
+  \begin{tabular}{L{0.42\textwidth}L{0.52\textwidth}}
+    \toprule
+    Output & Supports an inference about \\
+    \midrule
+    Slide, Roll, Inclination, X-disp (roll--slide chart); sugar puckers; BI/BII
+      & whether X keeps the B-form that Zubatiuk et al.\ found in natural mini-helices \\
+    Step 2 / bp2 vs bp3--bp4
+      & whether any distortion is local: does the stack reopen to Rise $\approx 3.4$\,\AA, or stay buckled? \\
+    WC distances, $\lambda_Y$, N1 pyramidality, C2--H\hb O2 in the helix
+      & whether the pair-level picture from Part 2 holds with neighbours and a backbone \\
+    $\Delta E_{\text{bind}}$ per base pair, X vs T
+      & cost of the modification in the helix; minus the $\approx 1$\,\kcal{} pair loss $=$ stacking and backbone strain \\
+    Models 1--4
+      & how much of any effect comes from counterions and solvent \\
+    \bottomrule
+  \end{tabular}
+  \raggedright\small
 
   \medskip
   \textbf{Next steps}: finish the 8 opt/freq jobs $\rightarrow$ structure analysis $\rightarrow$ binding jobs.
@@ -720,19 +740,74 @@
 \end{frame}
 
 % ===========================================================================
-\section{Conclusions}
+\section{The papers' criteria applied to X}
 
-\begin{frame}{Conclusions so far}
-  \begin{itemize}
-    \item \textbf{Nucleoside}: X can reach thymidine's B-DNA-like anti form (C2\pr-endo, $\beta$ t, $\gamma$ g+)
-          at the same energy, but anti is a smaller share of its ensemble.
-    \item \textbf{Base pair}: X pairs with A in the WC pattern, $\approx 1$\,\kcal{} weaker, keeps the
-          minor-groove third contact; glycosidic direction just outside isomorphism.
-    \item \textbf{Common thread}: the \hl{pyramidal N1} (sp\textsuperscript{3} C6), 8--13° tilt of the
-          glycosidic bond, in the nucleoside \emph{and} the pair.
-    \item \textbf{Duplex}: the cyclobutene ring clashes with the 5\pr{} neighbour in canonical B-DNA
-          $\Rightarrow$ stacking, not pairing, is likely to be the main penalty. To be tested by the DFT duplex.
-  \end{itemize}
+\begin{frame}{Nucleoside: Alcolea Palafox (2014) criteria}
+  \scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{L{0.36\textwidth}L{0.15\textwidth}L{0.17\textwidth}L{0.27\textwidth}}
+    \toprule
+    The paper's point & dT & X & On the paper's argument \\
+    \midrule
+    $\beta$ trans ``is required for the phosphorylation of the O5\pr H group in the active site of the TK''
+      & 7/18 (39\,\%) & \hl{5/38 (13\,\%)}
+      & fewer conformers ready for the first phosphorylation \\
+    S-type sugar ``thought to facilitate anabolic phosphorylation''; higher puckering $=$ more flexible
+      & 3 of 4 lowest S; $\nu_{\max}$ 32.6--34.5
+      & \hl{4 of 4} lowest S; $\nu_{\max}$ 28.1--38.0
+      & sugar at least as favourable, and more flexible \\
+    Anti C1 ``stabilized by a weak intramolecular H-bond between O5\pr{} and H6''
+      & 2.37\,\AA{}, 149°
+      & \hl{2.66\,\AA, 123°}; lost in 3rd anti
+      & less stabilisation of anti; matches syn--anti $\Delta G$ $+0.31$\,\kcal \\
+    ``High-stability'' anti: $\chi$, $\beta$, $\gamma$, $\nu_{\max}$ inside the paper's ranges
+      & 3/6 anti; +2.52\,\kcal
+      & 3/14 anti; +2.54\,\kcal
+      & reachable at the same cost; a smaller share of the anti ensemble \\
+    IUdR: anti nearly isoenergetic with syn (0.09\,\kcal), anti/syn 5.0
+      & gap 2.26; anti/syn 1.6
+      & gap 2.34; anti/syn \hl{1.1}
+      & X moves further from IUdR, towards syn \\
+    IUdR and dT acceptor oxygens differ by only $\approx 0.05$\,\AA{} (O5\pr\hb O2, O4, O4\pr)
+      & --
+      & \hl{+0.14 to +0.34\,\AA}
+      & acceptor geometry shifts 4--7$\times$ more than IUdR's \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Base pair and duplex: Brovarets\pr{} and Zubatiuk criteria}
+  \scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{L{0.36\textwidth}L{0.15\textwidth}L{0.19\textwidth}L{0.25\textwidth}}
+    \toprule
+    The paper's point & T$\cdot$A & X$\cdot$A & On the paper's argument \\
+    \midrule
+    CH\hb O/N bonds are the ``third support point'' that keeps WC geometry and
+    ``facilitates their enzymatic incorporation''
+      & C2--H\hb O2 2.70\,\AA; $E^{(2)}$ 0.87
+      & \hl{2.61\,\AA; 1.17}
+      & third support point kept and strengthened \\
+    Pairs inside the glycosidic windows ``would excellently accommodate within the DNA double helix''
+      & inside
+      & $\alpha_2$ \hl{outside}: $+2.9$ to $+5.0^\circ$ (limit 2.5°)
+      & not strictly isomorphic; only 0.36° outside with the sugar attached \\
+    $\Delta E_{\text{int}}$ of CH\hb O-containing WC pairs fall in the paper's range
+      & 15.45\,\kcal
+      & 14.42\,\kcal
+      & inside the range; $\approx 1$\,\kcal{} weaker, all in the HF (H-bond) term \\
+    The two canonical WC H-bonds carry the pairing
+      & N3--H\hb N1, N6--H\hb O4
+      & $+0.01$--0.03\,\AA; $E^{(2)}$ $-1.5$ to $-1.9$
+      & WC pattern kept, slightly weaker \\
+    ``B-DNA characteristics are preserved'' in natural 3\,bp mini-helices (Zubatiuk)
+      & ideal B start
+      & clash with 5\pr{} neighbour; start: Rise 2.58\,\AA, Buckle $-19^\circ$
+      & still \hl{open}: the DFT duplex decides whether B-form is kept \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.3em}
+  {\scriptsize\color{gray} Right-hand columns on both slides: the paper's argument applied to X; none of these biological links is tested here.}
 \end{frame}
 
 % ---------------------------------------------------------------------------
@@ -741,8 +816,8 @@
   \begin{itemize}
     \item \textbf{All parts}: B3LYP-D3(BJ)/6-31G(d,p) geometries; links to biology (TK phosphorylation,
           polymerase incorporation) are the papers' interpretations, applied by analogy and untested.
-    \item \textbf{Nufcleoside}: gas phase; no MP2 comparison; only conformers within 4\,\kcal; 109 higher-lying
-          analogue CREST conformers not optimised; 8 + 4 optimisations unfinished.
+    \item \textbf{Nucleoside}: gas phase; no MP2 comparison; only conformers within 4\,\kcal; 8 + 7 DFT
+          optimisations unfinished.
     \item \textbf{Base pair}: gas phase, WC pairing only (no Hoogsteen or tautomers); no QTAIM, vibrational
           or EDA analysis, so C2--H\hb O2 is not confirmed as an H-bond; uncapped is DFT-only with
           one sugar conformer; the isomorphism windows were defined for capped bases.

@@ -111,7 +111,7 @@ import numpy as np
 XYZ = {"Control (thymidine)": ROOT / "CREST/control/thymidine_control/gaussian/optfreq/xyz",
        "Analogue (cyclobutene-deoxy)": ROOT / "CREST/deoxy/thymidine_deoxy/gaussian/optfreq/xyz"}
 KEY = {"Control (thymidine)": ["control_conf_000", "control_conf_005", "control_conf_007"],
-       "Analogue (cyclobutene-deoxy)": ["deoxy_conf_000", "deoxy_conf_010", "deoxy_conf_015"]}
+       "Analogue (cyclobutene-deoxy)": ["deoxy_conf_037", "deoxy_conf_010", "deoxy_conf_015"]}
 KEY_NAMES = ["syn, C2′-endo", "anti, C3′-endo", "anti, C2′-endo"]
 RCOV = {"H": 0.32, "C": 0.76, "N": 0.71, "O": 0.66}
 ACOL = {"H": "#f2f2f2", "C": "#7f7f7f", "N": "#2f5fd0", "O": "#e0201b"}
