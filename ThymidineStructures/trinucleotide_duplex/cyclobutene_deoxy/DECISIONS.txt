@@ -1,0 +1,83 @@
+ANALOGUE TRINUCLEOTIDE DUPLEX - BUILD DECISIONS
+===============================================
+d(AXC).d(GAT): strand I T2 of the control d(ATC).d(GAT) -> cyclobutene-deoxy
+analogue (X). Everything else identical to ../control. Built by
+build_analogue_trimer.py; numbers from build_report.txt. Same method as the
+tetramer analogue (../../tetranucleotide_duplex/cyclobutene_deoxy/DECISIONS.txt),
+which has the full reasoning; this file lists the choices and the trimer results.
+
+1. SEQUENCE AND POSITION
+------------------------
+Control d(ATC).d(GAT) = the central three pairs of the tetramer d(ATCG).d(CGAT);
+it is one of the 32 triplet duplexes of Nieuwland et al. (ChemistryOpen 2022).
+X replaces strand I T2, the single central pair (X2:A2), with A on its 5' side
+and C on its 3' side - the same neighbours as in the tetramer, so the trimer and
+tetramer analogue results are directly comparable.
+
+2. ANALOGUE GEOMETRY
+--------------------
+Same source as the tetramer: deoxy_conf_015 (lowest C2'-endo anti conformer,
+B3LYP-D3BJ/6-31G(d,p) opt+freq). Anti and C2'-endo because B-DNA needs both.
+
+3. INSERTION
+------------
+Kabsch superposition on C1', N1, C2, O2, N3, C4, O4 (glycosidic bond + Watson-
+Crick face): RMSD 0.044 A. Thymine base atoms replaced by the 22 analogue base
+atoms; the duplex keeps its own sugar, backbone and caps.
+
+4. CLASH AND RESTRAINED RELAXATION
+----------------------------------
+As in the tetramer, the cyclobutene ring + CH2OH (5' face of the base) overlap
+the 5' neighbour A1. Removed with the same restrained distance-geometry
+relaxation (bonds/angles held, rigid bases, all 7 WC H-bonds restrained,
+bp3 C3:G1 tethered, repulsive wall for other pairs):
+- max bond change 0.005 A, max 1-3 change 0.009 A, no inverted stereocentres,
+  topology unchanged
+- all WC H-bonds within 0.01 A of start
+- bp1 A1:T3 moved as a unit: mean 0.67 A, max 1.73 A; analogue pair mean
+  0.29 A, max 0.96 A; bp3 < 0.05 A
+- chi(O4'-C1'-N1-C2) of X: -97.6 -> -112.2 deg (anti)
+- all non-bonded contacts at/above the thresholds
+These numbers match the tetramer build almost exactly: the local environment
+of X is the same.
+duplex_analogue_unrelaxed.xyz is kept for reference only - do NOT run it.
+
+5. COUNTER-IONS, CHARGE, MULTIPLICITY
+-------------------------------------
+4 phosphates (2 per strand). Na+ placed on the relaxed backbone, 2.40 A from
+both non-bridging O, opposite P.
+  Models 1, 3: 209 atoms, charge -4, 962 electrons -> singlet
+  Models 2, 4: 213 atoms (4 Na+), charge 0, 1002 electrons -> singlet
+
+6. GAUSSIAN INPUTS
+------------------
+modelN/analogue_trimer_modelN.com       loose opt -> default opt (%chk=...modelN.chk)
+modelN/analogue_trimer_modelN_freq.com  Freq; %OldChk=...modelN.chk, writes ..._freq.chk
+Made from ../control/modelN/atc_duplex_modelN*.com, so the route lines are
+identical to the control: B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ on every
+link, NoTrustUpdate/MaxStep=10, IEFPCM (Radii=Pauling, OFac=0.8, RMin=0.5) for
+Models 3-4, %nprocshared=16, %mem=64GB. Only geometry, charge, title and .chk
+names differ.
+
+PCM cavity (Models 3-4): Radii=Pauling, AddSph, OFac=0.8, RMin=0.5. AddSph switches on
+added spheres (off by default in Gaussian 16) so that OFac/RMin, the paper's settings, act.
+The control inputs do not have AddSph yet - control and analogue must match.
+
+7. CAVEATS
+----------
+- Control starts from canonical B-DNA, the analogue from a locally opened stack;
+  each may settle in a different local minimum. In the trimer both neighbours of
+  X are terminal pairs, so end effects are stronger than in the tetramer.
+- One CH2OH orientation only (the clash-free one).
+
+FILES
+-----
+build_analogue_trimer.py        builds everything below (rerunnable, deterministic)
+build_report.txt                numbers from the last run
+duplex_analogue_OMe.xyz         relaxed start, Models 1, 3
+duplex_analogue_OMe_Na.xyz      relaxed start + 4 Na+, Models 2, 4
+duplex_analogue_unrelaxed.xyz   raw superposition (clashes) - reference only
+atom_labels.txt                 chain resid resname atom for every atom
+modelN/analogue_trimer_modelN.com       optimisation input
+modelN/analogue_trimer_modelN_freq.com  Freq input
+RUN_STEPS.txt                   how to submit and monitor

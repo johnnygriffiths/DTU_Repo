@@ -1,0 +1,132 @@
+RUN STEPS - d(AXC).d(GAT) CYCLOBUTENE-DEOXY ANALOGUE TRINUCLEOTIDE DUPLEX (Models 1-4)
+==========================================================
+Folder: trinucleotide_duplex/cyclobutene_deoxy/
+Per model N (1-4), in modelN/:
+  analogue_trimer_modelN.com       optimisation: loose opt -> default opt
+                                   (writes analogue_trimer_modelN.chk)
+  analogue_trimer_modelN_freq.com  Freq only; reads the optimised geometry via
+                                   %OldChk=analogue_trimer_modelN.chk,
+                                   writes analogue_trimer_modelN_freq.chk
+All links: B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ, %nprocshared=16,
+%mem=64GB (%mem is the job TOTAL, not per core; keep the LSF reservation,
+cores x memory per core, above it - e.g. -lc 16 -m 5 = 80 GB).
+Charge/mult: Models 1,3 = -4 1 (209 atoms) ; Models 2,4 = 0 1 (213 atoms, 4 Na+).
+
+In the commands below, replace N with the model number and
+<your_submit_script> with your Gaussian/LSF submission script.
+
+
+0. ONE-OFF SETUP ON THE CLUSTER
+-------------------------------
+- Submission script: set the walltime to the queue maximum, e.g.
+      #BSUB -W 50:00
+  Check the limit with:  bqueues -l hpc | grep -i runlimit
+- Copy the four model folders, one folder per model (the script runs Gaussian
+  in the directory you submit from):
+      scp -r trinucleotide_duplex/cyclobutene_deoxy/model{1,2,3,4} \
+          <user>@<cluster>:<your_work_dir>/trinucleotide_analogue/
+
+
+1. (MODELS 3 AND 4) PCM CAVITY - AddSph ALREADY INCLUDED
+-------------------------------------------------------
+The Model 3/4 analogue files already contain
+      Radii=Pauling
+      AddSph
+      OFac=0.8
+      RMin=0.5
+in every PCM section (AddSph switches on added spheres, which Gaussian 16 leaves
+off by default, so that OFac/RMin - the paper's settings - take effect).
+Check in the first Model 3/4 log:
+      grep -A12 "Polarizable Continuum Model" <log> | grep -i "cavity algorithm"
+It should now report added spheres. If Gaussian rejects the AddSph keyword,
+delete that line from all PCM sections and resubmit.
+NOTE: the CONTROL inputs do not contain AddSph yet - control and analogue must
+use the same cavity settings to be comparable.
+
+
+2. SUBMIT THE FOUR OPTIMISATIONS
+--------------------------------
+      cd <your_work_dir>/trinucleotide_analogue/model1
+      <your_submit_script> analogue_trimer_model1.com -lc 16 -m 10
+Repeat in model2, model3, model4 with their own .com file.
+
+
+3. MONITOR WHILE RUNNING (in each model folder)
+-----------------------------------------------
+      grep -c "Step number" analogue_trimer_modelN.log
+      grep -A4 "Converged?" analogue_trimer_modelN.log | grep "Maximum Force" | tail -5
+      grep -A4 "Converged?" analogue_trimer_modelN.log | grep "Maximum Displacement" | tail -5
+Healthy: the maximum force falls steadily.
+Stalled: the maximum force stays ~0.04-0.05 while the displacements are tiny
+(~0.002) - this is what happened to control Model 1 before it crashed.
+
+
+4. IF A JOB DIES (FormBX error, stall, or walltime)
+---------------------------------------------------
+a) Back up the checkpoint:
+      cp analogue_trimer_modelN.chk analogue_trimer_modelN_backup1.chk
+b) Create analogue_trimer_modelN_restart.com (blank line after the route and
+   at the end of the file):
+
+      %nprocshared=16
+      %mem=64GB
+      %chk=analogue_trimer_modelN.chk
+      #p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Opt=(NoTrustUpdate,MaxStep=10) Geom=AllCheck Guess=Read
+
+
+   Models 3/4: add  SCRF=(IEFPCM,Solvent=Water,Read)  to the route, and after
+   the blank line add the PCM section followed by another blank line:
+      Radii=Pauling
+      AddSph
+      OFac=0.8
+      RMin=0.5
+
+   Keep %chk on the SAME name, so the Freq file later reads the final
+   geometry. Geom=AllCheck takes the geometry, charge and multiplicity from
+   the .chk - no coordinates are needed in the restart file.
+c) Submit:
+      <your_submit_script> analogue_trimer_modelN_restart.com -lc 16 -m 10
+d) If FormBX happens again, use instead:
+      Opt=(Cartesian,NoTrustUpdate,MaxStep=10)
+
+
+5. CONFIRM THE OPTIMISATION CONVERGED (before Freq)
+---------------------------------------------------
+      grep "Stationary point found" analogue_trimer_modelN*.log
+      grep "Normal termination"     analogue_trimer_modelN*.log
+Needed: "Stationary point found" from the default-criteria optimisation (link
+2 of the opt file, or from the restart) and a normal termination of that job.
+
+
+6. SUBMIT THE FREQ (same folder, so analogue_trimer_modelN.chk is found)
+------------------------------------------------------------------------
+      <your_submit_script> analogue_trimer_modelN_freq.com -lc 16 -m 10
+
+
+7. CHECK THE FREQUENCIES
+------------------------
+      grep "Normal termination"    analogue_trimer_modelN_freq.log
+      grep -A2 "Frequencies --"    analogue_trimer_modelN_freq.log | head -3
+      grep "Zero-point correction" analogue_trimer_modelN_freq.log
+All frequencies positive = true minimum.
+1-2 small imaginary frequencies (< ~30 cm-1): usually methyl caps / floppy
+ends - decide whether to displace along the mode and reoptimise.
+Larger imaginary frequencies: not a minimum, needs fixing.
+
+
+8. BRING THE LOGS BACK AND ANALYSE
+----------------------------------
+Copy into the repo:
+      analogue_trimer_modelN.log (or the restart log)
+      analogue_trimer_modelN_freq.log
+          -> trinucleotide_duplex/cyclobutene_deoxy/modelN/
+The analysis scripts in tetranucleotide_duplex/analysis/ are written for the
+4-bp duplex and still need generalising to 3 bp (central pair bp2, no fully
+interior step; steps averaged as in Zubatiuk).
+
+
+ESTIMATED TIME (scaled from tetramer control Model 1, ~23 min/step at 2964
+basis functions; this analogue trimer has ~2310 (anion) / ~2390 (Na+))
+--------------------------------------------------------------------
+~8-12 min per optimisation step; fewer steps than the tetramer.
+Optimisation: roughly 20-50 h; Freq: roughly 0.5-1.5 days per model.
