@@ -12,8 +12,8 @@ what our results show.*
 ### Conformers and energetics (§3.2.1; data §2)
 
 Conformers are classified by χ as in the paper: syn (B), anti (C) and high-anti (A). Within 4 kcal/mol (E+ZPE), the
-control has 7 syn, 6 anti and 5 high-anti conformers. The analogue has 15 syn, 13 anti and 2 high-anti, plus 7 that
-fall outside the paper's three χ ranges (χ ≈ −88.6° and +96° to +112°). The control has no conformers in those ranges.
+control has 7 syn, 6 anti and 5 high-anti conformers. The analogue has 15 syn, 14 anti and 2 high-anti, plus 7 that
+fall outside the paper's three χ ranges (χ ≈ −89.0° and +96° to +112°). The control has no conformers in those ranges.
 
 **Paper:** the syn forms (B) are "the expected non-active biological" forms. The anti form "is the expected one for
 the natural nucleosides and nucleotides in biological systems", and the anti form is known to be preferred for
@@ -27,7 +27,7 @@ anti form is not the global minimum in either system, and it is analysed separat
 | ΔE+ZPE, lowest anti − global minimum (kcal/mol) | 2.26 | 2.34 |
 | ΔG, lowest anti − global minimum (kcal/mol) | 1.42 | 1.73 |
 | anti forms / syn, 0–2 kcal/mol | 0 / 5 | 0 / 7 |
-| anti forms / syn, 0–4 kcal/mol | 11 / 7 = 1.6 | 15 / 15 = 1.0 |
+| anti forms / syn, 0–4 kcal/mol | 11 / 7 = 1.6 | 16 / 15 = 1.1 |
 
 **Paper:** for IUdR the global minimum (B1) and the lowest anti conformer (C1) differ by only 0.086 kcal/mol (MP2),
 and anti forms dominate below 2 kcal/mol (anti/syn = 5.0). The paper explains this by "the less steric restriction by
@@ -35,21 +35,21 @@ non-covalent interactions between the base and the sugar residue in the anti for
 **Here:** both systems differ from IUdR. No anti conformer lies within 2 kcal/mol of the minimum, and the syn–anti
 difference is more than 2 kcal/mol in both. Between the two systems, the difference is almost the same with E+ZPE
 (+0.08 kcal/mol in the analogue) but 0.31 kcal/mol larger with G. The anti/syn ratio in 0–4 kcal/mol drops from 1.6 to
-1.0. By the paper's reasoning, the analogue's anti forms face relatively more steric restriction between base and
+1.1. By the paper's reasoning, the analogue's anti forms face relatively more steric restriction between base and
 sugar than the control's.
 
 ### Exocyclic torsion angles (§3.2.2; data §3)
 
 **Paper:** "a trans orientation [of β] is required for the phosphorylation of the O5′H group in the active site of
 the TK" (thymidine kinase).
-**Here:** β trans is much less common in the analogue: 5 of 37 conformers (14 %) against 7 of 18 (39 %) in the
-control. Among the anti forms it is 5 of 15 against 7 of 11. Most analogue conformers are β g+ (24 of 37). On the
+**Here:** β trans is much less common in the analogue: 5 of 38 conformers (13 %) against 7 of 18 (39 %) in the
+control. Among the anti forms it is 5 of 16 against 7 of 11. Most analogue conformers are β g+ (25 of 38). On the
 paper's argument, this conformational preference would make the 5′-phosphorylation step less favourable for the
 analogue.
 
 **Paper:** conformers with γ g+ are the most stable, confirming that "the value of γ ca. 50° observed in other
 nucleosides leads to the most stable conformers".
-**Here:** γ g+ dominates in both (15/18 and 30/37; 41.8°–65.5° and 43.2°–71.2°), so the analogue keeps this feature.
+**Here:** γ g+ dominates in both (15/18 and 31/38; 41.8°–65.5° and 43.2°–71.0°), so the analogue keeps this feature.
 In the lowest anti conformer γ moves closer to 50° in the analogue (53.3° against 65.1°).
 
 **Paper:** χ is trimodal and anti (C) conformers are generally the most stable, close to the mean of −135° found for
@@ -67,15 +67,15 @@ sugar "is thought to facilitate anabolic phosphorylation of the 5′-OH group".
 **Here:** all four lowest analogue conformers are C2′-endo (S-type), against three of four in the control; IUdR was
 0/4 N/S and dT 2/2. In the 0–2 kcal/mol window the N/S count is 2/5 against 2/3. By the paper's argument, the
 analogue's low-energy sugar preference is, if anything, more favourable for kinase recognition than thymidine's.
-Among the anti forms, however, both systems have more N- than S-type conformers (7/4 and 8/7), whereas the paper
-reports "a decided preference for the S-type in the anti form".
+Among the anti forms, however, neither system prefers S-type: the control has more N- than S-type conformers (7/4)
+and the analogue equal numbers (8/8), whereas the paper reports "a decided preference for the S-type in the anti form".
 
 **Paper:** ν_max is "the dominant pseudorotational parameter". An increase in puckering "produces an increment in the
 flexibility of the molecule, which could make easier to adapt to the active site", and differences in biological
 efficacy come mainly from differences in conformational flexibility.
 **Here:** the analogue's anti conformers span a wider ν_max range (28.1°–38.0° against 32.6°–34.5°), and its four
 lowest conformers all have a high amplitude (≈ 36.6°, at the top of the control's 26.9°–36.9°). The analogue also
-reaches more of the pseudorotation cycle (N-type P −48° to 41°, S-type 159° to 231°, against 10°–43° and 162°–180°).
+reaches more of the pseudorotation cycle (N-type P −48° to 41°, S-type 154° to 231°, against 10°–43° and 162°–180°).
 On the paper's reasoning, these are signs of a more flexible sugar.
 
 ### Glycosidic bond and base geometry (§3.2.3, §3.2.9; data §7)
@@ -127,8 +127,8 @@ does for IUdR.
 γ 43.8° → 58.9° and ν_max 31.5° → 39.1°.
 **Here:** three anti conformers meet all four criteria in each system. All are C2′-endo, and the lowest of them sits at
 almost the same energy above the global minimum (control_conf_007, +2.52 kcal/mol; deoxy_conf_015, +2.54 kcal/mol). As a
-fraction, though, the analogue's anti conformers meet the criteria much less often (3 of 13 against 3 of 6). The main
-reason is χ: only 4 of 13 analogue anti conformers fall in the χ range, against 6 of 6. The analogue can still adopt the
+fraction, though, the analogue's anti conformers meet the criteria much less often (3 of 14 against 3 of 6). The main
+reason is χ: only 4 of 14 analogue anti conformers fall in the χ range, against 6 of 6. The analogue can still adopt the
 paper's "high-stability" anti form at the same cost as thymidine, but its anti ensemble is more spread out.
 
 ### Geometry of the lowest anti conformers (Table 8; data §10–11)
@@ -153,12 +153,12 @@ The control's C2′-endo anti conformer (conf_007) agrees with the paper's thymi
 ### Differences between the analogue and thymidine (as in §3.2.9)
 
 1. **The global minimum is unchanged:** syn, C2′-endo, held by O2···H5′ (v).
-2. **There are more syn conformers.** The anti/syn ratio in 0–4 kcal/mol falls from 1.6 to 1.0, and the syn–anti
+2. **There are more syn conformers.** The anti/syn ratio in 0–4 kcal/mol falls from 1.6 to 1.1, and the syn–anti
    difference in G grows by 0.31 kcal/mol.
 3. **The H6···O5′ H-bond that the paper says stabilises the most stable anti form is weakened** (2.664 vs 2.371 Å).
 4. **The glycosidic nitrogen is pyramidal.** N1–C1′ is 8°–13° out of the base plane, against ≤ 1.2° in the control.
 5. **The oxygen acceptor sites are further apart,** by 0.14–0.34 Å in the lowest anti conformer.
-6. **β trans, which the paper says is required for phosphorylation by TK, is much rarer** (14 % vs 39 %).
+6. **β trans, which the paper says is required for phosphorylation by TK, is much rarer** (13 % vs 39 %).
 7. **The sugar is unchanged in the lowest anti conformers.** Over the ensemble it is more flexible (wider P and ν_max
    ranges) and S-type in the four lowest conformers. The paper considers both features favourable for kinase
    recognition.
@@ -168,8 +168,8 @@ The control's C2′-endo anti conformer (conf_007) agrees with the paper's thymi
 ### Limitations
 
 Gas phase; 6-31G(d,p) basis; B3LYP-D3BJ only (no MP2 comparison as in the paper). Conformer counts cover only the
-structures within 4 kcal/mol after DFT re-ranking. 109 higher-lying analogue conformers from CREST (input numbers
-203–311) were never optimised with DFT, and 8 control and 4 analogue optimisations did not finish. The paper's links to
+structures within 4 kcal/mol after DFT re-ranking. All selected CREST conformers were optimised with DFT, but 8 control and
+7 analogue optimisations did not finish (data §1). The paper's links to
 biological activity (TK phosphorylation, flexibility, acceptor sites) are its own interpretations. They are applied to
 the analogue here by analogy and have not been tested.
 
@@ -184,27 +184,27 @@ the analogue here by analogy and have not been tested.
 | Atoms | 31 | 39 |
 | CREST (GFN2-xTB) | `thymidine_control.xyz --gfn2 --T 8 --ewin 8` | `thymidine_deoxy.xyz --gfn2 --T 8 --ewin 8` |
 | CREST conformers (crest_conformers.xyz) | 129 | 496 |
-| DFT opt B3LYP-D3BJ/6-31G(d,p): inputs / run / normal | 91 / 91 / 83 | 312 / 203 / 199 |
-| DFT opt not finished (conformer no.) | 012, 014, 022, 026, 028, 039, 042, 080 | 131, 150, 152, 157 |
-| CREGEN re-ranking, `--ewin 4`: kept for opt=tight freq | 18 | 37 |
-| opt=tight freq: normal / used (no imaginary freq.) | 18 / 18 | 37 / 37 |
+| DFT opt B3LYP-D3BJ/6-31G(d,p): inputs / run / normal | 91 / 91 / 83 | 312 / 312 / 305 |
+| DFT opt not finished (conformer no.) | 012, 014, 022, 026, 028, 039, 042, 080 | 131, 150, 152, 157, 291, 292, 310 |
+| CREGEN re-ranking, `--ewin 4`: kept for opt=tight freq | 18 | 38 |
+| opt=tight freq: normal / used (no imaginary freq.) | 18 / 18 | 38 / 38 |
 
 ## 2. Conformers and energetics (paper §3.2.1)
 
 | | Control (thymidine) | Analogue (cyclobutene-deoxy) |
 |---|---|---|
-| Conformers: syn / anti / high-anti / other | 7 / 6 / 5 / 0 | 15 / 13 / 2 / 7 |
+| Conformers: syn / anti / high-anti / other | 7 / 6 / 5 / 0 | 15 / 14 / 2 / 7 |
 | Range ΔE+ZPE (kcal/mol) | 0.00 → 3.52 | 0.00 → 3.92 |
 | Range ΔG (kcal/mol) | 0.00 → 3.41 | 0.00 → 4.26 |
-| Five most stable, E+ZPE | 000 (syn, C2'-endo) > 001 (syn, C2'-endo) > 002 (syn, C2'-endo) > 003 (syn, C4'-exo) > 004 (syn, C4'-exo) | 000 (syn, C2'-endo) > 001 (syn, C2'-endo) > 002 (syn, C2'-endo) > 003 (syn, C2'-endo) > 004 (syn, C2'-endo) |
-| Five most stable, G | 000 (syn, C2'-endo) > 001 (syn, C2'-endo) > 003 (syn, C4'-exo) > 002 (syn, C2'-endo) > 004 (syn, C4'-exo) | 000 (syn, C2'-endo) > 001 (syn, C2'-endo) > 002 (syn, C2'-endo) > 003 (syn, C2'-endo) > 004 (syn, C2'-endo) |
-| Global minimum, E+ZPE | 000 (syn, C2'-endo), χ 61.8° | 000 (syn, C2'-endo), χ 61.3° |
-| Global minimum, G | 000 (syn, C2'-endo) | 000 (syn, C2'-endo) |
+| Five most stable, E+ZPE | 000 (syn, C2'-endo) > 001 (syn, C2'-endo) > 002 (syn, C2'-endo) > 003 (syn, C4'-exo) > 004 (syn, C4'-exo) | 037 (syn, C2'-endo) > 001 (syn, C2'-endo) > 002 (syn, C2'-endo) > 003 (syn, C2'-endo) > 004 (syn, C2'-endo) |
+| Five most stable, G | 000 (syn, C2'-endo) > 001 (syn, C2'-endo) > 003 (syn, C4'-exo) > 002 (syn, C2'-endo) > 004 (syn, C4'-exo) | 037 (syn, C2'-endo) > 001 (syn, C2'-endo) > 002 (syn, C2'-endo) > 003 (syn, C2'-endo) > 004 (syn, C2'-endo) |
+| Global minimum, E+ZPE | 000 (syn, C2'-endo), χ 61.8° | 037 (syn, C2'-endo), χ 61.3° |
+| Global minimum, G | 000 (syn, C2'-endo) | 037 (syn, C2'-endo) |
 | Lowest anti, E+ZPE | 005 (anti, C3'-endo), χ -130.8° | 010 (anti, C3'-endo), χ -138.9° |
 | ΔE+ZPE lowest anti − global min. (kcal/mol) | 2.26 | 2.34 |
 | ΔG lowest anti (G) − global min. (G) (kcal/mol) | 1.42 | 1.73 |
 | anti forms / syn in 0–2 kcal/mol (E+ZPE) | 0 / 5 = 0.0 | 0 / 7 = 0.0 |
-| anti forms / syn in 0–4 kcal/mol (E+ZPE) | 11 / 7 = 1.6 | 15 / 15 = 1.0 |
+| anti forms / syn in 0–4 kcal/mol (E+ZPE) | 11 / 7 = 1.6 | 16 / 15 = 1.1 |
 
 anti forms = anti + high-anti, as in the paper's anti/syn ratios. Conformer numbers are the file numbers.
 
@@ -215,25 +215,25 @@ Number of conformers in each rotamer range, and the range of values (°).
 | | Control (thymidine) | Analogue (cyclobutene-deoxy) |
 |---|---|---|
 | χ syn | 7 (56.8 → 62.6) | 15 (55.9 → 62.0) |
-| χ anti | 6 (-130.8 → -124.8) | 13 (-145.1 → -109.7) |
+| χ anti | 6 (-130.8 → -124.8) | 14 (-145.1 → -109.7) |
 | χ high-anti | 5 (-166.6 → -158.9) | 2 (178.3 → 178.8) |
-| χ other (−90 to 0, +90 to +150) | 0 (–) | 7 (-88.7 → 111.9) |
-| β (C4′–C5′–O5′–H5′) | g+: 8 (38.7 → 66.0); t: 7 (166.7 → 179.6); g-: 3 (-81.5 → -71.4) | g+: 24 (38.9 → 77.8); t: 5 (171.5 → 177.1); g-: 8 (-76.8 → -41.9) |
-| γ (C3′–C4′–C5′–O5′) | g+: 15 (41.8 → 65.5); t: 1 (157.4 → 157.4); g-: 2 (-59.0 → -58.8) | g+: 30 (43.2 → 71.2); t: 2 (157.8 → 169.1); g-: 5 (-66.8 → -58.2) |
-| δ (C5′–C4′–C3′–O3′) | g+: 10 (79.5 → 95.1); t: 8 (141.8 → 157.8) | g+: 19 (73.8 → 114.4); t: 18 (138.5 → 157.7) |
-| φ (C2′–C3′–O3′–H3′) | g+: 6 (59.3 → 94.2); t: 7 (-175.2 → 160.2); g-: 5 (-69.3 → -49.4) | g+: 11 (60.1 → 93.3); t: 13 (-174.5 → 164.3); g-: 13 (-68.4 → -52.5) |
+| χ other (−90 to 0, +90 to +150) | 0 (–) | 7 (-89.0 → 111.9) |
+| β (C4′–C5′–O5′–H5′) | g+: 8 (38.7 → 66.0); t: 7 (166.7 → 179.6); g-: 3 (-81.5 → -71.4) | g+: 25 (38.9 → 77.8); t: 5 (171.5 → 177.1); g-: 8 (-76.8 → -41.9) |
+| γ (C3′–C4′–C5′–O5′) | g+: 15 (41.8 → 65.5); t: 1 (157.4 → 157.4); g-: 2 (-59.0 → -58.8) | g+: 31 (43.2 → 71.0); t: 2 (157.8 → 169.1); g-: 5 (-66.8 → -58.2) |
+| δ (C5′–C4′–C3′–O3′) | g+: 10 (79.5 → 95.1); t: 8 (141.8 → 157.8) | g+: 19 (73.8 → 114.4); t: 19 (138.5 → 157.7) |
+| φ (C2′–C3′–O3′–H3′) | g+: 6 (59.3 → 94.2); t: 7 (-175.2 → 160.2); g-: 5 (-69.3 → -49.4) | g+: 13 (60.1 → 93.3); t: 13 (-174.5 → 164.3); g-: 12 (-68.4 → -52.5) |
 
 ## 4. Ribose ring (paper §3.2.4)
 
 | | Control (thymidine) | Analogue (cyclobutene-deoxy) |
 |---|---|---|
-| N / S, all conformers | 10 / 8 | 19 / 18 |
+| N / S, all conformers | 10 / 8 | 19 / 19 |
 | N / S, four lowest (E+ZPE) | 1 / 3 | 0 / 4 |
 | N / S, 0–2 kcal/mol | 2 / 3 | 2 / 5 |
-| N / S, 2–4 kcal/mol | 8 / 5 | 17 / 13 |
-| N / S, anti forms | 7 / 4 | 8 / 7 |
+| N / S, 2–4 kcal/mol | 8 / 5 | 17 / 14 |
+| N / S, anti forms | 7 / 4 | 8 / 8 |
 | P range N-type (°, −90 to 90) | 10.2 → 42.5 | -48.1 → 41.3 |
-| P range S-type (°) | 161.9 → 180.2 | 159.3 → 231.0 |
+| P range S-type (°) | 161.9 → 180.2 | 153.5 → 231.0 |
 | ν_max syn (°) | 25.4 → 38.1 | 26.9 → 37.9 |
 | ν_max anti (°) | 32.6 → 34.5 | 28.1 → 38.0 |
 | ν_max high-anti (°) | 35.1 → 37.5 | 38.0 → 38.1 |
@@ -255,7 +255,7 @@ H···A distance (Å) and D–H···A angle (°) in the lowest syn and the thr
 
 **Analogue (cyclobutene-deoxy)**
 
-| Contact | 000 (syn, C2'-endo) | 010 (anti, C3'-endo) | 015 (anti, C2'-endo) | 009 (anti, C4'-exo) |
+| Contact | 037 (syn, C2'-endo) | 010 (anti, C3'-endo) | 015 (anti, C2'-endo) | 009 (anti, C4'-exo) |
 |---|---|---|---|---|
 | (i) H6···O5′ | 5.966 / 68° | 2.664 / 123° | 2.378 / 146° | 5.066 / 108° |
 | (ii) H5′···O4′ | 2.704 / 99° | 2.635 / 97° | 3.751 / 30° | 3.982 / 64° |
@@ -275,7 +275,7 @@ H···A distance (Å) and D–H···A angle (°) in the lowest syn and the thr
 
 **Analogue (cyclobutene-deoxy)** (Å)
 
-| Distance | 000 (syn, C2'-endo) | 010 (anti, C3'-endo) | 015 (anti, C2'-endo) | 009 (anti, C4'-exo) |
+| Distance | 037 (syn, C2'-endo) | 010 (anti, C3'-endo) | 015 (anti, C2'-endo) | 009 (anti, C4'-exo) |
 |---|---|---|---|---|
 | O5′···O2 | 2.798 | 6.370 | 6.042 | 7.310 |
 | O5′···O4 | 7.293 | 6.912 | 6.919 | 9.137 |
@@ -303,7 +303,7 @@ Lowest syn and three lowest anti conformers (E+ZPE). Lengths in Å, angles in °
 
 **Analogue (cyclobutene-deoxy)**
 
-| | 000 (syn, C2'-endo) | 010 (anti, C3'-endo) | 015 (anti, C2'-endo) | 009 (anti, C4'-exo) |
+| | 037 (syn, C2'-endo) | 010 (anti, C3'-endo) | 015 (anti, C2'-endo) | 009 (anti, C4'-exo) |
 |---|---|---|---|---|
 | N1–C1′ | 1.460 | 1.467 | 1.455 | 1.449 |
 | C1′–O4′ | 1.419 | 1.429 | 1.429 | 1.444 |
@@ -323,13 +323,13 @@ Number of anti conformers (χ −90° to −150°) meeting each criterion, and a
 
 | | Control (thymidine) | Analogue (cyclobutene-deoxy) |
 |---|---|---|
-| χ −120.7 → −142.9 | 6 / 6 | 4 / 13 |
-| β 156.4 → 177.3 (t) | 3 / 6 | 5 / 13 |
-| γ 43.8 → 58.9 (g+) | 4 / 6 | 7 / 13 |
-| ν_max 31.5 → 39.1 | 6 / 6 | 12 / 13 |
-| **All four** | 3 / 6 | 3 / 13 |
+| χ −120.7 → −142.9 | 6 / 6 | 4 / 14 |
+| β 156.4 → 177.3 (t) | 3 / 6 | 5 / 14 |
+| γ 43.8 → 58.9 (g+) | 4 / 6 | 7 / 14 |
+| ν_max 31.5 → 39.1 | 6 / 6 | 13 / 14 |
+| **All four** | 3 / 6 | 3 / 14 |
 | Conformers meeting all four (ΔE+ZPE, kcal/mol) | 007 (2.52, C2'-endo), 010 (2.93, C2'-endo), 011 (3.05, C2'-endo) | 015 (2.54, C2'-endo), 019 (2.83, C2'-endo), 032 (3.17, C2'-endo) |
-| β trans among anti forms | 7 / 11 | 5 / 15 |
+| β trans among anti forms | 7 / 11 | 5 / 16 |
 
 ## 9. H-bond (v) O2···H5′ and puckering amplitude in syn conformers (paper §3.2.5)
 
