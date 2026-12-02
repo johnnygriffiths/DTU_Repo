@@ -42,7 +42,8 @@ PCM (Models 3, 4): SCRF=(IEFPCM,Solvent=Water,Read)
 
 RUN SETTINGS (DTU HPC, LSF, Gaussian 16 A03)
 --------------------------------------------
-%nprocshared=16, %mem=16GB; submitted with -lc 16, 10 GB per core
+%nprocshared=16, %mem=64GB (local inputs; the first submissions used %mem=16GB);
+submitted with -lc 16, 10 GB per core
 (160 GB reserved), walltime 50 h.
 .chk is written in each model folder -> if the walltime is hit, restart with
 Opt=Restart (during opt) or Freq Geom=Check Guess=Read (during freq),
@@ -60,7 +61,6 @@ modelN/acgt_duplex_modelN.com   Gaussian inputs
 
 NOTES
 -----
-- ~3000 basis functions. %mem=16GB uses only a fraction of the 160 GB
-  reserved; raising it (~120-130GB) on resubmission should speed things up.
-  Freq step is the most expensive part.
+- ~3000 basis functions. %mem=64GB in the inputs (job total, not per core); keep the
+  LSF reservation above it. Freq step is the most expensive part.
 - Model 1 (bare -6 anion in vacuum) most likely to distort / converge poorly.

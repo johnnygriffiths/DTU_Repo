@@ -401,6 +401,7 @@ with open(os.path.join(HERE, 'atom_labels_partial.txt'), 'w') as f:
 
 log("")
 log("STEP 4  Gaussian inputs")
+MEM = '64GB'      # job total (not per core); keep the LSF reservation (cores x mem per core) above this
 for m, (e_, x_, q) in ((1, (el, X, -6)), (2, (elNa, XNa, 0)), (3, (el, X, -6)), (4, (elNa, XNa, 0))):
     tmpl = open(os.path.join(CTRL, f'model{m}', f'acgt_duplex_model{m}.com')).read()
     name_ = f'analogue_duplex_model{m}'
@@ -411,8 +412,17 @@ for m, (e_, x_, q) in ((1, (el, X, -6)), (2, (elNa, XNa, 0)), (3, (el, X, -6)), 
     new_title = re.sub(r'acgt_duplex_model\d', name_, title) + ' [strand A T2 -> cyclobutene-deoxy analogue]'
     s = head + '\n\n' + new_title + '\n\n' + geom.rstrip('\n') + '\n\n' + tail
     s = s.replace(f'acgt_duplex_model{m}.chk', f'{name_}.chk')
+    s = s.replace('%mem=16GB', f'%mem={MEM}')
+    s = s.replace('Radii=Pauling\n', 'Radii=Pauling\nAddSph\n')   # PCM: switch on added spheres (G16 default: none)
+    # split: optimisation (loose -> default) in one job, Freq as a separate job that
+    # reads the optimised geometry from the opt .chk (walltime-safe, see DECISIONS.txt)
+    links = s.split('--Link1--\n')
+    assert ' Freq ' in links[-1] and all(' Freq ' not in l for l in links[:-1])
+    opt = '--Link1--\n'.join(links[:-1]).rstrip('\n') + '\n\n'
+    freq = links[-1].replace(f'%chk={name_}.chk', f'%OldChk={name_}.chk\n%chk={name_}_freq.chk')
     os.makedirs(os.path.join(HERE, f'model{m}'), exist_ok=True)
-    open(os.path.join(HERE, f'model{m}', f'{name_}.com'), 'w').write(s)
-    log(f"  wrote model{m}/{name_}.com (charge {q}, mult 1)")
+    open(os.path.join(HERE, f'model{m}', f'{name_}.com'), 'w').write(opt)
+    open(os.path.join(HERE, f'model{m}', f'{name_}_freq.com'), 'w').write(freq)
+    log(f"  wrote model{m}/{name_}.com (opt, 2 links) + {name_}_freq.com (charge {q}, mult 1)")
 
 open(os.path.join(HERE, 'build_report.txt'), 'w').write('\n'.join(report) + '\n')

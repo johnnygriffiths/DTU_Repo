@@ -88,10 +88,18 @@ duplex_analogue_unrelaxed.xyz is kept for reference only - do NOT run it.
 6. GAUSSIAN INPUTS
 ------------------
 modelN/analogue_duplex_modelN.com, made from ../control/modelN/*.com: same
-route lines (B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ, 3-step loose opt ->
-opt -> freq, IEFPCM settings for Models 3-4), same %nprocshared=16 / %mem=16GB,
-only geometry, charge, title and .chk name changed. Link1 sections verified
-identical to the control.
+route lines (B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ on every step, IEFPCM
+settings for Models 3-4); only geometry, charge, title and .chk name changed.
+Split into two jobs (after control Model 1 needed >19 h for the loose step alone):
+  analogue_duplex_modelN.com       loose opt -> default opt   (%chk=...modelN.chk)
+  analogue_duplex_modelN_freq.com  Freq only; reads the optimised geometry with
+                                   %OldChk=...modelN.chk, writes ...modelN_freq.chk
+%nprocshared=16, %mem=64GB (%mem is the total for the job, not per core; keep the LSF
+reservation, cores x memory per core, above it).
+
+PCM cavity (Models 3-4): Radii=Pauling, AddSph, OFac=0.8, RMin=0.5. AddSph switches on
+added spheres (off by default in Gaussian 16) so that OFac/RMin, the paper's settings, act.
+The control inputs do not have AddSph yet - control and analogue must match.
 
 7. CAVEATS
 ----------
@@ -114,4 +122,5 @@ duplex_analogue_OMe.xyz        relaxed start, Models 1, 3
 duplex_analogue_OMe_Na.xyz     relaxed start + 6 Na+, Models 2, 4
 duplex_analogue_unrelaxed.xyz  raw superposition (clashes) - reference only
 atom_labels_partial.txt        residue/atom names per atom index (used by ../analysis)
-modelN/analogue_duplex_modelN.com   Gaussian inputs
+modelN/analogue_duplex_modelN.com       Gaussian input: optimisation (loose -> default)
+modelN/analogue_duplex_modelN_freq.com  Gaussian input: Freq on the optimised geometry

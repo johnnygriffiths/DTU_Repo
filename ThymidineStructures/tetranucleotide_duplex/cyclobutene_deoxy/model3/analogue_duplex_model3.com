@@ -1,5 +1,5 @@
 %nprocshared=16
-%mem=16GB
+%mem=64GB
 %chk=analogue_duplex_model3.chk
 #p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Opt=(Loose,NoTrustUpdate,MaxStep=10) SCRF=(IEFPCM,Solvent=Water,Read)
 
@@ -280,26 +280,18 @@ H     -0.85061951     4.37909852    -0.98061294
 H     -1.66949643     4.50566546    -3.22149296
 
 Radii=Pauling
+AddSph
 OFac=0.8
 RMin=0.5
 
 --Link1--
 %nprocshared=16
-%mem=16GB
+%mem=64GB
 %chk=analogue_duplex_model3.chk
 #p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Opt=(NoTrustUpdate,MaxStep=10) SCRF=(IEFPCM,Solvent=Water,Read) Geom=AllCheck Guess=Read
 
 Radii=Pauling
-OFac=0.8
-RMin=0.5
-
---Link1--
-%nprocshared=16
-%mem=16GB
-%chk=analogue_duplex_model3.chk
-#p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Freq SCRF=(IEFPCM,Solvent=Water,Read) Geom=AllCheck Guess=Read
-
-Radii=Pauling
+AddSph
 OFac=0.8
 RMin=0.5
 

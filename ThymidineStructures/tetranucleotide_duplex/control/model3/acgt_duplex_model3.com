@@ -1,5 +1,5 @@
 %nprocshared=16
-%mem=16GB
+%mem=64GB
 %chk=acgt_duplex_model3.chk
 #p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Opt=(Loose,NoTrustUpdate,MaxStep=10) SCRF=(IEFPCM,Solvent=Water,Read)
 
@@ -277,7 +277,7 @@ RMin=0.5
 
 --Link1--
 %nprocshared=16
-%mem=16GB
+%mem=64GB
 %chk=acgt_duplex_model3.chk
 #p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Opt=(NoTrustUpdate,MaxStep=10) SCRF=(IEFPCM,Solvent=Water,Read) Geom=AllCheck Guess=Read
 
@@ -287,7 +287,7 @@ RMin=0.5
 
 --Link1--
 %nprocshared=16
-%mem=16GB
+%mem=64GB
 %chk=acgt_duplex_model3.chk
 #p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Freq SCRF=(IEFPCM,Solvent=Water,Read) Geom=AllCheck Guess=Read
 

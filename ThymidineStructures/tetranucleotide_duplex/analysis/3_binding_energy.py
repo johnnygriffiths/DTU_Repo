@@ -11,7 +11,8 @@ Needs the duplex logs and the strand logs written by 2_setup_binding.py
   dE_bind = dE_int + dE_r(I) + dE_r(II)                                      eq 3
   dH_0K   = [E+ZPE](duplex) - [E+ZPE](I, relaxed) - [E+ZPE](II, relaxed)     eq 4
 All in kcal/mol, reported per base pair (/4, as the paper) and in total.
-E(duplex), ZPE(duplex) come from the last link (Freq) of the duplex log.
+E(duplex), ZPE(duplex) come from the separate <name>_freq.log if present, else from the last
+link (Freq) of the duplex log.
 
 Note on eq 2: the paper writes dE_r = E_sp - E_min without naming the basis of
 E_sp. The own-basis E_sp is used here (standard counterpoise-with-deformation
@@ -61,7 +62,9 @@ def binding_log(system, model, tag):
 rows, notes = [], []
 for system in args.systems:
     for model in args.models:
-        D = job(dt.find_log(system, model))
+        # E and ZPE of the duplex at the optimised geometry: separate Freq log if it
+        # exists, otherwise the (combined opt+freq) duplex log
+        D = job(dt.find_log(system, model, 'freq') or dt.find_log(system, model))
         parts = {tag: job(binding_log(system, model, tag))
                  for tag in ['I_dupbasis', 'II_dupbasis', 'I_own', 'II_own', 'I_opt', 'II_opt']}
         for j in [D] + list(parts.values()):

@@ -1,5 +1,5 @@
 %nprocshared=16
-%mem=16GB
+%mem=64GB
 %chk=acgt_duplex_model1.chk
 #p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Opt=(Loose,NoTrustUpdate,MaxStep=10)
 
@@ -273,13 +273,13 @@ H      5.16112116    -8.65181459     0.65923700
 
 --Link1--
 %nprocshared=16
-%mem=16GB
+%mem=64GB
 %chk=acgt_duplex_model1.chk
 #p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Opt=(NoTrustUpdate,MaxStep=10) Geom=AllCheck Guess=Read
 
 --Link1--
 %nprocshared=16
-%mem=16GB
+%mem=64GB
 %chk=acgt_duplex_model1.chk
 #p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Freq Geom=AllCheck Guess=Read
 

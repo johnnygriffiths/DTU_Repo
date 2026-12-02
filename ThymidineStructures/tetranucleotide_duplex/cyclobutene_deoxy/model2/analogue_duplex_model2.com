@@ -1,5 +1,5 @@
 %nprocshared=16
-%mem=16GB
+%mem=64GB
 %chk=analogue_duplex_model2.chk
 #p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Opt=(Loose,NoTrustUpdate,MaxStep=10)
 
@@ -287,14 +287,7 @@ Na    -1.98266978   -11.21826850    -1.04817954
 
 --Link1--
 %nprocshared=16
-%mem=16GB
+%mem=64GB
 %chk=analogue_duplex_model2.chk
 #p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Opt=(NoTrustUpdate,MaxStep=10) Geom=AllCheck Guess=Read
-
---Link1--
-%nprocshared=16
-%mem=16GB
-%chk=analogue_duplex_model2.chk
-#p B3LYP/6-31G(d,p) EmpiricalDispersion=GD3BJ Freq Geom=AllCheck Guess=Read
-
 

@@ -104,9 +104,14 @@ def read_gaussian_log(path):
 
 
 def find_log(system, model, kind='duplex'):
+    """kind 'duplex': optimisation log (geometry); 'freq': separate Freq log
+    (<prefix>N*_freq.log) if present; otherwise a binding-job tag"""
     d = os.path.join(SYSTEMS[system]['dir'], f'model{model}')
     if kind == 'duplex':
-        cands = sorted(glob.glob(os.path.join(d, SYSTEMS[system]['prefix'] + f'{model}*.log')))
+        cands = sorted(p for p in glob.glob(os.path.join(d, SYSTEMS[system]['prefix'] + f'{model}*.log'))
+                       if not p.endswith('_freq.log'))
+    elif kind == 'freq':
+        cands = sorted(glob.glob(os.path.join(d, SYSTEMS[system]['prefix'] + f'{model}*_freq.log')))
     else:
         cands = sorted(glob.glob(os.path.join(d, 'binding', f'*{kind}*.log')))
     return cands[-1] if cands else None
@@ -202,6 +207,12 @@ def load_structure(system, model, source='auto'):
         status = (f"{os.path.relpath(log, ROOT)}: {info['n_normal']}/{info['n_links']} links "
                   f"terminated normally, {info['stationary']} stationary point(s), "
                   f"{info['n_imag']} imaginary freq." + (' ERROR TERMINATION' if info['error'] else ''))
+        flog = find_log(system, model, 'freq')
+        if flog:
+            fi = read_gaussian_log(flog)
+            status += (f" | {os.path.relpath(flog, ROOT)}: "
+                       f"{'normal' if fi['n_normal'] == fi['n_links'] and not fi['error'] else 'NOT finished'}, "
+                       f"{fi['n_imag']} imaginary freq." + (f" (lowest {min(fi['freqs']):.1f} cm-1)" if fi['freqs'] else ''))
     elif source == 'log':
         raise FileNotFoundError(f'no log for {system} model {model}')
     else:
