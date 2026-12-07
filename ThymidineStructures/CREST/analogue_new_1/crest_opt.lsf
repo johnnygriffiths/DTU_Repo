@@ -1,0 +1,25 @@
+#!/bin/bash
+job=${inp%.*}
+#BSUB -R "span[hosts=1]"
+#BSUB -J crest_analogue_1
+#BSUB -n 8
+#BSUB -W 02:00
+#BSUB -o crest_%J.out
+#BSUB -q hpc
+#BSUB -R "rusage[mem=10GB]"
+#BSUB -M 10GB
+#BSUB -N
+#BSUB -o ${job}.%Jo
+#BSUB -e ${job}.%Je
+
+export OMP_NUM_THREADS=8
+source ~/miniforge3/bin/activate
+conda activate geom_opt
+
+export PATH=$HOME/miniforge3/envs/geom_opt/bin:$PATH
+
+for f in *.xyz; do
+    name=${f%.xyz}
+    mkdir -p $name && cp $f $name/ && cd $name
+    crest $f --gfn2 --T 8 --ewin 8 > crest_$name.out 2>&1
+done
